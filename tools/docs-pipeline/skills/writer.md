@@ -73,7 +73,7 @@ Use the flow-style list for `actions` exactly as shown. `index.md` uses `actions
 <One line linking the task that usually comes next in the brief's prerequisite order, if there is one in this feature.>
 ```
 
-If a step can lose the reader's work (logging out, clearing browser data, deleting a draft), put that fact in a `:::warning` right after the step, not only in "Things to know".
+If a step can lose the reader's work or has a side effect they wouldn't expect (logging out, clearing browser data, deleting for good, publishing, blocking other forms from publishing, sending data to another service), put that fact in a `:::warning` **before** the step that causes it, not after it and not only in "Things to know". The reader decides at the step, so they need to know first.
 
 ## Writing rules
 

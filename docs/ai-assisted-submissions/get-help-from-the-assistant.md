@@ -2,7 +2,7 @@
 title: Get help from the AI assistant while filling in a form
 sidebar_label: Get help from the assistant
 sidebar_position: 50
-description: Open the AI assistant on a form, ask it questions, see which documents its answers came from, and pick up where you left off.
+description: Open the AI assistant on a form, ask it questions, see which documents its answers drew on, and pick up where you left off.
 actions: [ai-submissions.open-assistant, ai-submissions.ask-question, ai-submissions.view-sources, ai-submissions.resume-conversation]
 ---
 
@@ -18,47 +18,66 @@ When a formsflow.ai form has an AI assistant, you can ask it what a question mea
 
 - Permission: **Submit › Manage submissions (create, save drafts, resubmit)**
 - You're signed in. The assistant isn't available to anonymous users on a public form link.
-- The form is published and its designer has turned the assistant on.
+- The form is published, and its designer has turned the assistant on.
 - Edition: Go, Professional or Enterprise
 
 ## Open the assistant
 
-1. Go to **Submit** and open the form, or open one of your drafts to keep editing it.
-2. The assistant opens in the bottom-right corner of the page and shows its welcome text.
-3. Read the notice "*Assistant name* is AI and can make mistakes." To read the privacy text, select **Privacy Policy**.
-4. Select **I understand**.
+1. Go to **Submit** and open the form. You can also open one of your drafts of a single form to keep editing it.
+2. The assistant opens by itself and shows its welcome text. On a narrow screen, it opens as a panel at the bottom of the screen.
+3. Read the notice that the assistant is AI and can make mistakes, for example "Form Assistant is AI and can make mistakes."
+4. To read how your questions are handled, select **Privacy Policy**.
+5. Select **I understand**.
 
-To get the assistant out of your way, close it. It collapses to a **Need help?** button; select it to open the assistant again. On a narrow screen, the assistant opens as a panel at the bottom of the screen.
+If the form allows chat, a box for your question appears. If it doesn't, **I understand** closes the assistant.
+
+To move the assistant out of your way, close it. It collapses to a **Need help?** button: select it to open the assistant again. The assistant opens by itself again each time the page loads.
 
 ## Ask a question
 
-This works only when the form allows chat. If you see only the welcome text, the form's designer hasn't turned chat on.
+You can ask questions only when the form allows chat. If no question box appears after you select **I understand**, the form's designer hasn't turned chat on.
 
 1. In **Ask a question...**, type your question. To ask about a field, name the field in your question.
 2. Send the question.
 3. Wait while the assistant shows **Thinking...**. The answer appears all at once.
 
-Questions can be up to 4,000 characters. The assistant uses up to your last 5 questions and answers as context, so you can ask follow-ups.
+You can ask follow-up questions: the assistant keeps up to your last 5 questions and answers in mind.
+
+A question can be up to 4,000 characters by default. There's no counter. If your question is too long, the assistant refuses it with a message that gives the limit: shorten it and send it again.
+
+Answers draw on the form's fields and on the guidance and documents the form's owner added. The assistant doesn't fill in the form for you. You still complete and submit the form yourself, and submitting starts the form's process as usual.
 
 ## See which documents an answer drew on
 
-Under an answer, the assistant shows **The answers I give are based on these documents.** and a chip for each document it used. Select a chip to download that document.
+Under an answer, the assistant may show **The answers I give are based on these documents.** and a chip for each document.
+
+1. Select a chip.
+2. The document opens in a new browser tab.
+
+The chips list the documents the assistant looked at for your question. The answer may not rely on every one of them.
 
 ## Pick up a conversation after reloading the page
 
-Nothing to do: reload the page and the assistant shows your conversation again. You don't need to select **I understand** a second time.
+There's nothing to do. Reload the page in the same browser, and the assistant shows your conversation again. If you'd already had at least one question answered, you don't need to select **I understand** again.
+
+Your conversation is kept on the formsflow server, for you and for this version of the form. Your browser keeps only a link to it. A draft of the same form version shares the same conversation.
+
+:::warning
+Opening the form in another browser, signing out, or clearing your browser's site data starts a new conversation. You can't get the earlier conversation back in the assistant.
+:::
 
 ## Check that it worked
 
-After you select **I understand**, the assistant shows the **Ask a question...** box (when chat is allowed). After you ask, your answer appears in place of **Thinking...**.
+- After you select **I understand**, the **Ask a question...** box appears, when the form allows chat.
+- After you send a question, an answer replaces **Thinking...**.
 
 ## Things to know
 
-- The assistant answers questions. It doesn't fill in the form for you, and you still submit the form yourself.
-- The assistant isn't available on bundled forms.
-- There are no help icons on individual fields. Name the field in the chat instead.
-- Answers can be wrong. Check anything important against the source documents.
-- Only uploaded documents are listed as sources. Guidance the designer typed into the form is never listed.
+- Answers can be wrong. Check anything important against the source documents or with the form's owner.
+- Your questions are processed by an AI service, and your conversation is stored. Don't share personal or sensitive information in the chat.
+- There's no way to clear your conversation history.
+- Only uploaded documents are listed as sources. Guidance the form's owner typed into the form is never listed.
 - You see no source chips when the form doesn't allow document downloads.
-- Your conversation is kept in this browser for this version of the form. In another browser, or after you clear your browser's cache, you start a new conversation.
-- There's no way to clear the conversation history.
+- There are no help icons on individual fields. Name the field in the chat instead.
+- The assistant isn't available on bundled forms.
+- If the assistant doesn't appear on a form where you expect it, reload the page. If it still doesn't appear, contact the person who manages the form.

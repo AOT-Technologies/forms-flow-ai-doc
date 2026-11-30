@@ -43,6 +43,9 @@ const pagesDir = (f) => path.join(buildDir(f), 'pages');
 function die(msg) { console.error(`error: ${msg}`); process.exit(1); }
 function write(file, text) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); }
 function mdx(s) { return String(s ?? '').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\{/g, '\\{').replace(/\}/g, '\\}').replace(/\|/g, '\\|'); }
+// Lower-cases a title for use mid-sentence without breaking acronyms:
+// "Application styling" -> "application styling", "AI-assisted submissions" stays as is.
+function inSentence(s) { return String(s).replace(/^([A-Z])(?![A-Z])/, (c) => c.toLowerCase()); }
 function isUnverified(row) { return /live test pending|code reading|unverified|not yet confirmed/i.test(`${row.limitations} ${row.notes}`); }
 
 const SURFACE_LABEL = { UI: 'formsflow.ai web app', API: 'REST API', MCP: 'MCP connector', 'config/CLI': 'Deployment configuration', Redash: 'Analytics (Redash)' };
@@ -149,7 +152,7 @@ function referencePage(f, actions) {
     `title: "${f.title}: reference"`,
     'sidebar_label: Reference',
     'sidebar_position: 90',
-    `description: "Every ${f.title.toLowerCase()} action in formsflow.ai ${rel.label}: the permission it needs, where to find it, and which editions include it."`,
+    `description: "Every ${inSentence(f.title)} action in formsflow.ai ${rel.label}: the permission it needs, where to find it, and which editions include it."`,
     'generated: true',
     '---',
     '',
@@ -158,12 +161,12 @@ function referencePage(f, actions) {
   ];
   if (beta) out.push(':::info Beta', `${f.title} is in beta in formsflow.ai ${rel.label}. Behaviour may change in a later release.`, ':::', '');
   out.push(
-    `This page lists every ${f.title.toLowerCase()} action in formsflow.ai ${rel.label}, the permission each one needs, and where to find it.`,
+    `This page lists every ${inSentence(f.title)} action in formsflow.ai ${rel.label}, the permission each one needs, and where to find it.`,
     '',
     '## Availability',
     '',
     `- **Editions:** ${editions.join(', ') || 'not stated'}`,
-    `- **Deployment:** SaaS and self-hosted${selfHostedOnly.length ? `. Self-hosted only: ${selfHostedOnly.map((a) => a.action.toLowerCase()).join('; ')}` : ''}`,
+    `- **Deployment:** SaaS and self-hosted${selfHostedOnly.length ? `. Self-hosted only: ${selfHostedOnly.map((a) => inSentence(a.action)).join('; ')}` : ''}`,
     '',
     '## Actions and permissions',
     '',

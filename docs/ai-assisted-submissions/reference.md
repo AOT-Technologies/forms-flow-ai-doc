@@ -2,7 +2,7 @@
 title: "AI-assisted submissions: reference"
 sidebar_label: Reference
 sidebar_position: 90
-description: "Every ai-assisted submissions action in formsflow.ai 8.4: the permission it needs, where to find it, and which editions include it."
+description: "Every AI-assisted submissions action in formsflow.ai 8.4: the permission it needs, where to find it, and which editions include it."
 generated: true
 ---
 
@@ -12,12 +12,12 @@ generated: true
 AI-assisted submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-This page lists every ai-assisted submissions action in formsflow.ai 8.4, the permission each one needs, and where to find it.
+This page lists every AI-assisted submissions action in formsflow.ai 8.4, the permission each one needs, and where to find it.
 
 ## Availability
 
 - **Editions:** Go, Professional, Enterprise
-- **Deployment:** SaaS and self-hosted. Self-hosted only: deploy and connect the ai assistant service (self-hosted)
+- **Deployment:** SaaS and self-hosted. Self-hosted only: deploy and connect the AI assistant service (self-hosted)
 
 ## Actions and permissions
 

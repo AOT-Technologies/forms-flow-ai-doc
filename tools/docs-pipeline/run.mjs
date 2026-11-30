@@ -2,8 +2,9 @@
 // formsflow.ai user-guide docs pipeline.
 //
 //   extract  inventory CSV  -> build/<release>/<feature>/{actions.json, brief.md, pages/reference.md}
-//   prompt   brief + skill  -> build/<release>/<feature>/<stage>-prompt.md   (stage: writer | verifier | editor)
-//   draft    runs writer -> verifier -> editor through `claude -p` (needs the Claude Code CLI)
+//   prompt   brief + skill  -> build/<release>/<feature>/<stage>-prompt.md   (stage: writer | verifier | editor | principles)
+//   draft    runs writer -> verifier -> editor -> principles through `claude -p` (needs the Claude Code CLI);
+//            principles is a report-only design principles review written to review-notes.md
 //   lint     deterministic checks on build/<release>/<feature>/pages
 //   publish  copies pages into docs/<feature>/ (the next version); cut the release with docs:version
 //
@@ -207,7 +208,7 @@ function promptFor(f, stage) {
     '',
     '---',
     '',
-    `Working directory: the docs site root. Write pages to \`${out}/\`. Write review notes to \`${notes}\`.`,
+    `Working directory: the docs site root. The pages are in \`${out}/\` (edit them only if your skill says so). Write review notes to \`${notes}\`.`,
     `Docs version: ${rel.version} (label ${rel.label}). Pages publish to ${config.docs.docsDir}/<feature>/ and ship in that version when it is cut with docs:version.`,
     '',
     b,
@@ -226,7 +227,11 @@ async function prompt() {
 
 // ---------- draft (headless Claude Code) ----------
 async function draft() {
-  const stages = ['writer', 'verifier', 'editor'];
+  // principles runs last and only reports: it must see the pages as they will publish.
+  const all = ['writer', 'verifier', 'editor', 'principles'];
+  // --stage <name> reruns one stage on the existing build, for example after a skill change.
+  if (args.stage && !all.includes(args.stage)) die(`Unknown stage ${args.stage}. Known: ${all.join(', ')}`);
+  const stages = args.stage ? [args.stage] : all;
   const tools = 'Read,Glob,Grep,Write,Edit,Bash(git -C *),Bash(git grep *),Bash(git show *)';
   for (const f of features) {
     for (const stage of stages) {
@@ -238,7 +243,7 @@ async function draft() {
       write(path.join(buildDir(f), `${stage}-log.md`), r.stdout);
     }
   }
-  console.log('Drafts written. Run lint next, then read review-notes.md and verify-report.md before publishing.');
+  console.log('Drafts written. Run lint next, then read review-notes.md (including "Design principles") and verify-report.md before publishing.');
 }
 
 // ---------- lint ----------

@@ -22,17 +22,20 @@ action inventory (Google Sheet)
    ▼
 4. editor    LLM             anti-slop style pass; no factual changes
    ▼
-5. lint      deterministic   coverage, brand, banned words, internal leakage, beta notice,
+5. principles LLM            report-only review against the formsflow.ai design principles
+                             and voice; page findings and product issues go to review-notes.md
+   ▼
+6. lint      deterministic   coverage, brand, banned words, internal leakage, beta notice,
                              links, page length
    ▼
-6. publish   deterministic   copy into docs/<feature>/ (the unreleased "Next" docs),
+7. publish   deterministic   copy into docs/<feature>/ (the unreleased "Next" docs),
                              then `npm run build` and open a PR per feature
    ▼
-7. cut       Docusaurus      once the release's features are merged:
+8. cut       Docusaurus      once the release's features are merged:
                              npm run docusaurus docs:version <version>
 ```
 
-Only steps 2–4 use a model. Everything a reader could check mechanically (who can do what, where it is, which editions) comes straight from the inventory in the generated reference page.
+Only steps 2–5 use a model. The principles stage never edits pages: its page findings are fixed in the inventory or the skills and then regenerated, and its product issues go to Product. Everything a reader could check mechanically (who can do what, where it is, which editions) comes straight from the inventory in the generated reference page.
 
 ## Run it
 
@@ -42,16 +45,16 @@ Node 18+. From the site root:
 # 1. extract (all features in config.json, or --feature <key>)
 node tools/docs-pipeline/run.mjs extract --inventory tools/docs-pipeline/input/inventory.csv --release 8.4
 
-# 2–4. with the Claude Code CLI installed and signed in:
+# 2–5. with the Claude Code CLI installed and signed in:
 node tools/docs-pipeline/run.mjs draft --release 8.4 --feature offline-submissions
 
 #      or produce the prompts and run them in any agent:
-node tools/docs-pipeline/run.mjs prompt --release 8.4 --feature offline-submissions --stage writer   # then verifier, editor
+node tools/docs-pipeline/run.mjs prompt --release 8.4 --feature offline-submissions --stage writer   # then verifier, editor, principles
 
-# 5. lint (exits non-zero on errors)
+# 6. lint (exits non-zero on errors)
 node tools/docs-pipeline/run.mjs lint --release 8.4
 
-# 6. publish into docs/<feature>/, then build (broken links fail the build)
+# 7. publish into docs/<feature>/, then build (broken links fail the build)
 node tools/docs-pipeline/run.mjs publish --release 8.4 --feature offline-submissions
 npm run build
 ```
@@ -63,7 +66,7 @@ Working files go to `tools/docs-pipeline/build/<release>/<feature>/` (git-ignore
 | `actions.json` | The feature's inventory rows, ordered, with `source` and `owner` removed | No |
 | `brief.md` | What the writer and verifier work from | No |
 | `pages/` | The pages: `index.md`, how-to pages, generated `reference.md` and `_category_.json` | Yes |
-| `review-notes.md` | Held-back behaviour, open questions, inventory gaps, page map | No: goes in the PR description |
+| `review-notes.md` | Held-back behaviour, open questions, inventory gaps, page map, design principles findings and product issues | No: goes in the PR description |
 | `verify-report.md` | Every claim checked, with its verdict and basis (brief row or code path) | No: goes in the PR description |
 | `lint-report.md` | Lint output | No |
 

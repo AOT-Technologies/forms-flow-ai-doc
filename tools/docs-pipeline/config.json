@@ -36,26 +36,31 @@
       "position": 7
     }
   ],
+  "$codeReposComment": "Pin each repo to a full commit SHA from the AOT-Technologies repo, not a branch name: a branch ref resolves to whatever the local clone last fetched (a fork's origin can be months behind). Once a version is released, pin to its release tag or release merge, not develop. Update the pins before each run and record them in verify-report.md.",
   "codeRepos": [
     {
       "name": "forms-flow-ai-ee",
-      "ref": "origin/develop",
-      "public": false
+      "ref": "7dfe4efe2be3c39c999dac87d0e46ad891814535",
+      "public": false,
+      "pinned": "AOT-Technologies tag v8.4.0 (8.4.0 release)"
     },
     {
       "name": "forms-flow-ai-micro-front-ends",
-      "ref": "origin/develop",
-      "public": true
+      "ref": "ca49b6115f01f30a0ae9f477ef1e602bcd80ccb1",
+      "public": true,
+      "pinned": "AOT-Technologies main, 8.4.0 release merge (no v8.4.0 tag yet)"
     },
     {
       "name": "forms-flow-ai",
-      "ref": "origin/develop",
-      "public": true
+      "ref": "c825f95c6c24ce2a51efcb78bb8c28edaea97675",
+      "public": true,
+      "pinned": "AOT-Technologies develop, 2026-11-18"
     },
     {
       "name": "forms-flow-ai-deployment",
-      "ref": "origin/main",
-      "public": true
+      "ref": "1ef18303647c27144e80cd385a48497dacd5d975",
+      "public": true,
+      "pinned": "AOT-Technologies main, 2026-09-30"
     }
   ],
   "lint": {

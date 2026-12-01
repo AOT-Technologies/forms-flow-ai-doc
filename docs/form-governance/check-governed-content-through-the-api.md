@@ -13,7 +13,7 @@ Use the formsflow.ai REST API to audit a form: which governed content blocks it 
 ## Before you start
 
 - Permission: any one of **Design › View forms & flows**, **Design › Manage forms & flows you create and that are shared with you**, or **Manage › Governed content**. The admin role can also call it.
-- A form exists. You made it with Create a new form, Create a new form using AI, or Import an existing form (see the forms documentation).
+- A form exists, made with **Create a form or flow from scratch using Form Builder**, **Create a new form instantly with AI from a prompt, link or image**, or **Upload an existing form**.
 - You have the form's parent form ID and an access token for the formsflow API. On multi-tenant installs, the token must carry a `tenantKey` claim.
 
 ## Get a form's governed content status
@@ -26,13 +26,14 @@ Use the formsflow.ai REST API to audit a form: which governed content blocks it 
 
 ## Check that it worked
 
-The response contains `attached` and `missingRequired`. An empty `missingRequired` list means the form carried every required block when it was last saved through formsflow.
+The response contains `attached` and `missingRequired`.
 
 ## How to read the results
 
-Both lists come from a record formsflow writes each time the form is saved through formsflow, not from the form itself. So:
+`attached` comes from a record formsflow writes each time the form is saved through formsflow, not from the form itself. `latestVersion`, `outdated` and `missingRequired` are worked out against the current library on every call. So:
 
-- Imported forms, and forms not saved since a block changed, aren't reflected until they're next saved.
+- Imported forms, and forms not saved through formsflow since, aren't reflected in `attached`.
+- An edited block shows as `outdated`, and a new required block shows in `missingRequired`, straight away.
 - A retired block leaves `attached` as soon as it's retired, even though it stays on the form until the form is saved.
 - The endpoint doesn't check that the form exists. An unknown ID returns every active required block in `missingRequired`. Confirm the parent form ID before you act on the result.
 

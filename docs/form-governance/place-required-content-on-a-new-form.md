@@ -19,25 +19,28 @@ When you build a new form in formsflow.ai, your organization's required wording,
 
 1. Go to **Build › Forms**.
 2. Select **Create New Form**.
-3. Select **Create a form or flow from scratch using Form Builder**. Creating a form with AI or from a template also adds required content.
+3. Select **Create a form or flow from scratch using Form Builder**.
 4. Build the form in the **Builder**.
+
+Creating a form with **Create a new form instantly with AI from a prompt, link or image** also adds required content.
 
 The required blocks are added at the end of the form. On a new form they land below the **Submit** button, so drag them above it (see the next section). On a wizard form whose last component is a page, they go on that last page.
 
 The builder shows the message **This form includes content your organization requires.** Select **Learn more** to open the form's **Content** tab.
 
-Select **Dismiss** (**×**) to hide the message for this form in this browser. formsflow remembers that you dismissed it only after the form has been saved once.
+Select **×** on the message to hide it for this form in this browser. formsflow remembers that you hid it only after the form has been saved once.
 
 ## Move a governed block
 
 1. Go to **Build › Forms ›** *your form* **› Form › Builder**.
 2. Find the governed block. It has a strip that reads **Governed**, then **Owned by** with the owner and policy reference, for example "Owned by Privacy Office · POL-104", and **Locked**.
 3. Drag the block to its new position.
-4. Select **Save**.
 
-:::warning
-Deleting a panel, columns component or wizard page also deletes any governed block inside it. If that's a required block the form had when it was last saved, formsflow won't save the form. Drag governed blocks out of a panel, columns component or page before you delete it.
-:::
+   :::warning
+   Deleting a panel, columns component or wizard page also deletes any governed block inside it. If that's a required block the form had when it was last saved, formsflow won't save the form, unless you have **Manage › Governed content** or the admin role. Drag governed blocks out of a panel, columns component or page before you delete it.
+   :::
+
+4. Select **Save**.
 
 ## Check that it worked
 
@@ -48,7 +51,7 @@ Deleting a panel, columns component or wizard page also deletes any governed blo
 
 - You can drag a governed block, but you can't edit, copy or remove it in the builder, whatever your role.
 - When the form is saved, formsflow refuses changes to governed blocks and the removal of required blocks the form had when it was last saved. Users with **Manage › Governed content** or the admin role are exempt.
-- Required content is added only when a form is created in the builder. Importing a form with **Upload an existing form** doesn't add it. To add it to an imported or older form, see [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md).
+- Required content is added only when a form is created in the builder. Forms imported with **Upload an existing form** don't get it, and imports aren't checked for changes to governed blocks. To add required content to an imported or older form, see [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md).
 - Required content is added to new forms even while governed content is turned off for your organization.
 
 ## Next step

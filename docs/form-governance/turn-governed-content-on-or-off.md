@@ -21,30 +21,30 @@ In formsflow.ai, governed content must be on before your policy owners can creat
 1. Go to **Manage › Organization**.
 2. Find **Governed Content**. The card reads **Governed content is off**.
 3. Select the switch on the card.
-4. The **Turn on governed content?** dialog opens. If your library already has required blocks, it tells you how many.
-5. Select **Turn on**.
+4. The **Turn on governed content?** dialog opens. If your library already has required blocks, it tells you how many. Select **Turn on**.
 
-Required blocks that already exist don't reach forms that already exist when you turn governed content on. Designers add them from a banner on each unpublished form before publishing. See [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md).
+Turning governed content on doesn't add required blocks to existing forms, and saving those forms doesn't add them either. Designers add them from a banner on each unpublished form before publishing. See [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md).
 
 ## Turn governed content off
 
 1. Go to **Manage › Organization**.
 2. Find **Governed Content**. The card reads **Governed content is on**.
 3. Select the switch on the card.
-4. The **Turn off governed content?** dialog opens.
-5. Select **Turn off**.
+4. The **Turn off governed content?** dialog opens. Select **Turn off**.
+
+Turning governed content off doesn't change forms. See [What changes while governed content is off](#what-changes-while-governed-content-is-off).
 
 ## Check that it worked
 
 A toast reads **Governed content turned on** or **Governed content turned off**, and the card reads **Governed content is on** or **Governed content is off**.
 
-## What "off" changes
+## What changes while governed content is off
 
 Turning governed content off affects the library under **Manage › Content** only:
 
 - **Create new block** is disabled.
 - Blocks can't be edited or retired in the web app.
-- The library shows **Governed content is off. Blocks can’t be created, changed or retired.** If the library is empty, it shows **Governed content is off. Turn it on in Organization to start creating blocks.** with a **Go to Organization** button.
+- The library shows **Governed content is off. Blocks can’t be created, changed or retired.** If the library is empty, it shows **Governed content is off. Turn it on in Organization to start creating blocks.** Users who can open **Manage › Organization** also see a **Go to Organization** button.
 
 Forms aren't affected. While governed content is off:
 

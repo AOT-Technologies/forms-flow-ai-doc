@@ -13,7 +13,7 @@ Your organization can offer approved wording that only some forms need, like a c
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- A form exists. You made it with Create a new form, Create a new form using AI, or Import an existing form (see the forms documentation).
+- A form exists, made with **Create a form or flow from scratch using Form Builder**, **Create a new form instantly with AI from a prompt, link or image**, or **Upload an existing form**.
 - Your organization has created optional blocks. See [Create a governed content block](./create-a-governed-content-block.md).
 - The form is unpublished. The switches are disabled on published forms; unpublish the form first.
 
@@ -26,7 +26,7 @@ Your organization can offer approved wording that only some forms need, like a c
 
 The switch changes the form in the editor only. Until you select **Save**, the change isn't kept.
 
-An added block goes at the end of the form. Drag it where you want it in the **Builder**. See [Place required content on a new form](./place-required-content-on-a-new-form.md#move-a-governed-block).
+An added block goes directly above the **Submit** button when **Submit** is the last component on the form, and at the end of the form otherwise. Drag it where you want it in the **Builder**. See [Place required content on a new form](./place-required-content-on-a-new-form.md#move-a-governed-block).
 
 ## Get the latest wording of an optional block
 
@@ -40,7 +40,7 @@ A form keeps the copy of a block it got when the block was added. When the block
 
 Save the form between switching the block off and on. If you switch it off and on and save only once, the form keeps the copy it already had.
 
-The block goes back on at the end of the form with the library's current wording. Move it back into place in the **Builder**.
+The block goes back on with the library's current wording: directly above **Submit** when **Submit** is the last component, and at the end of the form otherwise. Move it back into place in the **Builder**.
 
 ## Check that it worked
 

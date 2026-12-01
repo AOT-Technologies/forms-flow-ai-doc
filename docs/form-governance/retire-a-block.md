@@ -18,13 +18,13 @@ When your organization no longer needs a piece of approved wording, retire its b
 
 ## Retire a block
 
-1. Go to **Manage › Content**.
-2. Find the block. Open the **▾** menu next to its **Edit** button and select **Retire**. Or select **Edit** and then **Retire block**.
-3. The **Retire this block?** dialog opens. Select **Retire**.
-
 :::warning
 Retiring can't be undone. A retired block can't be restored or edited. If you retire a block by mistake, create a new block with the same wording; the retired block's name is free to reuse. Existing forms don't get the new block automatically.
 :::
+
+1. Go to **Manage › Content**.
+2. Next to the block's **Edit** button, open the **▾** menu and select **Retire**. To retire it from the edit page instead, select **Edit**, then **Retire block**.
+3. The **Retire this block?** dialog opens. Select **Retire**.
 
 ## Check that it worked
 
@@ -34,15 +34,15 @@ A toast reads **Block retired successfully**. The block stays in the library wit
 
 - New forms don't get the block, and it no longer appears on the form's **Content** tab.
 - The block stays on each form that carries it, including live forms, until that form is next saved. Saving the form removes it.
-- A published form can't be saved, so the block stays on it until a designer unpublishes and saves the form. See [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md).
-- formsflow doesn't list which forms still carry a retired block.
+- A published form can't be saved, so the block stays on it until a designer unpublishes and saves the form. See [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md#take-retired-content-off-a-form).
+- The web app doesn't list which forms still carry a retired block.
 
 ## View a retired block
 
 1. Go to **Manage › Content**.
 2. Find the retired block and select **View**.
 
-The **View block** page shows the block's name, heading, body, owner, policy reference and type, with a **Retired** chip and a notice that starts **Retired on** followed by the date it was retired. The page is read-only and has no actions.
+The **View block** page shows the block with a **Retired** chip and a notice that starts **Retired on** followed by the date it was retired. The page is read-only and has no actions.
 
 ## Things to know
 
@@ -52,4 +52,4 @@ The **View block** page shows the block's name, heading, body, owner, policy ref
 
 ## Next step
 
-Designers take the retired block off published forms: [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md).
+Designers take the retired block off their forms: [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md#take-retired-content-off-a-form).

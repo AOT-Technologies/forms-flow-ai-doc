@@ -8,7 +8,7 @@ actions: []
 
 # Form governance
 
-Some wording on a form belongs to one team: a privacy notice, a records retention statement, a consent clause. When each form designer types or pastes that wording by hand, it drifts from the approved version or goes missing, and the workflow behind the form collects data without the notice your policy requires.
+Some wording on a form belongs to one team: a privacy notice, a records retention statement, a consent clause. When each form designer types or pastes that wording by hand, it drifts from the approved version or goes missing. The workflow behind the form then collects data without the notice your policy requires.
 
 Form governance in formsflow.ai keeps that wording in one place. A policy owner writes it once, as a governed content block, in your organization's library.
 
@@ -29,7 +29,7 @@ A governed content block is a piece of approved wording stored in the library un
 
 ### Required and optional content
 
-- Required content is added to each new form when it's created in the form builder: from scratch, with AI, or from a template. Designers can't edit, copy or remove it.
+- Required content is added to each new form when it's created in the form builder, from scratch or with AI. Designers can't edit, copy or remove it.
 - Optional content is offered to designers on each form's **Content** tab. They switch a block on to add it to the form, or off to take it away.
 
 ### Locked blocks
@@ -38,11 +38,11 @@ On a form, a governed block is locked. In the builder it carries a strip that re
 
 ### Each form keeps its own copy
 
-When a block is added to a form, the form gets a copy of the block's wording at that moment. Editing the block in the library later doesn't change forms that already carry it. A form gets the new wording only when the block is added to it again: on a new form, when a designer adds missing required content, or when a designer switches an optional block off, saves the form, and switches the block back on.
+When a block is added to a form, the form gets a copy of the block's wording at that moment. Editing the block in the library later doesn't change forms that already carry it, and saving those forms doesn't update them. A form gets the new wording only when the block is added to it again: on a new form, when a designer adds missing required content, or when a designer switches an optional block off, saves the form, then switches it back on and saves again.
 
 ### Content versions
 
-Each block has a version number that goes up when its heading, body, owner or policy reference changes. Changing only the name or type doesn't change the version. The web app doesn't show the version; the REST API reports it, along with whether a form's copy is out of date.
+Each block has a version number that goes up when its heading, body, owner or policy reference changes. Changing only the name or type doesn't change the version. The web app doesn't show the version. The REST API reports it, along with whether a form's copy is out of date.
 
 ### Retired blocks
 
@@ -50,7 +50,7 @@ When wording is no longer needed, a policy owner retires the block. Retiring can
 
 ### Turning governed content on and off
 
-An administrator turns governed content on or off for the organization. The switch controls the library only: while it's off, nobody can create, edit or retire blocks in the web app.
+An administrator turns governed content on or off for the organization. The switch controls the library in the web app only: while it's off, nobody can create, edit or retire blocks there.
 
 Forms keep working with the blocks you already have. New forms still get required content, the form's **Content** tab still shows, and forms missing required content still can't be published from the web app.
 
@@ -75,7 +75,7 @@ A user can do an action if any of their roles grants the permission it needs.
 
 - The library doesn't show which forms carry a block.
 - The **Manage** menu in the sidebar shows only for users who can manage users, roles or dashboards. If **Manage › Governed content** is your only Manage permission, open the library by its address: `/admin/content`, or `/tenant/<tenantKey>/admin/content` on multi-tenant installs.
-- Importing a form with **Upload an existing form** doesn't add required content, and imported forms aren't checked for changes to governed blocks.
+- Forms imported with **Upload an existing form** don't get required content, and changes to governed blocks on imported forms aren't checked.
 - A new required block doesn't reach forms that already exist. Designers add it from a banner on each unpublished form before they can publish it. Published forms don't get it until someone unpublishes them.
 - A published form can't be saved, so a retired block stays on it until someone unpublishes and saves the form.
 - The publish check runs in the web app only. Publishing through the REST API doesn't check for required content.

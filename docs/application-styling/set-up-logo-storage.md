@@ -1,58 +1,94 @@
 ---
 title: Set up logo storage (self-hosted)
 sidebar_label: Set up logo storage (self-hosted)
-sidebar_position: 10
-description: Configure the S3 bucket that formsflow.ai saves uploaded logos in, so administrators on your self-hosted installation can upload one.
+sidebar_position: 20
+description: Connect a self-hosted formsflow.ai installation to an S3 bucket so administrators can upload your organization's logo in Manage › Appearance.
 actions: [app-styling.configure-logo-storage]
 ---
 
 # Set up logo storage (self-hosted)
 
-On a self-hosted formsflow.ai installation, an administrator can upload your organization's logo only after you give the formsflow API somewhere to store it. When you're done, logo upload is turned on in **Manage › Appearance**.
+On a self-hosted formsflow.ai installation, logo upload stays off until the formsflow API can store logos in a bucket you control. You connect the API to an Amazon S3 bucket, or an S3-compatible store, and a public address that serves the files. When you're done, administrators can upload your organization's logo in **Manage › Appearance**, and the logo files stay in storage you own.
+
+The display name and button shape work without logo storage. Only the logo needs it.
 
 ## Before you start
 
-- Server access to your installation, and permission to change the formsflow API's environment variables.
-- An S3 bucket, or an S3-compatible store, that the API can write to.
-- A public URL that browsers can load the stored logos from, for example a CloudFront distribution in front of a private bucket.
+- Access: server access to your installation and its deployment configuration.
+- Deployment: self-hosted. Edition: Go, Professional or Enterprise.
+- A bucket in Amazon S3 or an S3-compatible store.
+- A public base URL that maps to the bucket root and allows anonymous read, for example a CloudFront distribution in front of a private bucket. People's browsers load the logo from this address.
+- Credentials the API can use to write to the bucket:
+  - On AWS: use the host's role (an instance profile, IRSA or EKS Pod Identity). This is the recommended setup. The API picks up credentials through the standard AWS credential chain.
+  - On an S3-compatible store: an access key ID and secret access key.
+- Permissions for those credentials: `s3:PutObject` and `s3:DeleteObject` on `your-bucket/*/logo-*`.
 
-The display name and button shape work without logo storage. Skip this page if you don't need a logo.
+## How logos are stored
 
-## How logo storage works
+- One bucket holds the logos for every tenant, in a folder per tenant. A single-tenant installation uses the folder `default`.
+- Each upload is saved under a new name: `logo-` followed by a random string and the file's extension (`.png`, `.jpg` or `.gif`). The previous logo is deleted. Because the name changes, files can be cached for a year without anyone seeing an old logo.
+- Browsers load the logo from `ASSETS_S3_PUBLIC_BASE_URL`, so anyone with the file's address can view it.
 
-- One bucket holds the logos for every tenant, in a folder per tenant. On a single-tenant installation the folder is called `default`.
-- The API writes to the bucket using the AWS role of the host it runs on, not access keys. On EKS that's IRSA or Pod Identity; on EC2 it's the instance profile.
-- Browsers load the logo from the public base URL you set, not from the bucket directly.
+## Set the logo storage variables
 
-## Give the API's role access to the bucket
+Set these environment variables on the formsflow API. Both required variables are empty by default, and logo upload stays off unless both are set. If only `ASSETS_S3_BUCKET` is set, the API logs that logo upload is disabled.
 
-1. Open the IAM role that the formsflow API runs under.
-2. Allow `s3:PutObject` and `s3:DeleteObject` on `arn:aws:s3:::your-bucket/*/logo-*`, replacing `your-bucket` with your bucket's name.
-3. If the API runs in containers on EC2, set the instance metadata hop limit to 2 so the containers can reach the instance role.
-
-## Set the environment variables
-
-Set these on the formsflow API service:
-
-| Variable | Required | What to set |
+| Variable | Required | What it's for |
 | --- | --- | --- |
 | `ASSETS_S3_BUCKET` | Yes | The bucket name. |
-| `ASSETS_S3_PUBLIC_BASE_URL` | Yes | The base URL browsers use to load logos, for example your CloudFront URL. |
-| `ASSETS_S3_REGION` | No | The bucket's AWS region, for example `us-east-1`. |
-| `ASSETS_S3_ENDPOINT_URL` | No | Only for S3-compatible stores that aren't AWS: the store's URL as the API container sees it. |
+| `ASSETS_S3_PUBLIC_BASE_URL` | Yes | The public address that serves the bucket root, for example `https://logos.example.com`. |
+| `ASSETS_S3_REGION` | No | The bucket's region. The Enterprise deployment files set `us-east-1` by default. |
+| `ASSETS_S3_ENDPOINT_URL` | Only for an S3-compatible store | The store's endpoint. Setting it switches the API to path-style addressing. |
 
-1. Set `ASSETS_S3_BUCKET` and `ASSETS_S3_PUBLIC_BASE_URL`.
-2. Set `ASSETS_S3_REGION` to your bucket's region.
-3. Restart the formsflow API so it reads the new values.
+### On Docker Compose
+
+1. In the `.env` file your compose file reads, set the variables:
+
+   ```bash
+   ASSETS_S3_BUCKET=formsflow-assets
+   ASSETS_S3_REGION=us-east-1
+   ASSETS_S3_PUBLIC_BASE_URL=https://logos.example.com
+   ```
+
+2. Make sure the API service passes the variables to the container. The Enterprise deployment files already list them. The open-source deployment repository's compose file lists the API's environment one variable at a time and doesn't include them, so add them to the `environment` section of the `forms-flow-webapi` service:
+
+   ```yaml
+   forms-flow-webapi:
+     environment:
+       ASSETS_S3_BUCKET: ${ASSETS_S3_BUCKET:-}
+       ASSETS_S3_REGION: ${ASSETS_S3_REGION:-us-east-1}
+       ASSETS_S3_ENDPOINT_URL: ${ASSETS_S3_ENDPOINT_URL:-}
+       ASSETS_S3_PUBLIC_BASE_URL: ${ASSETS_S3_PUBLIC_BASE_URL:-}
+   ```
+
+3. If you use an S3-compatible store, also set `ASSETS_S3_ENDPOINT_URL`, and add `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to the same `environment` section. Neither compose file passes these two through today.
+4. Recreate the API container so it picks up the changes:
+
+   ```bash
+   docker compose up -d
+   ```
+
+### On other deployments
+
+Set the same variables on the formsflow API's container or process, then restart it.
 
 ## Check that it worked
 
 1. Sign in as a user with **Manage › App styling** and go to **Manage › Appearance**.
-2. Under **Logo**, choose a JPEG, PNG or GIF file.
+2. Under **Logo**, choose a JPEG, PNG or GIF image.
+3. Select **Update**.
+4. Expand the sidebar.
 
-If storage is set up, the file appears in a card with its name and a trash icon. If you see "Storage is not configured", one of the two required variables is missing or empty.
+When storage works, the toast "Appearance updated successfully" shows and the sidebar shows the uploaded logo.
 
-## Things to know
+## If it doesn't work
 
-- Both `ASSETS_S3_BUCKET` and `ASSETS_S3_PUBLIC_BASE_URL` are empty by default, so logo upload is off until you set both. Setting only the bucket leaves upload off.
-- Next: [Add or remove your organization's logo](./add-or-remove-your-logo.md).
+Each mistake shows up at a different point:
+
+- Choosing a file shows "Error: Storage is not configured". The API doesn't have both `ASSETS_S3_BUCKET` and `ASSETS_S3_PUBLIC_BASE_URL`. If it has only the bucket, its log says logo upload is disabled. Check that both variables are set and that the compose file passes both through, then recreate the container.
+- **Update** shows "Error: Appearance could not be saved. Your previous settings are unchanged." Most likely the API can't write to the bucket. Check the bucket name, the region and the role or keys, including the `s3:PutObject` permission. A wrong bucket or role shows up only at this point. The same message shows for other save failures too. When the logo couldn't be stored, the API's log records the storage error.
+- **Update** succeeds but the sidebar still shows the formsflow.ai logo. The browser can't load the image, and there's no error message. Check that `ASSETS_S3_PUBLIC_BASE_URL` maps to the bucket root and allows anonymous read. Also check that your installation's custom theme doesn't hide logos: see [Add or remove your organization's logo](./add-or-remove-your-logo.md#if-your-logo-doesnt-show-in-the-sidebar).
+
+## Next step
+
+[Add or remove your organization's logo](./add-or-remove-your-logo.md)

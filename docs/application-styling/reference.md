@@ -30,4 +30,4 @@ Permissions are named as they appear on the role editor in **Manage › Roles**.
 | Remove the uploaded logo | Manage › App styling | Manage › Appearance › Logo › trash icon | formsflow.ai web app, REST API |
 | Save appearance changes | Manage › App styling | Manage › Appearance › Update | formsflow.ai web app, REST API |
 | Restore the default appearance | Manage › App styling | Manage › Appearance › Restore to Default | formsflow.ai web app, REST API |
-| See your organization's logo and name in the app | Any signed-in user | Sidebar (expanded); mobile menu | formsflow.ai web app |
+| See your organization's logo and name in the app | Any signed-in user | Sidebar (expanded); mobile menu | formsflow.ai web app, REST API |

@@ -2,8 +2,8 @@
 title: Give the assistant knowledge about your form
 sidebar_label: Give the assistant knowledge
 sidebar_position: 40
-description: Add context text and reference documents that the AI assistant uses to answer submitters' questions about your form.
-actions: [ai-submissions.edit-context-text, ai-submissions.upload-document, ai-submissions.rename-document, ai-submissions.delete-document, ai-submissions.download-document]
+description: Add the context text and reference documents the AI assistant answers from, so submitters get the right answer before they submit.
+actions: [ai-submissions.edit-context-text, ai-submissions.upload-document]
 ---
 
 # Give the assistant knowledge about your form
@@ -12,60 +12,73 @@ actions: [ai-submissions.edit-context-text, ai-submissions.upload-document, ai-s
 AI-assisted submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-In formsflow.ai, the AI assistant answers only from what you give it: the form's context text and the documents you upload. Good knowledge means submitters get the right answer before they submit, so fewer submissions come back through the workflow for correction.
+In formsflow.ai, the AI assistant answers from the form's own fields and from the knowledge you give it: the form's context text and the documents you upload. Good knowledge means submitters get the right answer before they submit, so fewer submissions come back through the workflow for correction.
 
 ## Before you start
 
-- Permission: **Design › Manage forms & flows you create and that are shared with you**. To download documents from the **Context** tab only, **Design › View forms & flows** is enough.
+- Permission: **Design › Manage forms & flows you create and that are shared with you**
 - AI assistance is on for the form. See [Turn on the AI assistant for a form](./turn-on-ai-assistant-for-a-form.md).
 - The form has been saved at least once.
+- The form isn't published. On a published form, you can't change the context text or upload documents.
 - Edition: Go, Professional or Enterprise
 
+:::warning
+The context text and the text of every document you upload are sent to an AI service, so the assistant can search them and answer from them. Don't add anything your organization wouldn't share with that service.
+:::
+
 ## Add or edit context text
+
+:::warning
+On a form that has never been saved, text you enter here is lost. Save the form once before you add context text.
+:::
 
 1. Go to **Build › Forms** and open your form.
 2. Select the **Form** tab, then **Context**.
 3. In **Context Text**, enter guidance that helps someone complete the form: who it's for, what each section means, what to have ready.
 4. Select **Save**.
 
-You can enter up to 20,000 characters. The editor doesn't count them for you.
+You can enter up to 20,000 characters by default. The editor doesn't count them for you.
+
+Web addresses in the context text stay plain text: the assistant doesn't open them. If submitters need what's on a web page, paste that content into the context text or upload it as a document.
 
 ## Upload context documents
 
 1. On the **Context** tab, in **Context Documents**, select **Upload file(s)**.
-2. Choose one or more files. You can upload PDF, DOCX, PPTX, XLSX, CSV and TXT files, up to 10 MB each.
-3. Wait while each document is processed. Its status updates every 3 seconds.
+2. Choose one or more files. You can upload PDF, DOCX, PPTX, XLSX, CSV and TXT files, up to 10 MB each by default.
+3. Wait while each document is processed. Its status refreshes every 3 seconds.
+4. When processing has finished, **Save** becomes available. Select **Save**.
 
-## Give a document an alternative name
+A document belongs to the form as soon as it uploads.
 
-Submitters see a document's name in the source chips under an answer. If the file name isn't meaningful to them, give it an alternative name.
+File names are made safe for storage, so spaces and brackets change. For example, "My Policy (2024).pdf" becomes "My_Policy_2024.pdf", and that's the name submitters see. To show a clearer name, see [Manage a form's context documents](./manage-context-documents.md).
 
-1. In **Context Documents**, select the **Edit** button next to the document.
-2. In **Alternative Name**, enter the name submitters should see. You can use up to 100 characters.
-3. Select **Update**.
+### If an upload fails
 
-## Delete a document
+A failed upload shows "Upload error", without the reason. What to do depends on whether **Try again** appears.
 
-1. In **Context Documents**, select the **Delete** button next to the document.
-2. In the **Delete this document?** dialog, select **Delete document**.
+If **Try again** appears, formsflow didn't accept the upload:
 
-The document is removed from the assistant's knowledge. This can't be undone. If no other form uses the document, it's deleted.
+1. Check that the file is a PDF, DOCX, PPTX, XLSX, CSV or TXT file, isn't empty, and is no larger than the size limit (10 MB by default).
+2. If the file breaks one of these rules, fix it and upload it again. **Try again** fails the same way for these files.
+3. If the file meets all of them, select **Try again**. The upload may not have reached the server.
 
-## Download a document
+If there's no **Try again**, formsflow received the file but couldn't process it. These two common reasons also remove the file:
 
-In **Context Documents**, select the **Download** button next to the document.
+- The pages are scanned images with no text. Upload a version with selectable text.
+- The document is too long: more than about 35,000 words by default. Split it into smaller files and upload each one.
 
 ## Check that it worked
 
-Each uploaded document appears in the **Context Documents** list under its alternative name, if it has one, or its file name. Once the form is published, ask the assistant a question your documents answer and check the source chips under the answer.
+- Each document appears in the **Context Documents** list, with no error.
+- After you publish the form, open it under **Submit** and ask the assistant a question your context text or documents answer.
 
 ## Things to know
 
-- Save the form before you add context text. Text entered on a form that has never been saved is lost.
-- If you select **Upload file(s)** on a form that hasn't been saved, formsflow saves the form first. Select **Upload file(s)** again to choose your files.
-- Context text is saved when you save the form and is shared by every version of the form.
-- Web links in the context text are kept as plain text. The assistant doesn't open them.
-- Scanned pages can't be read, because there's no text recognition (OCR). Upload documents that contain real text.
-- The assistant uses about the first 50,000 tokens of text extracted from each document.
-- Only uploaded documents are cited as sources, never the context text.
-- Submitters can download a cited document only when the form allows it. See [Let submitters download cited documents](./turn-on-ai-assistant-for-a-form.md#let-submitters-download-cited-documents).
+- Context text is saved with the form and shared by every version of the form.
+- Scanned pages can't be read, because there's no text recognition (OCR).
+- Only uploaded documents are cited as sources under answers, never the context text.
+- To use the same document on another form, upload it to that form too.
+
+## Next step
+
+[Manage a form's context documents](./manage-context-documents.md)

@@ -17,21 +17,21 @@ In formsflow.ai, you can put an AI assistant beside a form so submitters get ans
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- A form that has been saved at least once. You can create it in the form builder, create it using AI, or import it.
+- A form, made with **Create a form or flow from scratch using Form Builder**, **Create a new form instantly with AI from a prompt, link or image** or **Upload an existing form**, and saved at least once.
 - The form isn't published. On a published form, these settings are read-only.
 - On a multi-tenant installation, AI assistance is on for your organization. See [Turn on AI assistance for your organization](./turn-on-ai-for-your-organization.md).
 - Edition: Go, Professional or Enterprise
 
 ## Turn AI assistance on for the form
 
+:::warning
+On a form that has never been saved, the AI settings aren't saved with its first save. Save the form once before you change anything on the **Context** tab.
+:::
+
 1. Go to **Build › Forms** and open your form.
 2. Select the **Form** tab, then **Context**.
 3. Turn on the switch. Its label changes to **AI form submissions assistance is ON for this form**.
 4. Select **Save**.
-
-:::warning
-On a form that has never been saved, the AI settings aren't saved with its first save. Save the form once before you change anything on the **Context** tab.
-:::
 
 The **Context Text**, **Context Documents** and **AI Settings** sections stay dimmed until the switch is on.
 

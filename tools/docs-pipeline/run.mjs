@@ -55,6 +55,26 @@ function isTechnical(t) { return t.audience === 'technical'; }
 
 const SURFACE_LABEL = { UI: 'formsflow.ai web app', API: 'REST API', MCP: 'MCP connector', 'config/CLI': 'Deployment configuration', Redash: 'Analytics (Redash)' };
 function surfacesOf(row) { return row.surfaces.split(',').map((s) => s.trim()).filter(Boolean); }
+
+// Docs scope (config.docs.scope): which inventory actions the user guide covers.
+// An action is out of scope when its deployment is excluded, or when every one of its
+// surfaces is excluded. In-scope actions lose their excluded surfaces, so the reference
+// page and the brief never mention them.
+const SCOPE = config.docs.scope ?? {};
+const EXCLUDED_DEPLOYMENTS = SCOPE.excludeDeployments ?? [];
+const EXCLUDED_SURFACES = SCOPE.excludeSurfaces ?? [];
+const SHOW_EDITIONS = SCOPE.showEditions !== false;
+function scopedSurfaces(row) { return surfacesOf(row).filter((s) => !EXCLUDED_SURFACES.includes(s)); }
+function inScope(row) { return !EXCLUDED_DEPLOYMENTS.includes((row.deployment ?? '').trim()) && scopedSurfaces(row).length > 0; }
+// Wording that names an excluded surface or deployment, in inventory cells the reference page copies.
+const OUT_OF_SCOPE_WORDING = (() => {
+  const words = [
+    ...EXCLUDED_SURFACES.map((s) => SURFACE_LABEL[s] ?? s),
+    ...(EXCLUDED_SURFACES.includes('API') ? ['\\bAPI\\b'] : []),
+    ...EXCLUDED_DEPLOYMENTS.map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+  ];
+  return words.length ? new RegExp(words.join('|'), 'i') : /(?!)/;
+})();
 function permissionLabel(p) {
   if (/^n\/a \(infrastructure access\)$/i.test(p)) return 'Server access to your installation (self-hosted)';
   return p;
@@ -76,8 +96,11 @@ async function extract() {
   const capOf = new Map(rows.map((r) => [r.action_id, r.capability]));
 
   for (const f of features) {
-    const mine = rows.filter((r) => r.capability === f.capability && r.release === release);
-    if (!mine.length) { console.warn(`! ${f.key}: no rows for capability=${f.capability} release=${release}`); continue; }
+    const all = rows.filter((r) => r.capability === f.capability && r.release === release);
+    if (!all.length) { console.warn(`! ${f.key}: no rows for capability=${f.capability} release=${release}`); continue; }
+    const mine = all.filter(inScope);
+    const outOfScope = all.filter((r) => !inScope(r));
+    const outIds = new Set(outOfScope.map((r) => r.action_id));
     const ordered = orderActions(mine);
 
     const problems = [];
@@ -85,6 +108,12 @@ async function extract() {
       for (const c of required) if (!r[c]) problems.push(`${r.action_id}: empty ${c}`);
       if (surfacesOf(r).includes('UI') && !r.nav_path) problems.push(`${r.action_id}: UI action with no nav_path`);
       for (const p of prereqIds(r.prerequisites)) if (!label.has(p)) problems.push(`${r.action_id}: prerequisite ${p} is not in the inventory`);
+      // The reference page copies these cells as written, and generated pages skip the scope lint,
+      // so out-of-scope wording in them has to be fixed in the inventory.
+      for (const c of ['action', 'permissions', 'nav_path']) {
+        const m = (r[c] ?? '').match(OUT_OF_SCOPE_WORDING);
+        if (OUT_OF_SCOPE_WORDING.source !== '(?!)' && m) problems.push(`${r.action_id}: ${c} mentions "${m[0]}", which is outside the docs scope; reword it in the inventory`);
+      }
     }
 
     const actions = ordered.map((r) => {
@@ -92,7 +121,11 @@ async function extract() {
       const prereqs = prereqIds(r.prerequisites);
       return {
         ...clean,
-        prerequisites_in_feature: prereqs.filter((p) => capOf.get(p) === f.capability),
+        surfaces: scopedSurfaces(r).join(', '),
+        prerequisites_in_feature: prereqs.filter((p) => capOf.get(p) === f.capability && !outIds.has(p)),
+        // Set-up steps outside the docs scope (for example deploying a service): the reader's
+        // installation already has them, or whoever runs it does them. Named, never linked.
+        prerequisites_out_of_scope: prereqs.filter((p) => outIds.has(p)).map((p) => ({ id: p, action: label.get(p) ?? p })),
         prerequisites_elsewhere: prereqs.filter((p) => capOf.get(p) !== f.capability).map((p) => ({ id: p, action: label.get(p) ?? p, capability: capOf.get(p) ?? 'unknown' })),
         prerequisites_text: describePrereqs(r.prerequisites, (id) => `"${label.get(id) ?? id}"`),
         unverified: isUnverified(r),
@@ -102,15 +135,16 @@ async function extract() {
     const dir = buildDir(f);
     fs.rmSync(dir, { recursive: true, force: true });
     write(path.join(dir, 'actions.json'), JSON.stringify(actions, null, 2));
-    write(path.join(dir, 'brief.md'), brief(f, actions, problems));
+    write(path.join(dir, 'brief.md'), brief(f, actions, problems, outOfScope));
     write(path.join(pagesDir(f), 'reference.md'), referencePage(f, actions));
     write(path.join(pagesDir(f), '_category_.json'), JSON.stringify({ label: f.title, position: f.position, link: { type: 'doc', id: `${f.key}/index` } }, null, 2) + '\n');
     console.log(`✓ ${f.key}: ${actions.length} actions, ${actions.filter((a) => a.unverified).length} with unverified behaviour, ${problems.length} data problems -> ${path.relative(SITE, dir)}`);
+    if (outOfScope.length) console.log(`    out of docs scope: ${outOfScope.map((r) => r.action_id).join(', ')}`);
     problems.forEach((p) => console.log(`    - ${p}`));
   }
 }
 
-function brief(f, actions, problems) {
+function brief(f, actions, problems, outOfScope = []) {
   const terms = termsFor(f);
   const statuses = [...new Set(actions.map((a) => a.status))];
   const lines = [
@@ -120,17 +154,32 @@ function brief(f, actions, problems) {
     `Status in inventory: ${statuses.join(', ')}${statuses.includes('beta') ? ' → every page carries the beta notice' : ''}`,
     `Output folder: \`${path.relative(SITE, pagesDir(f)).replace(/\\/g, '/')}\` (reference.md and _category_.json are generated; don't edit them)`,
     '',
+  ];
+  if (EXCLUDED_DEPLOYMENTS.length || EXCLUDED_SURFACES.length || !SHOW_EDITIONS) {
+    lines.push('## Docs scope', '');
+    if (EXCLUDED_DEPLOYMENTS.length || EXCLUDED_SURFACES.length) {
+      lines.push(
+        'These pages describe what people do in the formsflow.ai web app. They contain no deployment or installation steps, no environment variables, no API calls or endpoints, and no instructions specific to self-hosted or single-tenant installations.',
+        `Out of scope for this version: ${[...EXCLUDED_DEPLOYMENTS.map((d) => `${d} deployment`), ...EXCLUDED_SURFACES.map((s) => `the ${SURFACE_LABEL[s] ?? s}`)].join(', ')}.`,
+      );
+      if (outOfScope.length) lines.push(`These actions are left out of the pages: ${outOfScope.map((r) => `${r.action_id} (${r.action})`).join('; ')}. Where an action below depends on one, say the reader's installation needs it set up by whoever runs it (on SaaS it already is), and don't describe how.`);
+    }
+    if (!SHOW_EDITIONS) lines.push('Editions are not confirmed for this version: don\'t state which editions include the feature, on any page.');
+    lines.push('');
+  }
+  lines.push(
     '## Actions, in prerequisite order',
     '',
     'Order follows the inventory\'s one-step-back prerequisites. Each action must land in exactly one how-to page\'s `actions` front matter.',
     '',
-  ];
+  );
   for (const a of actions) {
     lines.push(`### ${a.action_id}: ${a.action}${a.unverified ? '  ⚠ contains unverified behaviour' : ''}`);
-    const fields = ['purpose', 'permissions', 'surfaces', 'nav_path', 'edition', 'deployment', 'status', 'concepts', 'limitations', 'notes', 'existing_doc'];
+    const fields = ['purpose', 'permissions', 'surfaces', 'nav_path', SHOW_EDITIONS && 'edition', 'deployment', 'status', 'concepts', 'limitations', 'notes', 'existing_doc'].filter(Boolean);
     for (const k of fields) if (a[k]) lines.push(`- **${k}:** ${a[k]}`);
     lines.push(`- **before this:** ${a.prerequisites_text}`);
     if (a.prerequisites_elsewhere.length) lines.push(`- **prerequisites outside this feature (not documented in this version yet; name them, don't link):** ${a.prerequisites_elsewhere.map((p) => `${p.action} (${p.capability})`).join('; ')}`);
+    if (a.prerequisites_out_of_scope.length) lines.push(`- **set-up outside the docs scope (the installation needs it; on SaaS it's done; don't describe how or link):** ${a.prerequisites_out_of_scope.map((p) => p.action).join('; ')}`);
     lines.push('');
   }
   const userTerms = terms.filter((t) => !isTechnical(t));
@@ -140,7 +189,8 @@ function brief(f, actions, problems) {
     for (const t of userTerms) lines.push(`- **${t.term}:** ${t.explanation} _(also called: ${t.alsoCalled})_`);
     lines.push('');
   }
-  if (techTerms.length) {
+  // Technical terms only belong on self-hosted and developer pages; none exist when those are out of scope.
+  if (techTerms.length && !EXCLUDED_DEPLOYMENTS.includes('Self-hosted')) {
     lines.push('## Technical terms (self-hosted and developer pages only)', '', 'Explain these only on pages for self-hosted administrators or developers, and only where the reader needs them to do the task. Keep them off pages for designers, administrators working in the app, and submitters.', '');
     for (const t of techTerms) lines.push(`- **${t.term}:** ${t.explanation} _(also called: ${t.alsoCalled})_`);
     lines.push('');
@@ -164,7 +214,7 @@ function referencePage(f, actions) {
     `title: "${f.title}: reference"`,
     'sidebar_label: Reference',
     'sidebar_position: 90',
-    `description: "Every ${inSentence(f.title)} action in formsflow.ai ${rel.label}: the permission it needs, where to find it, and which editions include it."`,
+    `description: "Every ${inSentence(f.title)} action in formsflow.ai ${rel.label}: the permission it needs${SHOW_EDITIONS ? ', where to find it, and which editions include it' : ' and where to find it'}."`,
     'generated: true',
     '---',
     '',
@@ -177,7 +227,7 @@ function referencePage(f, actions) {
     '',
     '## Availability',
     '',
-    `- **Editions:** ${editions.join(', ') || 'not stated'}`,
+    ...(SHOW_EDITIONS ? [`- **Editions:** ${editions.join(', ') || 'not stated'}`] : []),
     `- **Deployment:** SaaS and self-hosted${selfHostedOnly.length ? `. Self-hosted only: ${selfHostedOnly.map((a) => inSentence(a.action)).join('; ')}` : ''}`,
     '',
     '## Actions and permissions',
@@ -300,6 +350,18 @@ function lintFeature(f, dir) {
     for (const p of config.lint.internalPatterns) {
       const m = body.match(new RegExp(p, 'i'));
       if (m) errors.push(`${where}: internal or unfinished marker "${m[0]}" must not ship`);
+    }
+    // Docs scope: written pages describe the web app only. Generated pages are built from
+    // scoped data, so they're exempt (the reference page's Availability line names deployments).
+    if (!fm.generated) {
+      for (const p of config.lint.outOfScopePatterns ?? []) {
+        const m = body.match(new RegExp(p));
+        if (m) errors.push(`${where}: "${m[0]}" is outside the docs scope (deployment, API or self-hosted detail)`);
+      }
+    }
+    if (!SHOW_EDITIONS) {
+      const m = body.match(/\bEditions?\b\s*[:|]|\bGo, Professional\b/);
+      if (m) errors.push(`${where}: "${m[0]}" states editions, which aren't confirmed for this version`);
     }
     if (/<Tabs|<details/i.test(body)) errors.push(`${where}: tabs/collapsibles hide content from agents; use headings`);
     // Translation placeholders mean nothing to a reader: quote messages with an example value.

@@ -1,62 +1,89 @@
 ---
 title: Set your organization's display name and button style
 sidebar_label: Set your display name and button style
-sidebar_position: 20
-description: Open Manage › Appearance, set your organization's display name and button shape, check them in the live preview and save.
+sidebar_position: 10
+description: Add your organization's name to the formsflow.ai sidebar, choose rounded or square buttons, check them in the preview and save them for everyone.
 actions: [app-styling.open, app-styling.set-display-name, app-styling.choose-button-shape, app-styling.preview, app-styling.update]
 ---
 
 # Set your organization's display name and button style
 
-Put your organization's name in the formsflow.ai menu and match the app's buttons to your house style. When you're done, everyone who signs in sees your name under the logo and your chosen button shape across the app.
+Give formsflow.ai your organization's name and choose the shape of its buttons, so the people who fill in your forms and work on your tasks know whose app they're in. When you're done, everyone sees your name in the sidebar and your button shape the next time they load a page.
 
 ## Before you start
 
 - Permission: **Manage › App styling**
+- Edition: Go, Professional or Enterprise.
 
 ## Open the Appearance settings
 
-1. Open the sidebar menu and go to **Manage**.
+1. In the sidebar, select **Manage**.
 2. Select the **Appearance** tab.
 
-If you don't see **Manage** in the sidebar, add `/admin` to your formsflow address instead. On a multi-tenant installation, the path is `/tenant/your-tenant-key/admin`. The sidebar shows **Manage** only to users who can also manage users, roles or dashboards. When **Manage › App styling** is your only administration permission, `/admin` opens on the **Appearance** tab.
+The sidebar shows **Manage** only to people who can also manage users, roles or dashboards. If **Manage** isn't in your sidebar, open the page by its address instead:
 
-Don't confuse **Appearance** with the **Style** tab: **Style** changes how forms look, not the app.
+1. In your browser's address bar, add `/admin` to the end of your formsflow address. On an installation with several tenants, add `/tenant/your-tenant-key/admin` instead.
+2. If the page doesn't open on **Appearance**, select the **Appearance** tab.
 
-## Set the display name
+:::warning Save before you leave this tab
+Your changes are kept only until you leave the page. If you move to another **Manage** tab or select something in the sidebar before you select **Update**, your changes are dropped without a prompt. Your browser asks first only when you reload, close the tab or type a new address.
+:::
 
-1. Under **Display name**, type your organization's name. You can use up to 20 characters.
-2. To show no name, clear the field.
+## Set your display name
 
-The menu shows the first 15 characters followed by "…", with the full name when you point at it. When you've uploaded a logo, the name is also used as its alternative text for screen readers.
+1. In **Display name**, type your organization's name, up to 20 characters.
+
+To show no name, leave **Display name** empty. A name made only of spaces counts as no name, and spaces at the start or end are removed when you save.
+
+The name shows under the logo at the top of the expanded sidebar, above the menu, and in the phone menu. The sidebar shows the first 15 characters followed by "…", and people see the full name when they point at it. When you've uploaded a logo, the name is also the logo's text alternative, which screen readers announce.
+
+The name doesn't appear on the Home page, the account page, the browser tab's title or the login screen.
 
 ## Choose rounded or square buttons
 
 1. Under **Buttons**, select **Rounded** or **Square**.
 
-**Rounded** is the default. The shape applies to the app's own buttons throughout formsflow. Buttons inside forms, in the form builder and in published forms, keep the shape set in **Manage › Style**.
+**Rounded** is the default. **Square** buttons have slightly rounded corners.
 
-## Preview your changes
+The shape applies to the app's own buttons throughout formsflow, such as **Update** and **Cancel**. It doesn't change:
 
-The panel on the right is a scaled-down live copy of your Home page and menu. It shows your draft display name, logo and button shape as you edit, before you save. The menu in the preview opens expanded so you can see the logo and name.
+- buttons that show only an icon
+- buttons inside forms: published forms, drafts and submissions use the button shape set in **Manage › Style**
+- buttons on the form builder's canvas
 
-The preview is view-only: you can't click or navigate in it.
+## Check your changes in the preview
+
+The preview panel on the right of the page is a small live copy of your own Home page and menu. It shows your display name, logo and button shape as you change them, before anything is saved. Its sidebar opens expanded so you can see the logo and name.
+
+The preview is for viewing only: you can't select or move around in it.
+
+If the preview can't load, or hasn't loaded after 20 seconds, it shows the message "Preview unavailable. Reopen this tab to try again." To try again, leave **Appearance** and come back to it: move to another **Manage** tab and back, or reload the page. Leaving the tab or reloading drops changes you haven't saved, so select **Update** first if you want to keep them.
 
 ## Save your changes
 
+:::warning Changes apply to everyone
+**Update** saves your changes for your whole organization straight away, with no confirmation. Other users see them the next time they load a page.
+:::
+
 1. Select **Update**.
 
-**Update** stays disabled until you change something. There's no confirmation step: your changes are saved straight away.
+**Update** is unavailable until you change something, and while a save is in progress.
 
 ## Check that it worked
 
-You see the message "Appearance updated successfully", and your own page updates without a reload. Other users see the change the next time they load a page.
+- A toast shows "Appearance updated successfully".
+- Your own page updates without reloading. Expand the sidebar to see your display name under the logo.
+- Your saved values stay in **Display name** and **Buttons**, and **Update** is unavailable again until your next change.
 
-If saving fails, you see the reason from the server, or "Appearance could not be saved. Your previous settings are unchanged."
+If the save fails, a message appears over the preview for 5 seconds, starting with "Error:". It shows either the reason the server gave, or "Appearance could not be saved. Your previous settings are unchanged."
+
+Your previous settings stay in place and your edits stay on the page, so you can select **Update** again. If you were also saving a new logo, see [Add or remove your organization's logo](./add-or-remove-your-logo.md#if-your-logo-isnt-accepted).
 
 ## Things to know
 
-- If the preview hasn't loaded after 20 seconds, it shows "Preview unavailable. Reopen this tab to try again."
-- If you leave the page with unsaved changes, your browser asks whether you want to leave. formsflow doesn't save drafts.
-- The display name appears only in the expanded sidebar and the mobile menu. It doesn't appear on Home, the account page, the browser tab title or the login screen.
-- To add a logo, see [Add or remove your organization's logo](./add-or-remove-your-logo.md).
+- The preview shows your edits to you only. Nobody else sees them until you select **Update**.
+- If you change the appearance through the REST API, send the display name and button shape in the same request: `PUT /branding` resets any text field you leave out.
+
+## Next step
+
+[Add or remove your organization's logo](./add-or-remove-your-logo.md)

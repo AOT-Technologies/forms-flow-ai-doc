@@ -2,8 +2,9 @@
 // formsflow.ai user-guide docs pipeline.
 //
 //   extract  inventory CSV  -> build/<release>/<feature>/{actions.json, brief.md, pages/reference.md}
-//   prompt   brief + skill  -> build/<release>/<feature>/<stage>-prompt.md   (stage: writer | verifier | editor)
-//   draft    runs writer -> verifier -> editor through `claude -p` (needs the Claude Code CLI)
+//   prompt   brief + skill  -> build/<release>/<feature>/<stage>-prompt.md   (stage: writer | verifier | editor | principles)
+//   draft    runs writer -> verifier -> editor -> principles through `claude -p` (needs the Claude Code CLI);
+//            principles is a report-only design principles review written to review-notes.md
 //   lint     deterministic checks on build/<release>/<feature>/pages
 //   publish  copies pages into docs/<feature>/ (the next version); cut the release with docs:version
 //
@@ -47,6 +48,10 @@ function mdx(s) { return String(s ?? '').replace(/</g, '&lt;').replace(/>/g, '&g
 // "Application styling" -> "application styling", "AI-assisted submissions" stays as is.
 function inSentence(s) { return String(s).replace(/^([A-Z])(?![A-Z])/, (c) => c.toLowerCase()); }
 function isUnverified(row) { return /live test pending|code reading|unverified|not yet confirmed/i.test(`${row.limitations} ${row.notes}`); }
+// Glossary audience: "user" terms (what people see in the app) go on the generated reference page;
+// "technical" terms (infrastructure) belong only on self-hosted and developer pages.
+function termsFor(f) { return glossary.filter((g) => g.capability === f.capability); }
+function isTechnical(t) { return t.audience === 'technical'; }
 
 const SURFACE_LABEL = { UI: 'formsflow.ai web app', API: 'REST API', MCP: 'MCP connector', 'config/CLI': 'Deployment configuration', Redash: 'Analytics (Redash)' };
 function surfacesOf(row) { return row.surfaces.split(',').map((s) => s.trim()).filter(Boolean); }
@@ -106,7 +111,7 @@ async function extract() {
 }
 
 function brief(f, actions, problems) {
-  const terms = glossary.filter((g) => g.capability === f.capability);
+  const terms = termsFor(f);
   const statuses = [...new Set(actions.map((a) => a.status))];
   const lines = [
     `# Brief: ${f.title} (formsflow.ai ${rel.label})`,
@@ -128,9 +133,16 @@ function brief(f, actions, problems) {
     if (a.prerequisites_elsewhere.length) lines.push(`- **prerequisites outside this feature (not documented in this version yet; name them, don't link):** ${a.prerequisites_elsewhere.map((p) => `${p.action} (${p.capability})`).join('; ')}`);
     lines.push('');
   }
-  if (terms.length) {
-    lines.push('## Glossary for this feature', '');
-    for (const t of terms) lines.push(`- **${t.term}:** ${t.explanation} _(also called: ${t.alsoCalled})_`);
+  const userTerms = terms.filter((t) => !isTechnical(t));
+  const techTerms = terms.filter(isTechnical);
+  if (userTerms.length) {
+    lines.push('## Glossary for this feature: terms people see in the app', '', 'Use these words, with these meanings, on every page. They also appear on the generated reference page.', '');
+    for (const t of userTerms) lines.push(`- **${t.term}:** ${t.explanation} _(also called: ${t.alsoCalled})_`);
+    lines.push('');
+  }
+  if (techTerms.length) {
+    lines.push('## Technical terms (self-hosted and developer pages only)', '', 'Explain these only on pages for self-hosted administrators or developers, and only where the reader needs them to do the task. Keep them off pages for designers, administrators working in the app, and submitters.', '');
+    for (const t of techTerms) lines.push(`- **${t.term}:** ${t.explanation} _(also called: ${t.alsoCalled})_`);
     lines.push('');
   }
   lines.push('## Code to verify against', '', 'Read-only. Use `git -C <repo> grep <pattern> <ref>` and `git -C <repo> show <ref>:<path>`; these are the refs the release is built from.', '');
@@ -146,7 +158,7 @@ function referencePage(f, actions) {
   const beta = actions.some((a) => a.status === 'beta');
   const editions = [...new Set(actions.flatMap((a) => a.edition.split(',').map((s) => s.trim()).filter(Boolean)))];
   const selfHostedOnly = actions.filter((a) => a.deployment === 'Self-hosted');
-  const terms = glossary.filter((g) => g.capability === f.capability);
+  const terms = termsFor(f).filter((t) => !isTechnical(t));
   const out = [
     '---',
     `title: "${f.title}: reference"`,
@@ -199,7 +211,7 @@ function promptFor(f, stage) {
     '',
     '---',
     '',
-    `Working directory: the docs site root. Write pages to \`${out}/\`. Write review notes to \`${notes}\`.`,
+    `Working directory: the docs site root. The pages are in \`${out}/\` (edit them only if your skill says so). Write review notes to \`${notes}\`.`,
     `Docs version: ${rel.version} (label ${rel.label}). Pages publish to ${config.docs.docsDir}/<feature>/ and ship in that version when it is cut with docs:version.`,
     '',
     b,
@@ -218,7 +230,11 @@ async function prompt() {
 
 // ---------- draft (headless Claude Code) ----------
 async function draft() {
-  const stages = ['writer', 'verifier', 'editor'];
+  // principles runs last and only reports: it must see the pages as they will publish.
+  const all = ['writer', 'verifier', 'editor', 'principles'];
+  // --stage <name> reruns one stage on the existing build, for example after a skill change.
+  if (args.stage && !all.includes(args.stage)) die(`Unknown stage ${args.stage}. Known: ${all.join(', ')}`);
+  const stages = args.stage ? [args.stage] : all;
   const tools = 'Read,Glob,Grep,Write,Edit,Bash(git -C *),Bash(git grep *),Bash(git show *)';
   for (const f of features) {
     for (const stage of stages) {
@@ -230,7 +246,7 @@ async function draft() {
       write(path.join(buildDir(f), `${stage}-log.md`), r.stdout);
     }
   }
-  console.log('Drafts written. Run lint next, then read review-notes.md and verify-report.md before publishing.');
+  console.log('Drafts written. Run lint next, then read review-notes.md (including "Design principles") and verify-report.md before publishing.');
 }
 
 // ---------- lint ----------
@@ -286,6 +302,8 @@ function lintFeature(f, dir) {
       if (m) errors.push(`${where}: internal or unfinished marker "${m[0]}" must not ship`);
     }
     if (/<Tabs|<details/i.test(body)) errors.push(`${where}: tabs/collapsibles hide content from agents; use headings`);
+    // Translation placeholders mean nothing to a reader: quote messages with an example value.
+    for (const m of body.matchAll(/\{\{\s*[\w.]+\s*\}\}|\\\{\\\{\s*[\w.]+\s*\\\}\\\}/g)) errors.push(`${where}: placeholder "${m[0]}" in a quoted message; use an example value (for example "Last sent at 2:45 PM today.")`);
     if (/—/.test(prose.replace(/^\|.*\|$/gm, ''))) warnings.push(`${where}: em dashes in prose (editor pass should remove most)`);
     if (beta && !/:::(info|caution|warning|note)\s+Beta/i.test(body)) errors.push(`${where}: feature is beta; page needs the ":::info Beta" notice`);
 

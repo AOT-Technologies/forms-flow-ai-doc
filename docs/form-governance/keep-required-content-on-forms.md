@@ -8,12 +8,13 @@ actions: [governed-content.required-on-form, governed-content.reposition-block, 
 
 # Keep required content on your forms
 
-Your organization's required wording, such as a privacy notice, belongs on every form respondents fill in. formsflow.ai adds required content to new forms for you and stops you publishing a form that's missing it.
+Your organization's required wording, such as a privacy notice, belongs on every form respondents fill in. formsflow.ai adds required content to new forms for you, and stops you publishing a form from the web app while required content is missing.
 
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- Your organization has at least one required block. An administrator creates it. See [Create a block of governed content](create-a-block.md).
+- Your organization has at least one required block. A content administrator creates it. See [Create a block of approved wording](create-a-block.md).
+- To add missing required content: a form you created with **Create New Form**, from scratch or with AI, or uploaded with **Upload an existing form**.
 
 ## Get required content on a new form
 
@@ -21,9 +22,9 @@ Your organization's required wording, such as a privacy notice, belongs on every
 2. Select **Create New Form**.
 3. Select **Create a form or flow from scratch using Form Builder**, or create the form with AI.
 
-The **Builder** opens with every active required block already on the form. The blocks go at the end of the form. On a new form, that's below the **Submit** button. On a wizard form, they go on the last page. To put them somewhere else, follow the steps in Move a governed block on a form, below.
+The **Builder** opens with every active required block already on the form. The blocks go at the end of the form, which on a new form is below the **Submit** button. On a wizard form, they go on the last page. To put them above **Submit**, move them as described below.
 
-A message at the top of the builder says "This form includes content your organization requires." Select **Learn more** to open the form's **Content** tab, or select **×** to dismiss the message for this form in this browser. Dismissing it isn't remembered until the form has been saved once, so on a new form the message can come back.
+A message at the top of the builder says "This form includes content your organization requires." Select **Learn more** to open the form's **Content** tab. Select **×** to dismiss the message for this form in this browser. Dismissing it is remembered only after the form has been saved once, so on a new form the message can come back.
 
 A form uploaded with **Upload an existing form** doesn't get required content when it's created. Add it before publishing, as described in [Add missing required content and publish](#add-missing-required-content-and-publish).
 
@@ -33,38 +34,37 @@ A governed block is locked. You can drag it to a new place on the form, but you 
 
 1. Go to **Build › Forms** and open your form.
 2. On the **Form** tab, open **Builder**.
-3. Find the block. Its strip shows **Governed**, the owner and policy reference (for example, **Owned by Privacy Office · Privacy Policy 4.2**), and **Locked**.
+3. Find the block. Its strip shows **Governed**, the owner and policy reference (for example, "Owned by Privacy Office · Privacy Policy 4.2"), and **Locked**.
 4. Drag the block to where you want it, for example above the **Submit** button.
 
    :::warning
-   Deleting a panel, columns or wizard page that holds a governed block removes the block too. If it's a required block the form had when it was last saved, formsflow.ai won't save the form, unless you have **Manage › Governed content** or the admin role. To delete the container, drag the block out of it first.
+   Deleting a panel, columns or wizard page that holds a governed block removes the block too. If it's a required block the form had when it was last saved, formsflow won't save the form, unless you have **Manage › Governed content** or the admin role. Drag the block out of the container before you delete the container.
    :::
 
 5. Select **Save**.
 
+If formsflow won't save your form because a governed block was changed or a required block was removed, ask someone with **Manage › Governed content** or the admin role to make the change.
+
 ## Add missing required content and publish
 
-A form is missing required content when it was created before a required block existed, was uploaded with **Upload an existing form**, or doesn't carry an optional block that an administrator has since changed to required. While it's missing, **Publish** is disabled.
+A form is missing required content when it was created before a required block existed, was uploaded with **Upload an existing form**, or doesn't carry an optional block that has since been changed to required. While it's missing, **Publish** is disabled and a warning banner shows above the page header:
 
-:::warning
-Unpublishing a form makes it unavailable for new submissions. If you unpublish a form in step 1, it stays that way until you publish it again.
-:::
+"Required content is missing from this form. This form was changed outside the builder. Adding it restores the content and publishes."
 
-1. Go to **Build › Forms** and open your form. If it's published, unpublish it first: the alert shows only on unpublished forms.
-2. Read the warning banner above the page header. It says required content is missing from the form.
+The banner shows only on unpublished forms. If your form is published, unpublish it first.
+
+1. Go to **Build › Forms** and open your form.
 
    :::warning
    **Add it** adds the missing blocks and then starts publishing the form. The form is saved and published only when you confirm.
    :::
 
-3. Select **Add it**.
-4. If the form hasn't been migrated, the migration dialog opens first. Complete it.
-5. If the form has no title, a dialog asks you to name it. Enter a name.
-6. In the publish confirmation, select **Publish This Form**.
+2. In the banner, select **Add it**.
+3. If the form hasn't been migrated, the migration dialog opens first. Complete it.
+4. If the form has no title, a dialog asks you to name it. Enter a name.
+5. In the publish confirmation, select **Publish This Form**.
 
-The missing blocks go just above the **Submit** button if **Submit** is the last thing on the form, and at the end of the form otherwise. To put them somewhere else, select **Cancel** in step 6, move the blocks, then save and publish as usual.
-
-If you select **Cancel**, the blocks stay on the form as an unsaved change and the banner goes away. Select **Save**, then publish as usual.
+The missing blocks go at the end of the form. To put them somewhere else before you publish, select **Cancel** in step 5. The blocks stay on the form as an unsaved change and the banner goes away. Move the blocks, select **Save**, then publish as usual.
 
 ## Check that it worked
 

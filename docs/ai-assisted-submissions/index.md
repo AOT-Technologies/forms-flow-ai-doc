@@ -2,7 +2,7 @@
 title: AI-assisted submissions
 sidebar_label: Overview
 sidebar_position: 1
-description: How the AI assistant answers submitters' questions while they fill in a form, who sets it up, what it needs, and its limits.
+description: How the formsflow.ai AI assistant helps people fill in forms, what it draws on, who sets it up, and its limits.
 actions: []
 ---
 
@@ -12,62 +12,73 @@ actions: []
 AI-assisted submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-People filling in a form often stop to ask what a question means or which rules apply to them. Some give up, and some guess. A wrong guess comes back as rework once the submission reaches its workflow.
-
-With AI-assisted submissions in formsflow.ai, a form designer gives a form its own knowledge: guidance text and reference documents. An AI assistant then appears beside the form and answers the submitter's questions from that knowledge, so more submissions arrive complete and correct before the workflow picks them up.
-
-The assistant answers questions. It doesn't fill in the form. The submitter still submits the form, and the form's workflow starts as usual.
+People filling in a form often get stuck on a question: they don't know what a field means, which rule applies to them, or where the guidance is. They stop, search a policy document, or give up and call someone. In formsflow.ai, you can add an AI assistant to a form. People can then ask about the form while they fill it in, and get answers based on information you choose.
 
 ## How it works
 
-- AI assistant service: a separate service answers questions and reads the documents designers upload. On SaaS it's provided for you. On a self-hosted installation, your administrator deploys and connects it.
-- Organization AI switch: on a multi-tenant installation, an organization administrator turns AI assistance on for the whole organization. Until then, designers can't turn it on for a form.
-- Form AI settings: each form has its own AI settings on its **Context** tab. AI assistance is off for every form until a designer turns it on. The settings are saved with the form and shared by every version of the form.
-- Knowledge base: the assistant answers from the form's own fields, the form's context text and the documents uploaded to the form.
-- Multi-turn chat: when a form allows chat, submitters type questions and the assistant answers. It keeps the last few questions and answers in mind for follow-ups. When a form doesn't allow chat, submitters see only the welcome text and notices.
-- Citations: when a form allows document downloads, chips under each answer list the uploaded documents the assistant looked up. Submitters select a chip to open the document.
-- Disclaimer and privacy notice: the assistant tells submitters it's AI and can make mistakes. It shows a privacy notice (the organization's own, or a built-in one) and asks them to select **I understand** before they start.
-- Sessions: each conversation is stored on the formsflow server, for that submitter and that version of the form. Reloading the page in the same browser picks it up where it left off.
+### The assistant
+
+When a form has AI assistance turned on, the assistant appears in the bottom-right corner of the page for signed-in people who open it. It opens each time the page loads. It shows a welcome message, a reminder that it's AI and can make mistakes, and a **Privacy Policy** button that shows the organization's privacy notice. The person selects **I understand** to continue.
+
+The assistant answers questions. It doesn't fill in the form for anyone.
+
+### What the assistant knows
+
+The assistant answers from three sources:
+
+- The form's fields: the questions the form asks.
+- Context text: written guidance that the form designer adds to the form.
+- Context documents: files that the form designer uploads, such as a policy, a guide or a fee table. Supported types are PDF, DOCX, PPTX, XLSX, CSV and TXT.
+
+Together, the context text and documents are the form's knowledge base. The assistant doesn't follow links. A web address in the context text stays as plain text.
+
+### Chat
+
+Chat is a separate choice for each form. With chat on, the person can type questions and have a back-and-forth conversation. The assistant uses up to the last 5 exchanges to understand follow-up questions. With chat off, the assistant shows only its welcome message, disclaimer and privacy notice, with no question box.
+
+### Sources
+
+Under an answer, the assistant can list the uploaded documents it found for the question, and the person can open them. This happens only when the form allows people to download documents. Context text is never listed as a source.
+
+### Conversations
+
+The conversation is kept for each person and each version of the form. If the person reloads the page in the same browser, the conversation comes back. Opening a draft of the same form version shows the same conversation.
+
+### What leaves formsflow
+
+To answer, formsflow sends the person's question, the recent conversation, details of the form's fields, its context text and the matching passages from its documents to the AI model provider. Your organization's privacy notice tells people how this information is used and stored.
 
 ## Who does what
 
-| Role | What they do | Permission |
+| Who | What they do | Permission |
 | --- | --- | --- |
-| Self-hosted administrator | Deploys and connects the AI assistant service | Server access to your installation |
 | Organization administrator | Turns AI assistance on for the organization and sets the privacy notice | **Manage › Organization (Billing)** |
-| Form designer | Turns the assistant on for a form, gives it knowledge, manages its documents, and sets how it greets submitters | **Design › Manage forms & flows you create and that are shared with you** |
-| Submitter | Opens the assistant on a form, asks questions and checks sources | **Submit › Manage submissions (create, save drafts, resubmit)** |
+| Form designer | Turns the assistant on for a form, adds context text and documents, and chooses chat and download settings | **Design › Manage forms & flows you create and that are shared with you** |
+| Form designer or reviewer | Downloads a form's context documents from the form | **Design › View forms & flows** |
+| Person filling in the form | Opens the assistant, asks questions and opens sources | **Submit › Manage submissions (create, save drafts, resubmit)** |
+
+A person can do an action if any of their roles grants the permission.
 
 ## What you need
 
-- Edition: Go, Professional or Enterprise.
-- Deployment: SaaS or self-hosted. A self-hosted installation needs the AI assistant service deployed and connected.
-- A saved form: AI settings, context text and documents can only be added to a form that has been saved at least once.
-- An unpublished form while you set it up: on a published form, the AI settings are read-only.
-- A published form for submitters: submitters use the assistant on the published form.
-
-## What happens to the data
-
-Submitters' questions and recent conversation, and the form knowledge needed to answer them, are sent to an AI service. So are the context text and the text of uploaded documents, so the assistant can search them. Conversations are stored on the formsflow server.
-
-The assistant's built-in privacy text reminds submitters not to share personal or sensitive information in the chat. An organization that sets its own privacy notice replaces that text.
+- The AI assistant service. Your installation needs it set up by whoever runs it. On SaaS, it's already set up.
+- AI assistance allowed for your organization. If a form's **Context** tab says AI assistance isn't available for your organization, an organization administrator turns it on under **Manage › Organization › AI Permissions**.
+- A saved, unpublished form to set up, and then a published form for people to use.
+- Signed-in users. People who open a public form link without signing in don't get the assistant.
 
 ## Known limits
 
-- Only signed-in submitters get the assistant. Anonymous users on a public form link don't.
 - The assistant isn't available on bundled forms, and it doesn't appear in the form preview.
-- There are no help icons on individual fields. To ask about a field, the submitter names it in the chat.
-- Scanned documents can't be read, because there's no text recognition (OCR).
-- Only uploaded documents are cited as sources, never the context text.
-- Links in the context text aren't opened. The assistant reads only the text itself.
-- Submitters can't clear their conversation history.
+- The form's AI settings, context text and documents are shared by every version of the form.
+- You can't change a form's AI settings while the form is published. Unpublish it first.
+- Scanned pages can't be read. Upload documents with selectable text.
+- Each document can be up to 10 MB and about 35,000 words of text.
+- People can't clear their conversation history.
 
 ## Next steps
 
-- [Deploy and connect the AI assistant service](./deploy-ai-assistant-service.md) (self-hosted administrators)
-- [Turn on AI assistance for your organization](./turn-on-ai-for-your-organization.md) (organization administrators)
-- [Turn on the AI assistant for a form](./turn-on-ai-assistant-for-a-form.md) (form designers)
-- [Give the assistant knowledge about your form](./add-knowledge-to-a-form.md) (form designers)
-- [Manage a form's context documents](./manage-context-documents.md) (form designers)
-- [Get help from the AI assistant while filling in a form](./get-help-from-the-assistant.md) (submitters)
-- [Reference: every action and its permission](./reference.md)
+- [Turn on AI assistance for your organization](./turn-on-ai-assistance-for-your-organization.md)
+- [Turn on the AI assistant for a form](./turn-on-the-ai-assistant-for-a-form.md)
+- [Give the assistant information about your form](./add-context-for-the-assistant.md)
+- [Rename, delete or download context documents](./manage-context-documents.md)
+- [Get help from the AI assistant while you fill in a form](./get-help-from-the-ai-assistant.md)

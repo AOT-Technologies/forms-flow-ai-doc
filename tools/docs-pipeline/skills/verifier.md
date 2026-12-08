@@ -41,7 +41,7 @@ Edit the pages directly to fix or remove claims. Don't add new material beyond c
 - beta features carry the `:::info Beta` notice on every page
 - no `{{…}}` placeholders in quoted messages (use example values)
 - technical terms from the brief appear only on self-hosted and developer pages
-- when the brief has a **Docs scope** section, no page adds an installation-level condition the brief doesn't state ("…unless your installation uses a different address")
+- when the brief has a **Docs scope** section, no page adds an installation-level condition the brief doesn't state ("…unless your installation uses a different address"), and no page says a number is a default the installation can change ("That's the default; whoever runs your installation can change it"): state the number plainly
 
 ## Check the generated reference page (report only)
 

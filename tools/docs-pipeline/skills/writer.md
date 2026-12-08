@@ -106,6 +106,7 @@ These pages are public. Keep all of this out of them:
   - no deployment or installation steps, environment variables, configuration files, or infrastructure names;
   - no API calls, endpoints or request details;
   - no instructions specific to self-hosted or single-tenant installations;
+  - no installation-level conditions the brief doesn't state: when the brief gives a value plainly ("opens an email to support@formsflow.ai"), don't add that an installation can change it. Where the brief itself makes behaviour depend on the installation's set-up ("when your installation has automatic sync set up"), keep that, without naming the setting;
   - no editions, when the scope says they aren't confirmed.
 
   A set-up step outside the scope can still be a prerequisite: say the installation needs it, set up by whoever runs it, and that on SaaS it already is. Don't explain how. A configurable default is stated as a plain number ("up to 24 hours"). Lint fails on any of these.

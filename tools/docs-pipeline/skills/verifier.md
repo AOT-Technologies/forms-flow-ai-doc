@@ -13,6 +13,7 @@ For every page in the output folder except the generated `reference.md`, list ea
 - editions, deployment (SaaS / self-hosted) and settings or environment variables
 - statements about what happens next (sync, workflow start, what a reviewer sees)
 - the **conditions** on each of those: does the code make it depend on a setting, a mode, a deployment variable, the connection or the reader's role? A claim that's true in one code path and stated unconditionally is wrong.
+  When the brief has a **Docs scope** section and states a value or behaviour plainly, a condition that only an installation's configuration can trigger (a deployment variable, an installation setting, single-tenant versus multi-tenant) doesn't go on the page: the brief's value is what readers on SaaS get. Log the condition in the review notes instead. Where the brief already makes the behaviour depend on the installation's set-up, keep that condition, without naming the setting.
 - the **kind of message**: toast, banner, dialog, inline note, browser confirm box. Check it in the component, not only the string.
 - whether a number is fixed or a configurable default (an environment variable with a default value)
 
@@ -40,6 +41,7 @@ Edit the pages directly to fix or remove claims. Don't add new material beyond c
 - beta features carry the `:::info Beta` notice on every page
 - no `{{…}}` placeholders in quoted messages (use example values)
 - technical terms from the brief appear only on self-hosted and developer pages
+- when the brief has a **Docs scope** section, no page adds an installation-level condition the brief doesn't state ("…unless your installation uses a different address")
 
 ## Check the generated reference page (report only)
 

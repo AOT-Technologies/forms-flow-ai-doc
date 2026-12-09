@@ -13,7 +13,7 @@ Some approved wording belongs only on some forms, such as a consent statement fo
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- A form, created with **Create New Form** (from scratch or with AI) or with **Upload an existing form**.
+- A form, created with **Create New Form** (from scratch or with AI) or uploaded with **Upload an existing form**.
 - At least one optional block in your organization's library. See [Create a block of approved wording](create-a-block.md).
 - The form is unpublished. The switches are disabled on published forms.
 

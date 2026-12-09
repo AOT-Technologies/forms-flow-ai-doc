@@ -23,13 +23,13 @@ Approved wording changes when a policy changes. In formsflow.ai you update the b
 3. Change the **Name**, **Heading**, **Body**, **Owner**, **Policy reference** or **Type**.
 
    :::warning
-   Changing a block from optional to required stops every form that doesn't carry it from being published in the web app until a designer adds the block.
+   Changing a block from optional to required keeps **Publish** disabled on every form that doesn't carry it, until a designer adds the block to that form.
    :::
 
 4. Select **Save changes**.
 5. In the **Save this change?** dialog, select **Save change**.
 
-To leave without saving, select **Cancel**. If you've made changes, the **You have unsaved changes** dialog opens. Select **Keep editing** to go back, or **Discard changes** to leave.
+To leave without saving, select **Cancel**. If you've made changes, the **You have unsaved changes** dialog opens. Select **Keep editing** to go back, or **Discard changes** to leave. If you close the browser tab with unsaved changes, your browser asks you to confirm.
 
 ### How a change reaches your forms
 
@@ -58,7 +58,7 @@ The block stays on each form that carries it, including published forms, until t
 1. Go to **Manage › Content**.
 2. In the retired block's row, select **View**.
 
-The **View block** page shows the block with a **Retired** chip and the date it was retired. The page is read-only, and it doesn't list the forms that still carry the block.
+The **View block** page shows the block's details with a **Retired** chip and a notice that gives the date it was retired. The page is read-only, and it doesn't list the forms that still carry the block.
 
 ## Check that it worked
 

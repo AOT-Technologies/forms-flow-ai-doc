@@ -18,11 +18,12 @@ When your organization retires a block of approved wording, formsflow.ai takes i
 
 ## Save the form to remove the retired block
 
-1. Go to **Build › Forms** and open your form. If it's published, unpublish it first: a published form can't be saved.
-2. Make the change you need on the form. **Save** stays disabled until the form has an unsaved change.
-3. Select **Save**.
+1. Go to **Build › Forms** and open your form.
+2. If the form is published, unpublish it. A published form can't be saved.
+3. Make the change you need on the form. **Save** stays disabled until the form has an unsaved change.
+4. Select **Save**.
 
-formsflow removes the retired block when it saves the form. If you unpublished the form, publish it again when you're ready.
+formsflow.ai removes the retired block when it saves the form. If you unpublished the form, publish it again when you're ready.
 
 ## Check that it worked
 
@@ -31,5 +32,5 @@ After the save, the retired block is no longer in the **Builder**.
 ## Things to know
 
 - Until the form is saved, the builder shows a retired block like any other governed block, with the **Governed** and **Locked** strip.
-- The form's **Content** tab doesn't list retired blocks or say that a form carries one. To check whether a block is retired, look for the **Retired** chip in the content library at **Manage › Content**, or ask a content administrator.
+- The form's **Content** tab doesn't list retired blocks or say that a form carries one. If you have **Manage › Governed content**, you can check for the **Retired** chip in the content library at **Manage › Content**. Otherwise, ask a content administrator.
 - A published form keeps the retired block until someone unpublishes it and saves it.

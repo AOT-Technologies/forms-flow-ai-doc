@@ -10,7 +10,7 @@ actions: []
 
 Most organizations have wording that must appear on their forms exactly as approved: a privacy notice, a consent statement, a retention notice. When each designer copies that text into their own forms, it drifts. Someone shortens it, someone pastes an old version, someone leaves it out.
 
-Form governance in formsflow.ai lets your organization write that wording once, as a governed content block, and put it on forms in a way designers can't change. Required blocks go on new forms automatically, and a form that's missing one can't be published from the web app until a designer adds it. Respondents read the same approved wording across your forms before they submit and the form's workflow starts.
+Form governance in formsflow.ai lets your organization write that wording once, as a governed content block, and put it on forms in a way designers can't change. Required blocks go on new forms by themselves, and a form that's missing one can't be published until a designer adds it. Respondents read the same approved wording on every form that carries it.
 
 ## How it works
 
@@ -27,9 +27,9 @@ A governed content block is a piece of approved wording kept in your organizatio
 
 ### Required and optional content
 
-Required content belongs on every form. A form created in the form builder gets every active required block when it's created. A form that's missing a required block can't be published from the web app until a designer adds it.
+Required content belongs on every form. A form created in the form builder gets every active required block when it's created. While a form is missing a required block, **Publish** is disabled until a designer adds it.
 
-Optional content is there for designers who need it. They switch optional blocks on or off for each form on the form's **Content** tab.
+Optional content is there for the forms that need it. Designers switch optional blocks on or off for each form on the form's **Content** tab.
 
 ### Locked blocks
 
@@ -37,11 +37,11 @@ On a form, a governed block is locked. Designers can drag it to a new position, 
 
 ### Each form keeps its own copy
 
-When a block goes on a form, the form gets a copy of the block's wording as it is at that moment. Changing the block in the library later doesn't change forms that already carry it, even when they're saved. New wording reaches a form only when the block is put on the form again.
+When a block goes on a form, the form gets a copy of the block's wording as it is at that moment. Changing the block in the library later doesn't change forms that already carry it, even when those forms are saved. New wording reaches a form only when the block is put on the form again.
 
 ### Retired blocks
 
-When wording is no longer in use, an administrator retires its block. A retired block stays in the library, marked **Retired**, and can't be edited or restored. It comes off each form the next time that form is changed and saved. A published form can't be saved, so the block stays on a published form until someone unpublishes it and saves it.
+When wording is no longer in use, a content administrator retires its block. A retired block stays in the library, marked **Retired**, and can't be edited or restored. It comes off each form the next time that form is changed and saved. A published form can't be saved, so the block stays on a published form until someone unpublishes it and saves it.
 
 ## Who does what
 
@@ -63,10 +63,11 @@ A user can do an action if any of their roles grants the permission. Users with 
 ## Known limits
 
 - The content library doesn't show which forms carry a block.
+- If **Manage › Governed content** is your only **Manage** permission, the **Manage** menu doesn't show.
 - Changing a block's wording doesn't update forms that already carry it.
-- Required content goes on a form automatically only when the form is created in the form builder, from scratch or with AI. A form uploaded with **Upload an existing form** doesn't get it until a designer adds it before publishing.
-- A new required block doesn't reach existing forms by itself. Designers add it before they next publish each form.
-- Turning governed content off makes the content library read-only. It doesn't stop new forms getting required content, and it doesn't turn off the check before publishing.
+- Required content goes on a form by itself only when the form is created in the form builder, from scratch or with AI. A form uploaded with **Upload an existing form** doesn't get it. A designer adds it before publishing.
+- A new required block doesn't reach existing forms by itself. A designer adds it before they next publish each form.
+- Turning governed content off makes the content library read-only. New forms still get required content, the form's **Content** tab still shows, and a form missing required content still can't be published until a designer adds it.
 - Retiring a block can't be undone.
 
 ## Next steps

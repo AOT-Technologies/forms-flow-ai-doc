@@ -8,7 +8,7 @@ actions: [governed-content.toggle]
 
 # Turn governed content on or off
 
-Governed content is off for each organization in formsflow.ai until an administrator turns it on. Turn it on before anyone creates the first block of approved wording. Turn it off to stop blocks from being created, changed or retired.
+Governed content is off for each organization in formsflow.ai until an administrator turns it on. Turn it on before anyone creates your first block of approved wording. Turn it off to stop blocks from being created, changed or retired.
 
 ## Before you start
 
@@ -19,8 +19,7 @@ Governed content is off for each organization in formsflow.ai until an administr
 
 1. Go to **Manage › Organization › Governed Content**. The card reads **Governed content is off**.
 2. Select the switch on the card.
-3. In the **Turn on governed content?** dialog, check how many required blocks your library already has. Each one will be required on every form.
-4. Select **Turn on**.
+3. The **Turn on governed content?** dialog opens. If your library already has required blocks, it tells you how many. Select **Turn on**.
 
 ## Turn governed content off
 
@@ -28,20 +27,22 @@ Governed content is off for each organization in formsflow.ai until an administr
 2. Select the switch on the card.
 3. In the **Turn off governed content?** dialog, select **Turn off**.
 
+To keep the setting as it is, select **Cancel** in either dialog.
+
 ## Check that it worked
 
 A toast says "Governed content turned on" or "Governed content turned off", and the card reads **Governed content is on** or **Governed content is off**.
 
 ## Things to know
 
-Turning governed content off affects only the content library at **Manage › Content**. While it's off:
+The switch affects only the content library at **Manage › Content**. It doesn't change any form. While governed content is off:
 
 - **Create new block** is disabled, and blocks can't be edited or retired.
-- New forms created in the form builder still get your organization's required blocks.
+- Forms created in the form builder still get your organization's required blocks.
 - The form's **Content** tab still shows to designers.
-- A form that's missing required content still can't be published from the web app until a designer adds it.
+- On a form that's missing required content, **Publish** stays disabled until a designer adds it.
 
-Turning governed content on doesn't add required blocks to existing forms. A designer adds a missing required block before they next publish each form. See [Keep required content on your forms](keep-required-content-on-forms.md).
+Turning governed content on doesn't add required blocks to existing forms, and saving those forms doesn't add them either. A designer adds a missing required block before they next publish each form. See [Keep required content on your forms](keep-required-content-on-forms.md).
 
 ## Next step
 

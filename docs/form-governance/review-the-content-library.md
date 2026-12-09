@@ -2,7 +2,7 @@
 title: Review your organization's governed content
 sidebar_label: Review the content library
 sidebar_position: 10
-description: Open the content library to see every block of approved wording your organization has, its type, owner and policy reference.
+description: Open the content library to see every block of approved wording your organization has, with its type, owner and policy reference.
 actions: [governed-content.view-library]
 ---
 
@@ -13,13 +13,12 @@ The content library in formsflow.ai lists every block of approved wording your o
 ## Before you start
 
 - Permission: **Manage › Governed content**
+- If **Manage › Governed content** is your only **Manage** permission, the **Manage** menu doesn't show in the sidebar.
 - Form governance set up for your installation by whoever runs it. On SaaS, it already is.
 
 ## Open the content library
 
 1. Go to **Manage › Content**.
-
-The **Manage** menu shows only to users who can manage users, roles or dashboards. If **Manage › Governed content** is your only **Manage** permission, open the page by its address instead: add `/admin/content` to the end of your formsflow.ai address. If your formsflow.ai address includes `/tenant/` and your organization's key, the page is at `/tenant/` + your organization's key + `/admin/content`, for example `/tenant/acme/admin/content`.
 
 ## Read the library
 
@@ -43,12 +42,12 @@ If governed content is off for your organization, a notice at the top of the lib
 - With blocks in the library: "Governed content is off. Blocks can’t be created, changed or retired."
 - With an empty library: "Governed content is off. Turn it on in Organization to start creating blocks."
 
-If you can open **Manage › Organization**, the notice has a **Go to Organization** button. Otherwise, ask an organization administrator to turn governed content on.
+If you can open **Manage › Organization**, the notice has a **Go to Organization** button. If you can't, ask an organization administrator to turn governed content on. See [Turn governed content on or off](turn-governed-content-on-or-off.md).
 
 ## Things to know
 
 - The library doesn't show which forms carry a block.
-- While governed content is off, the library is read-only: you can see blocks but not create, change or retire them.
+- While governed content is off, the library is read-only: you can see blocks, but you can't create, change or retire them.
 
 ## Next step
 

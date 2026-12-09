@@ -8,7 +8,7 @@ actions: [governed-content.create-block]
 
 # Create a block of approved wording
 
-Write your organization's approved wording once in formsflow.ai, as a governed content block, so designers put the same words on their forms. A required block goes on every new form. An optional block is there for designers who need it.
+Write your organization's approved wording once in formsflow.ai, as a governed content block, so designers put the same words on their forms. A required block goes on every new form. An optional block is there for the forms that need it.
 
 ## Before you start
 
@@ -20,10 +20,10 @@ Write your organization's approved wording once in formsflow.ai, as a governed c
 
 Make a block required when every form your organization publishes must carry it. Make it optional when only some forms need it.
 
-A new required block changes what designers can do with forms you already have:
+A new required block affects forms you already have:
 
-- Forms created in the form builder from now on get the block automatically.
-- Existing unpublished forms don't get it. Designers see an alert that required content is missing, and they can't publish the form from the web app until they add the block.
+- Forms created in the form builder from now on get the block when they're created.
+- Existing unpublished forms don't get it. Designers see an alert that required content is missing, and **Publish** stays disabled until they add the block.
 - Published forms don't change. When someone unpublishes one, it shows the same alert and needs the block before it can be published again.
 - Saving a form never adds the block.
 
@@ -39,7 +39,7 @@ A new required block changes what designers can do with forms you already have:
 8. In **Type**, choose **Required — on every form** or **Optional — designers switch it on**.
 
    :::warning
-   Creating a required block stops every existing form that doesn't carry it from being published in the web app until a designer adds the block.
+   A new required block keeps **Publish** disabled on every existing form that doesn't carry it, until a designer adds the block to that form.
    :::
 
 9. Select **Create block**.

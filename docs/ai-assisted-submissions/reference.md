@@ -14,10 +14,6 @@ AI-assisted submissions is in beta in formsflow.ai 8.4. Behaviour may change in 
 
 This page lists every AI-assisted submissions action in formsflow.ai 8.4, the permission each one needs, and where to find it.
 
-## Availability
-
-- **Deployment:** SaaS and self-hosted
-
 ## Actions and permissions
 
 Permissions are named as they appear on the role editor in **Manage › Roles**. A user can do an action if any of their roles grants the permission.
@@ -34,7 +30,7 @@ Permissions are named as they appear on the role editor in **Manage › Roles**.
 | Upload context documents | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Context › Context Documents › Upload file(s) | formsflow.ai web app |
 | Give a context document an alternative name | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Context › Context Documents › &lt;document&gt; › Edit | formsflow.ai web app |
 | Delete a context document | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Context › Context Documents › &lt;document&gt; › Delete | formsflow.ai web app |
-| Download a context document | Design › View forms & flows (Context tab); any signed-in submitter (source chips) | Build › Forms › &lt;form&gt; › Form › Context › Context Documents; source chips in the assistant | formsflow.ai web app |
+| Download a context document | Design › View forms & flows (Context tab); Submit › Manage submissions (source chips) | Build › Forms › &lt;form&gt; › Form › Context › Context Documents; source chips in the assistant | formsflow.ai web app |
 | Set the assistant's name and welcome text | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Context › AI Settings | formsflow.ai web app |
 | Open the AI assistant on a form | Submit › Manage submissions (create, save drafts, resubmit) | Submit › &lt;form&gt;; editing a draft | formsflow.ai web app |
 | Ask the AI assistant questions about a form | Submit › Manage submissions (create, save drafts, resubmit) | Submit › &lt;form&gt; › assistant › Ask a question... | formsflow.ai web app |

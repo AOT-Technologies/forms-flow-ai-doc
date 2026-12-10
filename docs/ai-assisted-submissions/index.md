@@ -2,7 +2,7 @@
 title: AI-assisted submissions
 sidebar_label: Overview
 sidebar_position: 1
-description: How the formsflow.ai AI assistant helps people fill in forms, what it draws on, who sets it up, and its limits.
+description: How the formsflow.ai AI assistant helps people fill in forms, what it answers from, what it sends to the AI model provider, and its limits.
 actions: []
 ---
 
@@ -12,67 +12,68 @@ actions: []
 AI-assisted submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-People filling in a form often get stuck on a question: they don't know what a field means, which rule applies to them, or where the guidance is. They stop, search a policy document, or give up and call someone. In formsflow.ai, you can add an AI assistant to a form. People can then ask about the form while they fill it in, and get answers based on information you choose.
+People filling in a form often get stuck on a question. They don't know what a field means, which rule applies to them, or where the guidance is, so they stop to search a policy document or contact someone. In formsflow.ai, you can add an AI assistant to a form. People ask it about the form while they fill it in, and it answers from the fields and the information you choose. They get an answer without leaving the form, then submit it to start the form's workflow as usual.
 
 ## How it works
 
-### The assistant
+### How the assistant appears on a form
 
-When a form has AI assistance turned on, the assistant appears in the bottom-right corner of the page for signed-in people who open it. It opens each time the page loads. It shows a welcome message, a reminder that it's AI and can make mistakes, and a **Privacy Policy** button that shows the organization's privacy notice. The person selects **I understand** to continue.
+When a form has AI assistance turned on, the assistant opens on the form for signed-in people each time the page loads. It shows a welcome message, a reminder that it's AI and can make mistakes, a **Privacy Policy** toggle with your organization's privacy notice, and an **I understand** button. When it's closed, it becomes a **Need help?** button.
 
-The assistant answers questions. It doesn't fill in the form for anyone.
+The assistant explains. It doesn't fill in the form.
 
-### What the assistant knows
+### What the assistant answers from
 
-The assistant answers from three sources:
-
-- The form's fields: the questions the form asks.
+- The form's fields: for each field people can fill in, the assistant knows its label, type, description and the validation rules that are set. For select, radio and select boxes fields, it also knows the fixed options. It doesn't know options that the form loads from a web address.
 - Context text: written guidance that the form designer adds to the form.
-- Context documents: files that the form designer uploads, such as a policy, a guide or a fee table. Supported types are PDF, DOCX, PPTX, XLSX, CSV and TXT.
+- Context documents: files the form designer uploads, such as a policy, a guide or a fee table. They can be PDF, DOCX, PPTX, XLSX, CSV or TXT files.
 
-Together, the context text and documents are the form's knowledge base. The assistant doesn't follow links. A web address in the context text stays as plain text.
+The context text and documents are the form's knowledge base. The assistant doesn't open web addresses: a link in the context text stays as plain text.
 
-### Chat
+### Chat with the assistant
 
-Chat is a separate choice for each form. With chat on, the person can type questions and have a back-and-forth conversation. The assistant uses up to the last 5 exchanges to understand follow-up questions. With chat off, the assistant shows only its welcome message, disclaimer and privacy notice, with no question box.
+Chat is a separate setting on each form, and it's off by default. With chat on, people type questions and can ask follow-up questions. The assistant uses up to the last 5 questions and answers to understand them. With chat off, the assistant shows its welcome message, disclaimer and privacy notice, with no question box.
 
-### Sources
+### Documents listed under an answer
 
-Under an answer, the assistant can list the uploaded documents it found for the question, and the person can open them. This happens only when the form allows people to download documents. Context text is never listed as a source.
+Under an answer, the assistant can list uploaded documents that relate to the question, and people can open them. This happens only when the form allows people to download documents. Context text is never listed.
 
-### Conversations
+### How conversations are kept
 
-The conversation is kept for each person and each version of the form. If the person reloads the page in the same browser, the conversation comes back. Opening a draft of the same form version shows the same conversation.
+The conversation is kept for each person and each version of the form. If the person reloads the page in the same browser, it comes back. A draft of the same form version shows the same conversation.
 
-### What leaves formsflow
+### What formsflow sends to the AI model provider
 
-To answer, formsflow sends the person's question, the recent conversation, details of the form's fields, its context text and the matching passages from its documents to the AI model provider. Your organization's privacy notice tells people how this information is used and stored.
+- When a form designer saves context text or uploads a document, its text is sent to the AI model provider to be indexed.
+- When someone asks a question, formsflow sends the question, the recent conversation, details of the form's fields, and the passages from the context text and documents that best match the question. The context text isn't sent whole.
+
+Your organization's privacy notice tells people how this information is used and stored.
 
 ## Who does what
 
 | Who | What they do | Permission |
 | --- | --- | --- |
 | Organization administrator | Turns AI assistance on for the organization and sets the privacy notice | **Manage › Organization (Billing)** |
-| Form designer | Turns the assistant on for a form, adds context text and documents, and chooses chat and download settings | **Design › Manage forms & flows you create and that are shared with you** |
-| Form designer or reviewer | Downloads a form's context documents from the form | **Design › View forms & flows** |
-| Person filling in the form | Opens the assistant, asks questions and opens sources | **Submit › Manage submissions (create, save drafts, resubmit)** |
+| Form designer | Turns the assistant on for a form, sets its chat and download options, name and welcome message, and adds context text and documents | **Design › Manage forms & flows you create and that are shared with you** |
+| Anyone who views forms in Build | Downloads a form's context documents from its **Context** tab | **Design › View forms & flows** |
+| Person filling in the form | Opens the assistant, asks questions and opens the documents it lists | **Submit › Manage submissions (create, save drafts, resubmit)** |
 
 A person can do an action if any of their roles grants the permission.
 
 ## What you need
 
 - The AI assistant service. Your installation needs it set up by whoever runs it. On SaaS, it's already set up.
-- AI assistance allowed for your organization. If a form's **Context** tab says AI assistance isn't available for your organization, an organization administrator turns it on under **Manage › Organization › AI Permissions**.
-- A saved, unpublished form to set up, and then a published form for people to use.
+- AI assistance turned on for your organization.
+- A form that has been saved at least once and is unpublished while you set it up. People use the assistant once the form is published.
 - Signed-in users. People who open a public form link without signing in don't get the assistant.
 
 ## Known limits
 
 - The assistant isn't available on bundled forms, and it doesn't appear in the form preview.
-- The form's AI settings, context text and documents are shared by every version of the form.
-- You can't change a form's AI settings while the form is published. Unpublish it first.
-- Scanned pages can't be read. Upload documents with selectable text.
-- Each document can be up to 10 MB and about 35,000 words of text.
+- A form's AI settings, context text and documents are shared by every version of the form.
+- You can't change a form's AI settings or documents while the form is published. Unpublish it first.
+- Context text can be up to 20,000 characters.
+- Each document can be up to 10 MB and about 35,000 words of text. Scanned pages can't be read.
 - People can't clear their conversation history.
 
 ## Next steps

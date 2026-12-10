@@ -111,7 +111,7 @@ To release a version:
 - Beta features carry the `:::info Beta` notice on every page.
 - No tabs or collapsibles (agents can't read them reliably); how-to pages have "Before you start" and numbered steps; pages stay under the word limit.
 - Relative links resolve.
-- **Docs scope.** Written pages contain nothing from `lint.outOfScopePatterns`: "self-hosted", "single-tenant", "API", HTTP methods with paths, environment-variable names, Docker, Helm, nginx, Kubernetes or pgvector. Generated pages are exempt, because they're built from scoped data. While `showEditions` is false, no page states editions.
+- **Docs scope.** Pages, the generated reference page included, contain nothing from `lint.outOfScopePatterns`: "self-hosted", "single-tenant", "API", HTTP methods with paths, environment-variable names, Docker, Helm, nginx, Kubernetes or pgvector. While `showEditions` is false, no page states editions.
 
 ## Not in scope yet
 

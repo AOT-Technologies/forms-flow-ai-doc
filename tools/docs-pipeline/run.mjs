@@ -108,8 +108,8 @@ async function extract() {
       for (const c of required) if (!r[c]) problems.push(`${r.action_id}: empty ${c}`);
       if (surfacesOf(r).includes('UI') && !r.nav_path) problems.push(`${r.action_id}: UI action with no nav_path`);
       for (const p of prereqIds(r.prerequisites)) if (!label.has(p)) problems.push(`${r.action_id}: prerequisite ${p} is not in the inventory`);
-      // The reference page copies these cells as written, and generated pages skip the scope lint,
-      // so out-of-scope wording in them has to be fixed in the inventory.
+      // The reference page copies these cells as written, so out-of-scope wording in them fails
+      // lint on that page: report it here so it gets fixed in the inventory.
       for (const c of ['action', 'permissions', 'nav_path']) {
         const m = (r[c] ?? '').match(OUT_OF_SCOPE_WORDING);
         if (OUT_OF_SCOPE_WORDING.source !== '(?!)' && m) problems.push(`${r.action_id}: ${c} mentions "${m[0]}", which is outside the docs scope; reword it in the inventory`);
@@ -222,14 +222,16 @@ function referencePage(f, actions) {
     '',
   ];
   if (beta) out.push(':::info Beta', `${f.title} is in beta in formsflow.ai ${rel.label}. Behaviour may change in a later release.`, ':::', '');
+  // While self-hosted is out of the docs scope, the page names no deployments; with editions
+  // hidden too, there's nothing left to say under Availability, so the section goes.
+  const availability = [
+    ...(SHOW_EDITIONS ? [`- **Editions:** ${editions.join(', ') || 'not stated'}`] : []),
+    ...(EXCLUDED_DEPLOYMENTS.includes('Self-hosted') ? [] : [`- **Deployment:** SaaS and self-hosted${selfHostedOnly.length ? `. Self-hosted only: ${selfHostedOnly.map((a) => inSentence(a.action)).join('; ')}` : ''}`]),
+  ];
   out.push(
     `This page lists every ${inSentence(f.title)} action in formsflow.ai ${rel.label}, the permission each one needs, and where to find it.`,
     '',
-    '## Availability',
-    '',
-    ...(SHOW_EDITIONS ? [`- **Editions:** ${editions.join(', ') || 'not stated'}`] : []),
-    `- **Deployment:** SaaS and self-hosted${selfHostedOnly.length ? `. Self-hosted only: ${selfHostedOnly.map((a) => inSentence(a.action)).join('; ')}` : ''}`,
-    '',
+    ...(availability.length ? ['## Availability', '', ...availability, ''] : []),
     '## Actions and permissions',
     '',
     'Permissions are named as they appear on the role editor in **Manage › Roles**. A user can do an action if any of their roles grants the permission.',
@@ -351,13 +353,11 @@ function lintFeature(f, dir) {
       const m = body.match(new RegExp(p, 'i'));
       if (m) errors.push(`${where}: internal or unfinished marker "${m[0]}" must not ship`);
     }
-    // Docs scope: written pages describe the web app only. Generated pages are built from
-    // scoped data, so they're exempt (the reference page's Availability line names deployments).
-    if (!fm.generated) {
-      for (const p of config.lint.outOfScopePatterns ?? []) {
-        const m = body.match(new RegExp(p));
-        if (m) errors.push(`${where}: "${m[0]}" is outside the docs scope (deployment, API or self-hosted detail)`);
-      }
+    // Docs scope: every page describes the web app only. That includes the generated
+    // reference page, which is built from scoped data and names no excluded deployment.
+    for (const p of config.lint.outOfScopePatterns ?? []) {
+      const m = body.match(new RegExp(p));
+      if (m) errors.push(`${where}: "${m[0]}" is outside the docs scope (deployment, API or self-hosted detail)`);
     }
     if (!SHOW_EDITIONS) {
       const m = body.match(/\bEditions?\b\s*[:|]|\bGo, Professional\b/);

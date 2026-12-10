@@ -2,7 +2,7 @@
 title: "Offline form submissions: reference"
 sidebar_label: Reference
 sidebar_position: 90
-description: "Every offline form submissions action in formsflow.ai 8.4: the permission it needs, where to find it, and which editions include it."
+description: "Every offline form submissions action in formsflow.ai 8.4: the permission it needs and where to find it."
 generated: true
 ---
 
@@ -16,8 +16,7 @@ This page lists every offline form submissions action in formsflow.ai 8.4, the p
 
 ## Availability
 
-- **Editions:** Go, Professional, Enterprise
-- **Deployment:** SaaS and self-hosted. Self-hosted only: deploy and configure the offline services (self-hosted)
+- **Deployment:** SaaS and self-hosted
 
 ## Actions and permissions
 
@@ -25,10 +24,9 @@ Permissions are named as they appear on the role editor in **Manage › Roles**.
 
 | What you want to do | Permission needed | Where to find it | Available through |
 | --- | --- | --- | --- |
-| Deploy and configure the offline services (self-hosted) | Server access to your installation (self-hosted) | — | Deployment configuration |
-| Turn offline submission on or off for your organization | Manage › Organization (Billing) | Manage › Organization › Offline Submission | formsflow.ai web app, REST API |
-| Choose whether submissions sync automatically by default | Manage › Organization (Billing) | Manage › Organization › Offline Submission › Automatic sync | formsflow.ai web app, REST API |
-| Allow offline submissions on a form | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Settings › Form Permissions › Who Can Create Submissions | formsflow.ai web app, REST API |
+| Turn offline submission on or off for your organization | Manage › Organization (Billing) | Manage › Organization › Offline Submission | formsflow.ai web app |
+| Choose whether submissions sync automatically by default | Manage › Organization (Billing) | Manage › Organization › Offline Submission › Automatic sync | formsflow.ai web app |
+| Allow offline submissions on a form | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Settings › Form Permissions › Who Can Create Submissions | formsflow.ai web app |
 | Preview how a form works offline | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Preview › Offline | formsflow.ai web app |
 | Make a form available offline | Submit › Manage submissions (create, save drafts, resubmit) | Submit › Forms › &lt;form row&gt; › Submit ▾ › Make available offline | formsflow.ai web app |
 | Remove a form from this device | Submit › Manage submissions (create, save drafts, resubmit) | Submit › Forms › &lt;form row&gt; › Submit ▾ › Remove from offline; or Submit › Offline › Carrying › Remove | formsflow.ai web app |
@@ -46,7 +44,6 @@ Permissions are named as they appear on the role editor in **Manage › Roles**.
 | View a submission the server refused | Submit › Manage submissions (create, save drafts, resubmit) | Submit › Offline › Needs attention › Open (refused) | formsflow.ai web app |
 | Log out with unsent work on this device | Any signed-in user | Sidebar › Logout | formsflow.ai web app |
 | Sign in again after your sign-in expires | Any signed-in user | Banner › Sign in | formsflow.ai web app |
-| Send offline submissions and check their status through the API | Submit › Manage submissions (create, save drafts, resubmit) | — | REST API |
 
 ## Terms
 

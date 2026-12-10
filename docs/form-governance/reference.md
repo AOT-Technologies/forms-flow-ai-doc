@@ -10,10 +10,6 @@ generated: true
 
 This page lists every form governance action in formsflow.ai 8.4, the permission each one needs, and where to find it.
 
-## Availability
-
-- **Deployment:** SaaS and self-hosted
-
 ## Actions and permissions
 
 Permissions are named as they appear on the role editor in **Manage › Roles**. A user can do an action if any of their roles grants the permission.

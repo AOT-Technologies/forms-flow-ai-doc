@@ -2,80 +2,91 @@
 title: Form governance
 sidebar_label: Overview
 sidebar_position: 1
-description: How formsflow.ai keeps approved wording, such as privacy notices and consent statements, on your organization's forms.
+description: How formsflow.ai keeps approved wording, like privacy notices, on your forms without designers changing it, who manages it, and its limits.
 actions: []
 ---
 
 # Form governance
 
-Most organizations have wording that must appear on their forms exactly as approved: a privacy notice, a consent statement, a retention notice. When each designer copies that text into their own forms, it drifts. Someone shortens it, someone pastes an old version, someone leaves it out.
+Many forms need the same approved wording: a privacy notice, a retention statement, a consent line. When each designer copies that wording into their own forms, it drifts, gets edited and goes out of date, and nobody can say which forms carry the approved version.
 
-Form governance in formsflow.ai lets your organization write that wording once, as a governed content block, and put it on forms in a way designers can't change. Required blocks go on new forms by themselves, and a form that's missing one can't be published until a designer adds it. Respondents read the same approved wording on every form that carries it.
+With form governance in formsflow.ai, an administrator keeps approved wording in one library, as governed content blocks. Required blocks are added to every new form built in the form builder, and designers can't edit or remove them. Optional blocks are there for designers to switch on when a form needs them. People who fill in the form see the wording exactly as it was approved.
 
 ## How it works
 
 ### Governed content blocks
 
-A governed content block is a piece of approved wording kept in your organization's content library at **Manage › Content**. Each block has:
+A governed content block is a piece of approved wording that sits on a form as locked content. Each block has:
 
-- a **Name**, which identifies the block in the library and isn't shown on forms;
-- an optional **Heading**, shown to respondents above the body;
-- a **Body**, the wording respondents read, with bold, italic, links and lists;
-- an **Owner**, the team or person designers contact to request a change;
-- an optional **Policy reference**, the policy the wording comes from;
-- a **Type**: required or optional.
+- **Name:** identifies the block in the library. It isn't shown on forms.
+- **Heading:** an optional heading shown above the body.
+- **Body:** the wording itself. It can use bold, italic, links, and bulleted and numbered lists.
+- **Owner:** who designers contact to request a change to the wording.
+- **Policy reference:** optional. The policy the wording comes from.
+- **Type:** required or optional.
 
-### Required and optional content
+Blocks live in the content library, at **Manage › Content**.
 
-Required content belongs on every form. A form created in the form builder gets every active required block when it's created. While a form is missing a required block, **Publish** is disabled until a designer adds it.
+### Required content
 
-Optional content is there for the forms that need it. Designers switch optional blocks on or off for each form on the form's **Content** tab.
+A required block belongs on every form. When a designer creates a form in the form builder, from scratch or with AI, formsflow adds every active required block to it. Designers can move a required block but can't edit, copy or remove it.
 
-### Locked blocks
+Forms that existed before a required block was created don't get it automatically. Each of those forms that's unpublished shows designers a banner, and they can't publish it until they add the block.
 
-On a form, a governed block is locked. Designers can drag it to a new position, but they can't edit, copy or remove it in the form builder.
+### Optional content
+
+An optional block is approved wording that only some forms need. Designers switch it on or off for each form on the form's **Content** tab.
+
+### Where blocks go on a form
+
+formsflow places governed blocks below the form's **Submit** button. On a wizard form, they go on the last page. Designers can drag a block to another position and save the form to keep it there.
 
 ### Each form keeps its own copy
 
-When a block goes on a form, the form gets a copy of the block's wording as it is at that moment. Changing the block in the library later doesn't change forms that already carry it, even when those forms are saved. New wording reaches a form only when the block is put on the form again.
+When a block goes on a form, the form keeps a copy of its wording. Changing the block in the library doesn't change forms that already carry it. A form gets the new wording only when the block is added to it again.
 
 ### Retired blocks
 
-When wording is no longer in use, a content administrator retires its block. A retired block stays in the library, marked **Retired**, and can't be edited or restored. It comes off each form the next time that form is changed and saved. A published form can't be saved, so the block stays on a published form until someone unpublishes it and saves it.
+When approved wording is no longer needed, an administrator retires its block. A retired block stays in the library, marked **Retired**, and can't be changed or restored. It comes off a form the next time that form is saved with a change. Published forms keep it until someone unpublishes the form and saves it.
+
+### Turning governed content on and off
+
+Governed content is off by default. While it's off, the content library is read-only: no one can create, change or retire blocks there. Forms aren't affected. New forms still get required content, the form's **Content** tab still shows, and forms missing required content still can't be published.
 
 ## Who does what
 
 | Who | What they do | Permission |
 | --- | --- | --- |
-| Content administrator | Creates, changes and retires blocks in the content library | **Manage › Governed content** |
-| Organization administrator | Turns governed content on or off | **Manage › Organization (Billing)** and **Manage › Governed content** (both) |
-| Form designer | Builds forms that carry required content, moves blocks on a form, adds optional content, and adds missing required content before publishing | **Design › Manage forms & flows you create and that are shared with you** |
-| Respondent | Reads the approved wording on the form while filling it in | Access to the form |
+| Administrator | Turns governed content on or off for the organization | **Manage › Organization (Billing)** and **Manage › Governed content** (both are needed) |
+| Administrator | Views the content library, and creates, changes and retires blocks | **Manage › Governed content** |
+| Form designer | Builds forms with required content, moves governed blocks, switches optional content on or off, and adds missing required content before publishing | **Design › Manage forms & flows you create and that are shared with you** |
+| Anyone who views forms | Sees a form's **Content** tab, without changing it | **Design › View forms & flows** |
 
-A user can do an action if any of their roles grants the permission. Users with **Design › View forms & flows** can see a form's **Content** tab but can't change it.
+A person can do an action if any of their roles grants the permission.
 
 ## What you need
 
-- Form governance set up for your installation by whoever runs it. On SaaS, it already is.
-- Governed content turned on for your organization in **Manage › Organization**, to create, change or retire blocks. It's off until an administrator turns it on.
-- A role with the permissions in the table above.
+- The permission for your task, from the table above.
+- Governed content turned on in **Manage › Organization › Governed Content**, to create, change or retire blocks.
+- Form governance set up for your installation. On SaaS, it's already set up. Other installations need it set up by whoever runs them.
 
 ## Known limits
 
-- The content library doesn't show which forms carry a block.
-- If **Manage › Governed content** is your only **Manage** permission, the **Manage** menu doesn't show.
-- Changing a block's wording doesn't update forms that already carry it.
-- Required content goes on a form by itself only when the form is created in the form builder, from scratch or with AI. A form uploaded with **Upload an existing form** doesn't get it. A designer adds it before publishing.
-- A new required block doesn't reach existing forms by itself. A designer adds it before they next publish each form.
-- Turning governed content off makes the content library read-only. New forms still get required content, the form's **Content** tab still shows, and a form missing required content still can't be published until a designer adds it.
+- The **Manage** menu shows in the sidebar only if your roles grant **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**. **Manage › Governed content** and **Manage › Organization (Billing)** on their own don't show it.
+- The library doesn't show which forms carry a block.
+- Required content is added only to forms created in the form builder. Importing a form with **Upload an existing form** doesn't add it.
+- Changing a block's wording doesn't change forms that already carry it.
+- A published form can't be saved, so it keeps its governed content as it is until someone unpublishes it.
 - Retiring a block can't be undone.
+- formsflow adds governed blocks below the **Submit** button. Drag them if you want them somewhere else.
 
 ## Next steps
 
-- [Review your organization's governed content](review-the-content-library.md)
-- [Turn governed content on or off](turn-governed-content-on-or-off.md)
-- [Create a block of approved wording](create-a-block.md)
-- [Change or retire a block](change-or-retire-a-block.md)
-- [Keep required content on your forms](keep-required-content-on-forms.md)
-- [Add optional content to a form](add-optional-content-to-a-form.md)
-- [Take retired content off a form](remove-retired-content-from-a-form.md)
+- [Turn governed content on or off](./turn-governed-content-on-or-off.md)
+- [Add approved wording to the content library](./add-approved-wording-to-the-library.md)
+- [Change a block's wording or type](./change-a-blocks-wording.md)
+- [Retire a block you no longer need](./retire-a-block.md)
+- [Build a form with required content](./build-a-form-with-required-content.md)
+- [Add or remove optional content on a form](./add-or-remove-optional-content.md)
+- [Take retired content off a form](./take-retired-content-off-a-form.md)
+- [Add missing required content and publish](./add-missing-required-content.md)

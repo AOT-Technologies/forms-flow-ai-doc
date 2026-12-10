@@ -2,65 +2,64 @@
 title: Turn governed content on or off
 sidebar_label: Turn governed content on or off
 sidebar_position: 10
-description: Turn governed content on so policy owners can build your organization's library of approved form wording, or off to freeze the library.
+description: Turn governed content on for your formsflow.ai organization so administrators can create and change approved wording, or turn it off to lock the library.
 actions: [governed-content.toggle]
 ---
 
 # Turn governed content on or off
 
-In formsflow.ai, governed content must be on before your policy owners can create the approved wording, like privacy notices, that goes on your organization's forms. Turning it off freezes the library in the web app so nobody can add, change or retire blocks there.
+Before anyone can add approved wording to the content library in formsflow.ai, an administrator turns governed content on for the organization. When you're done, people with **Manage › Governed content** can create, change and retire blocks in **Manage › Content**.
 
 ## Before you start
 
-- Permissions: **Manage › Organization (Billing)** and **Manage › Governed content**. You need both.
-- Edition: Go, Professional or Enterprise.
-- Self-hosted installs: the deployment must set `ENABLE_FORM_GOVERNANCE=true`. Without it, the **Governed Content** setting doesn't appear.
+- Permission: **Manage › Organization (Billing)** and **Manage › Governed content**. You need both.
+- You see the **Manage** menu in the sidebar only if your roles also grant **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**. If your roles grant only the two permissions above, you don't see it.
+- Your installation needs form governance set up by whoever runs it. On SaaS, it's already set up.
+
+## What the switch controls
+
+The switch controls only the content library at **Manage › Content**:
+
+- When it's on, people with **Manage › Governed content** can create, change and retire blocks.
+- When it's off, the library is read-only. **Create new block** is unavailable, and blocks can't be changed or retired.
+
+The switch doesn't change how governed content works on forms. Whether it's on or off:
+
+- new forms built in the form builder still get every active required block;
+- the form's **Content** tab still shows, and designers can still switch optional blocks on or off;
+- forms that are missing required content still can't be published until it's added.
+
+Governed content is off by default.
 
 ## Turn governed content on
 
-1. Go to **Manage › Organization**.
-2. Find **Governed Content**. The card reads **Governed content is off**.
-3. Select the switch on the card.
-4. The **Turn on governed content?** dialog opens. If your library already has required blocks, it tells you how many. Select **Turn on**.
+1. Go to **Manage › Organization › Governed Content**.
+2. Turn on the switch on the **Governed content is off** card. A dialog asks you to confirm. If your library has required blocks, it tells you how many.
+3. Select **Turn on**.
 
-Turning governed content on doesn't add required blocks to existing forms, and saving those forms doesn't add them either. Designers add them from a banner on each unpublished form before publishing. See [Bring an existing form up to date with your organization's content](./bring-a-form-up-to-date.md).
+Existing forms don't pick up required blocks when they're saved. Designers see a banner on each unpublished form that's missing a required block, and they add it from there. See [Add missing required content and publish](./add-missing-required-content.md).
 
 ## Turn governed content off
 
-1. Go to **Manage › Organization**.
-2. Find **Governed Content**. The card reads **Governed content is on**.
-3. Select the switch on the card.
-4. The **Turn off governed content?** dialog opens. Select **Turn off**.
+1. Go to **Manage › Organization › Governed Content**.
+2. Turn off the switch on the **Governed content is on** card. A dialog asks you to confirm.
+3. Select **Turn off**.
 
-Turning governed content off doesn't change forms. See [What changes while governed content is off](#what-changes-while-governed-content-is-off).
+Blocks already on forms stay there, locked. New forms still get required content, and the form's **Content** tab still shows.
 
 ## Check that it worked
 
-A toast reads **Governed content turned on** or **Governed content turned off**, and the card reads **Governed content is on** or **Governed content is off**.
+A toast says "Governed content turned on" or "Governed content turned off". The card reads **Governed content is on** or **Governed content is off**.
 
-## What changes while governed content is off
+When governed content is off, **Manage › Content** shows a notice: "Governed content is off. Blocks can’t be created, changed or retired." If the library is empty, the notice reads "Governed content is off. Turn it on in Organization to start creating blocks." People who can open **Manage › Organization** also see a **Go to Organization** button.
 
-Turning governed content off affects the library under **Manage › Content** only:
-
-- **Create new block** is disabled.
-- Blocks can't be edited or retired in the web app.
-- The library shows **Governed content is off. Blocks can’t be created, changed or retired.** If the library is empty, it shows **Governed content is off. Turn it on in Organization to start creating blocks.** Users who can open **Manage › Organization** also see a **Go to Organization** button.
-
-Forms aren't affected. While governed content is off:
-
-- New forms built in the form builder still get your required blocks.
-- Blocks already on forms stay there, locked.
-- The form's **Content** tab still shows, and designers can still add optional blocks.
-- Forms missing required content still can't be published from the web app.
-
-Your blocks are kept. Turning governed content back on makes them editable again.
+If a toast says "The setting could not be saved. Please try again.", nothing changed. Turn the switch again.
 
 ## Things to know
 
-- On multi-tenant installs, governed content is off until you turn it on.
-- On single-tenant installs, governed content is on whenever the deployment sets `ENABLE_FORM_GOVERNANCE`. The card reads **Governed content is on**, and turning it off can't be saved.
-- The REST API still lets users with **Manage › Governed content** create, edit and retire blocks while governed content is off.
+- Turning governed content on doesn't add any blocks to forms by itself. Forms get required blocks when they're created in the form builder, or when a designer adds missing ones.
+- Selecting **Cancel** in either dialog leaves the setting as it was.
 
 ## Next step
 
-[Create a governed content block](./create-a-governed-content-block.md)
+[Add approved wording to the content library](./add-approved-wording-to-the-library.md).

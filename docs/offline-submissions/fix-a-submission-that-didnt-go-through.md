@@ -12,7 +12,7 @@ actions: [offline.review-needs-attention, offline.finish-incomplete, offline.vie
 Offline form submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-Most offline submissions sync without help. A few can't: a required question was hidden while you were offline, the form changed after you filled it in, or the server refused the submission. When you're done here, each of these is either sent, so its workflow can start, or reported to support.
+Most offline submissions sync without help. A few can't: a required question was hidden while you were offline, the form changed after you filled it in, or the server refused the submission. When you're done, you've sent the ones you can fix, so their workflows start, and reported refused ones to support.
 
 ## Before you start
 
@@ -21,11 +21,11 @@ Most offline submissions sync without help. A few can't: a required question was
 
 ## How a submission ends up here
 
-There's no manual retry. Your device tries to send each submission 3 times: once, then after 1 minute, then after 5 minutes. If all 3 fail, the submission is listed under **Needs attention**.
+There's no manual retry. Your device tries to send each submission 3 times: once, then after 1 minute, then after 5 minutes. If those tries fail, the submission is listed under **Needs attention**.
 
 - A refusal, or a form that changed, goes to **Needs attention** straight away, without the tries.
-- Having no connection, or an expired sign-in, doesn't use up a try.
-- Once the server has received a submission, it keeps trying to save it by itself for up to 24 hours from its first failed try.
+- No connection, or an expired sign-in, doesn't use up a try.
+- Once the server has a submission, it keeps trying to save it by itself for up to 24 hours from its first failed try.
 
 ## Open a submission that needs attention
 
@@ -35,23 +35,22 @@ There's no manual retry. Your device tries to send each submission 3 times: once
 
 The reason is one of these:
 
-- "Came back incomplete because a question that needed a connection was hidden." Finish the submission online (below).
+- "Came back incomplete because a question that needed a connection was hidden." Finish it online (below).
 - "Needs your review: the form changed after you filled it in." Check your answers and submit again (below).
-- The server's own reason, such as "Offline submissions are turned off for this form." or one that starts "Waited 6 days to be saved". The server's reason can also say that it stopped trying to save the submission because its tries ran out.
-- "The server could not save the form right now." The submission didn't get through and the server gave no reason.
-- "The server refused this submission." The server refused it and gave no reason.
-
-For the last three, the submission can't be sent again from this device. View it and contact support (below).
+- Any other reason means the submission wasn't saved and won't be sent again by itself. **Open** shows it with **Contact support**: view it and contact support (below). These reasons include:
+  - "The server refused this submission." The server refused it and gave no reason.
+  - "The server could not save the form right now." The server gave no reason.
+  - The server's own reason, such as "Offline submissions are turned off for this form." or a reason that starts "Waited 6 days to be saved:". The server's reason can also say it stopped trying to save the submission because its tries ran out.
 
 When nothing needs attention, the section says "All clear."
 
 ## Finish a submission that came back incomplete
 
-You need a connection, because the questions you have to answer are the ones that need one.
+The questions you need to answer are the ones that needed a connection, so do this online.
 
 1. Under **Needs attention**, select **Open**. The form opens with your answers.
-2. Read the banner: "Incomplete and saved on this device. One required question was hidden while you were offline." With more than one, it reads, for example, "Incomplete and saved on this device. 2 required questions were hidden while you were offline."
-3. Select **See details** to go to the first question you need to answer. Each one has the note "This question needed a connection. You can answer it now."
+2. Read the banner: "Incomplete and saved on this device. One required question was hidden while you were offline." With more than one, it says, for example, "Incomplete and saved on this device. 2 required questions were hidden while you were offline."
+3. Select **See details** to go to the first question to answer. Each one has the note "This question needed a connection. You can answer it now."
 4. Answer the questions.
 5. Select **Submit**. There's no separate send button. If you're still offline, the button reads **Save to offline**, and the submission waits on the device again.
 
@@ -59,17 +58,19 @@ If the form changed after you filled it in, it opens with "Saved on this device.
 
 ## View a submission the server refused
 
-1. Under **Needs attention**, select **Open**. The submission's page opens.
-2. Select **Contact support** in the banner at the top.
+1. Under **Needs attention**, select **Open** on the submission. Its page opens, titled with its number, for example **Offline Submission 4**.
+2. In the banner that says when the server refused it, select **Contact support**.
 3. Your email app opens a new message to support@formsflow.ai. Send it.
 
-The page is titled with the submission's number, for example **Offline Submission 4**. The banner says the day and time the server refused it. Your answers are shown below it and can't be changed. If you're offline and the form isn't on your device, the answers can't be shown.
+Your answers are shown on the page and can't be changed. If you're offline and the form isn't on your device, the answers can't be shown.
 
-The page doesn't show the reason, but the email does. Its subject reads, for example, "Offline submission 4 was refused: Site inspection". The message includes the form, when it was refused, the reason, the receipt number and your organization. It never includes your answers.
+The page doesn't show the refusal reason, but the email does.
+
+The email's subject reads, for example, "Offline submission 4 was refused: Site inspection". The message has the form, when it was refused, the reason, the receipt number and your organization. It never includes your answers.
 
 ## Check that it worked
 
-- Once you submit an incomplete submission, it's no longer listed under **Needs attention**.
+- A submission you finish and submit online is no longer listed under **Needs attention**.
 - When nothing needs attention, the section says "All clear."
 
 ## Things to know

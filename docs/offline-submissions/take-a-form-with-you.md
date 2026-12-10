@@ -12,14 +12,13 @@ actions: [offline.take-form-offline, offline.remove-form-offline]
 Offline form submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-Before you go somewhere with a poor connection, save the forms you'll need on your device. When you're done, you're carrying those forms: you can open and fill them in with no connection, and what you submit starts the form's workflow once it syncs.
+Before you go somewhere with a poor connection, save the forms you need on your device. When you're done, you're carrying those forms: you can open and fill them in with no connection, and what you submit starts the form's workflow once it syncs.
 
 ## Before you start
 
 - Permission: **Submit › Manage submissions (create, save drafts, resubmit)**
-- The form is published and its designer has allowed offline submissions. See [Let people fill in a form offline](./let-people-fill-in-a-form-offline.md).
-- Do this while you have a connection and offline mode is off. The offline options in the form's menu are hidden while offline mode is on.
-- Use the browser you'll fill the form in with. The copy is saved in that browser on this device.
+- The form is published, and its designer has allowed offline submissions. See [Let people fill in a form offline](./let-people-fill-in-a-form-offline.md).
+- Do this with a connection and offline mode off. The offline items in the form's menu are hidden while offline mode is on.
 
 ## Make a form available offline
 
@@ -27,21 +26,19 @@ Before you go somewhere with a poor connection, save the forms you'll need on yo
 2. On the form's row, open the **Submit ▾** menu.
 3. Select **Make available offline**.
 
-**Make available offline** appears on forms that allow offline submissions. It also appears on bundles, which don't have that setting.
-
 ## Check that it worked
 
-A toast says "The form is available offline.", and the form's row shows the **Offline** badge. The form is listed under **Submit › Offline › Carrying**.
+A toast says "The form is available offline." The form's row shows the **Offline** badge, and the form is listed under **Carrying** in **Submit › Offline**.
 
-If some nested forms couldn't be downloaded, the toast starts "The form is available offline, but these questions could not be downloaded and are hidden offline:" and lists those questions. You can still use the form offline without them.
+If some nested forms couldn't be downloaded, the toast starts "The form is available offline, but these questions could not be downloaded and are hidden offline:" and lists those questions. You can use the form offline without them.
 
-If the toast says "This form cannot be made available offline.", it gives a reason. For a bundle, the reason "Bundle forms are not available offline yet." means your installation doesn't have offline bundles set up. Ask whoever runs your installation.
+If the toast says "This form cannot be made available offline.", it gives the reason. For a bundle, "Bundle forms are not available offline yet." means your installation doesn't have offline bundles set up. Ask whoever runs your installation.
 
 ## Keep the copy up to date
 
-While you have a good connection, formsflow checks your carried forms for changes 15 seconds after the app opens, every 30 minutes, and after you reconnect. It refreshes them by itself. It skips the check while offline mode is on or while anything is waiting to sync.
+While you have a good connection, formsflow refreshes the forms you carry by itself: 15 seconds after the app opens, every 30 minutes, and after you reconnect. It skips this while offline mode is on or while anything is waiting to sync.
 
-When a form has changed and hasn't been refreshed, its row shows **Update available**. To refresh it yourself:
+When a form has changed and your copy is out of date, its row shows **Update available**. To refresh it yourself:
 
 1. Go to **Submit › Forms**.
 2. On the form's row, open the **Submit ▾** menu.
@@ -49,7 +46,7 @@ When a form has changed and hasn't been refreshed, its row shows **Update availa
 
 ## Remove a form from this device
 
-You can remove a form from its row or from the **Carrying** list. Removing it from the row happens straight away. The **Carrying** list asks first.
+Removing a form from its row happens straight away. The **Carrying** list asks you first.
 
 To remove it from the row:
 
@@ -65,7 +62,7 @@ To remove it from the **Carrying** list:
 
 A toast says "The form was removed from this device."
 
-Anything you saved from that form that's waiting to sync still syncs. Drafts of that form stay on the device, and you can continue them when you're back online.
+Anything from that form that's waiting to sync still syncs. Drafts of that form stay on the device.
 
 ## Things to know
 

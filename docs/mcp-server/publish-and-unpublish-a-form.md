@@ -24,7 +24,7 @@ Publish a finished form so people can submit it and each submission starts its w
 Publish from the assistant only when the form uses a BPMN workflow. For a low-code workflow, including the one a form created by the assistant gets, publishing from the assistant deploys a default workflow instead of the one built in the **Flow** tab. Publish those forms from the web app.
 :::
 
-1. Ask the assistant to publish the form, for example: "Publish the Building Permit form."
+1. Ask the assistant to publish the form, for example: "Publish the Employee Intake form."
 2. Check that the assistant's reply confirms the form is published.
 
 ## Unpublish a form
@@ -33,12 +33,12 @@ Publish from the assistant only when the form uses a BPMN workflow. For a low-co
 Unpublishing stops new submissions straight away. People can't submit the form until it's published again.
 :::
 
-1. Ask the assistant to unpublish the form, for example: "Unpublish the Building Permit form."
+1. Ask the assistant to unpublish the form, for example: "Unpublish the RSVP form so I can edit it."
 2. Check that the assistant's reply confirms the form is unpublished.
 
 ## Check that it worked
 
-Ask the assistant to list your published forms. A form you published is in the list, and a form you unpublished isn't.
+Ask the assistant to list your forms. A form you published shows as published, and a form you unpublished shows as a draft.
 
 ## Things to know
 

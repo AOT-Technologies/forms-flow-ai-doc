@@ -19,12 +19,12 @@ Reuse a workflow your organization already has instead of building one for each 
 
 ## Browse shared workflows
 
-1. Ask the assistant for your organization's shared workflows, for example: "Which shared workflows can I attach to a form?"
+1. Ask the assistant for your organization's shared workflows, for example: "What workflows are available in my organization?"
 2. Look through the list. It includes draft and published workflows.
 
 The list shows your organization's shared BPMN subflows and can also show low-code ones. Decision tables aren't listed, because they can't be a form's workflow.
 
-If the assistant reports "You need the 'manage_advance_workflows' role to list workflows.", you don't have **Design › Manage advance flows (BPMNs + SubFlows + Decision Tables)**. Ask your administrator for a role that has it, or ask someone who has it for the workflow's key.
+If the assistant reports "You need the 'manage_advance_workflows' role to list workflows.", you don't have **Design › Manage advance flows (BPMNs + SubFlows + Decision Tables)**. Ask your administrator for a role that has it, or ask someone who has it which workflow to use.
 
 ## Attach a workflow to a form
 
@@ -32,7 +32,7 @@ If the assistant reports "You need the 'manage_advance_workflows' role to list w
 Attaching replaces the form's current workflow straight away, with no confirmation. This happens even when the form is published.
 :::
 
-1. Ask the assistant to attach the workflow, for example: "Attach the Permit Review workflow to the Building Permit form."
+1. Ask the assistant to attach the workflow, for example: "Attach the Standard Approval workflow to my Expense Claim form."
 2. Check that the assistant's reply names the form and the workflow you meant.
 
 ## Check that it worked

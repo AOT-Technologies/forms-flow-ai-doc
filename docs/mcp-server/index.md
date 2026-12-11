@@ -10,7 +10,7 @@ actions: []
 
 Building a form or checking on its submissions usually means switching between your AI assistant and formsflow.ai. You describe the form in one place, then build it, set its permissions and publish it in another, and come back later to read what people sent.
 
-The formsflow MCP server connects an AI assistant, such as Claude or Cursor, to your formsflow account. You ask the assistant in plain words, and it does the work in formsflow for you: it finds forms, drafts new ones, attaches workflows, sets who can use a form, publishes it, and reads and summarizes its submissions.
+The formsflow MCP server connects an AI assistant, such as Claude, ChatGPT or Cursor, to your formsflow account. You ask the assistant in plain words, and it does the work in formsflow for you. It finds forms, drafts new ones, attaches workflows, sets who can use a form and publishes it. It also reads and summarizes the submissions that start the form's workflow.
 
 ## How it works
 
@@ -28,7 +28,7 @@ When a request is refused, the message sometimes names a role key (for example `
 
 ### What the assistant sees
 
-Whatever a tool returns goes to your AI assistant. That includes form definitions and, when you read submissions, every answer in them, including hidden fields such as the submitter's name and email. A summary of submissions includes them too, unless you ask for specific fields. Check what the assistant writes before you share it.
+Whatever a tool returns goes to your AI assistant. That includes form definitions and, when you read or summarize submissions, the answers in them, including hidden fields such as the submitter's name and email. Check what the assistant writes before you share it.
 
 ### Form previews in the chat
 
@@ -36,7 +36,9 @@ Some assistants support MCP Apps, which lets them show a form inline in the chat
 
 ### What's recorded
 
-For each request, formsflow records your IP address. For each task the assistant does, it also records your username and your organization. Passwords and sign-in tokens are left out of these records. Many actions, such as permission changes, workflow attachments and summaries, also record your username and what changed. There's no separate audit log of changes made through an assistant.
+The MCP server records your IP address for each request, and your username and organization for each action the assistant takes. Passwords and sign-in tokens are left out of these records; other personal data isn't.
+
+Many actions, such as permission changes, workflow attachments and summaries, also record your username and what changed. Publishing, unpublishing and changing a form are recorded only as the request. There's no separate audit log of changes made through an assistant.
 
 ## Who does what
 
@@ -52,13 +54,13 @@ A person can do an action if any of their roles grants the permission.
 ## What you need
 
 - The formsflow MCP server. Your installation needs it set up by whoever runs it. On SaaS, it's already set up.
-- An AI assistant that can connect to a remote MCP server. These pages give steps for Claude (web and desktop) and Cursor.
+- An AI assistant that can connect to a remote MCP server. These pages give steps for Claude (web and desktop), ChatGPT (web and desktop) and Cursor.
 - A formsflow account with the permissions for the tasks you want to do.
 
 ## Known limits
 
 - You can make up to 30 requests a minute. Every message the assistant sends to formsflow counts, not only each task, and signing in counts too. Over the limit, requests are refused for up to a minute.
-- When your session ends, you're signed out. The MCP server restarting or being updated can also sign you out. Connect again.
+- When your session ends, you're signed out. A restart or update of the MCP server can also sign you out. Connect again.
 - Forms you create from an assistant start as drafts.
 - Publishing from an assistant doesn't deploy a low-code workflow built in the form editor's **Flow** tab. Publish those forms from the web app.
 - Filtering the list of submissions by date doesn't work in 8.4.
@@ -72,3 +74,4 @@ A person can do an action if any of their roles grants the permission.
 - [Control who can use a form](./control-who-can-use-a-form.md)
 - [Publish or unpublish a form from an AI assistant](./publish-and-unpublish-a-form.md)
 - [Review and summarize submissions from an AI assistant](./review-and-summarize-submissions.md)
+- [Example requests](./example-requests.md): what you can ask for, grouped by task

@@ -1,0 +1,8 @@
+{
+  "label": "MCP server",
+  "position": 8,
+  "link": {
+    "type": "doc",
+    "id": "mcp-server/index"
+  }
+}

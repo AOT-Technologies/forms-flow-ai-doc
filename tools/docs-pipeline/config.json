@@ -1,0 +1,139 @@
+{
+  "$comment": "Docs pipeline config. One entry per feature (one docs folder). 'capability' matches the inventory's capability column.",
+  "docs": {
+    "docsDir": "docs",
+    "$comment": "Feature pages publish into docs/<feature>/ (the unreleased \"Next\" version). Cut the release with `npm run docusaurus docs:version <version>` once its features are merged.",
+    "scope": {
+      "$comment": "What the user guide covers. Out-of-scope actions are dropped at extract; excluded surfaces are stripped from the rest. Set by Product, 7 Dec 2026: the 8.4 user guide describes the web app only, with no self-hosted, deployment or API pages for now. Editions are hidden until packaging is confirmed.",
+      "excludeDeployments": [
+        "Self-hosted"
+      ],
+      "excludeSurfaces": [
+        "API",
+        "config/CLI"
+      ],
+      "showEditions": false
+    }
+  },
+  "releases": {
+    "8.4": {
+      "version": "8.4.0",
+      "label": "8.4"
+    }
+  },
+  "features": [
+    {
+      "key": "offline-submissions",
+      "capability": "offline-submissions",
+      "title": "Offline form submissions",
+      "position": 4
+    },
+    {
+      "key": "ai-assisted-submissions",
+      "capability": "ai-submissions",
+      "title": "AI-assisted submissions",
+      "position": 5
+    },
+    {
+      "key": "application-styling",
+      "capability": "app-styling",
+      "title": "Application styling",
+      "position": 6
+    },
+    {
+      "key": "form-governance",
+      "capability": "governed-content",
+      "title": "Form governance",
+      "position": 7
+    },
+    {
+      "key": "mcp-server",
+      "capability": "ai-mcp",
+      "title": "MCP server",
+      "position": 8,
+      "addedIn": "8.4",
+      "$examplesComment": "examples: true publishes the inventory's example requests on a generated example-requests.md page and limits how-to pages to quoting them (Tim, 10 Dec 2026).",
+      "examples": true
+    }
+  ],
+  "$codeReposComment": "Pin each repo to a full commit SHA from the AOT-Technologies repo, not a branch name: a branch ref resolves to whatever the local clone last fetched (a fork's origin can be months behind). Once a version is released, pin to its release tag or release merge, not develop. Update the pins before each run and record them in verify-report.md.",
+  "codeRepos": [
+    {
+      "name": "forms-flow-ai-ee",
+      "ref": "7dfe4efe2be3c39c999dac87d0e46ad891814535",
+      "public": false,
+      "pinned": "AOT-Technologies tag v8.4.0 (8.4.0 release)"
+    },
+    {
+      "name": "forms-flow-ai-micro-front-ends",
+      "ref": "ca49b6115f01f30a0ae9f477ef1e602bcd80ccb1",
+      "public": true,
+      "pinned": "AOT-Technologies main, 8.4.0 release merge (no v8.4.0 tag yet)"
+    },
+    {
+      "name": "forms-flow-ai",
+      "ref": "c825f95c6c24ce2a51efcb78bb8c28edaea97675",
+      "public": true,
+      "pinned": "AOT-Technologies develop, 2026-11-18"
+    },
+    {
+      "name": "forms-flow-ai-deployment",
+      "ref": "1ef18303647c27144e80cd385a48497dacd5d975",
+      "public": true,
+      "pinned": "AOT-Technologies main, 2026-09-30"
+    }
+  ],
+  "lint": {
+    "bannedWords": [
+      "delve",
+      "landscape",
+      "synergy",
+      "leverage",
+      "robust",
+      "streamline",
+      "cutting-edge",
+      "seamless",
+      "seamlessly",
+      "empower",
+      "unlock",
+      "game-changer",
+      "effortlessly",
+      "revolutionize",
+      "harness",
+      "elevate",
+      "in today's"
+    ],
+    "internalPatterns": [
+      "confluence",
+      "atlassian",
+      "figma",
+      "\\bjira\\b",
+      "\\bFWF-\\d+",
+      "code sweep",
+      "live test pending",
+      "code reading",
+      "forms-flow-ai-ee/",
+      "\\.claude/",
+      "action inventory",
+      "action_id",
+      "\\[NEED",
+      "TODO",
+      "TBD",
+      "⚑"
+    ],
+    "maxWordsPerPage": 1600,
+    "$outOfScopeComment": "Patterns (case-sensitive) that must not appear in a written page's body while the docs scope excludes self-hosted, deployment and API content. Generated pages are exempt.",
+    "outOfScopePatterns": [
+      "[Ss]elf-hosted",
+      "[Ss]ingle-tenant",
+      "\\bAPI\\b",
+      "\\b(GET|POST|PUT|PATCH|DELETE) /",
+      "\\b[A-Z][A-Z0-9]*_[A-Z0-9_]{2,}\\b",
+      "[Dd]ocker",
+      "\\b[Hh]elm\\b",
+      "[Nn]ginx",
+      "[Kk]ubernetes",
+      "\\bpgvector\\b"
+    ]
+  }
+}

@@ -13,6 +13,7 @@ action inventory (Google Sheet)
 1. extract   deterministic   filter by release + capability, order by prerequisites,
                              strip private fields, write a brief per feature, and
                              generate each feature's reference page and sidebar category
+                             (and its example requests page, for features with examples)
    ▼
 2. writer    LLM             Diátaxis pages from the brief: one explanation page (index.md)
                              and task-based how-to pages; every action lands on exactly one page
@@ -65,14 +66,14 @@ Working files go to `tools/docs-pipeline/build/<release>/<feature>/` (git-ignore
 | --- | --- | --- |
 | `actions.json` | The feature's inventory rows, ordered, with `source` and `owner` removed | No |
 | `brief.md` | What the writer and verifier work from | No |
-| `pages/` | The pages: `index.md`, how-to pages, generated `reference.md` and `_category_.json` | Yes |
+| `pages/` | The pages: `index.md`, how-to pages, generated `reference.md`, `example-requests.md` (features with examples) and `_category_.json` | Yes |
 | `review-notes.md` | Held-back behaviour, open questions, inventory gaps, page map, design principles findings and product issues | No: goes in the PR description |
 | `verify-report.md` | Every claim checked, with its verdict and basis (brief row or code path) | No: goes in the PR description |
 | `lint-report.md` | Lint output | No |
 
 ## Inputs
 
-- **Inventory CSV.** Export the *Inventory* tab of "formsflow.ai V8.3+ Docs — Action Inventory". Columns used: `action_id, action, purpose, capability, permissions, surfaces, nav_path, edition, deployment, status, prerequisites, concepts, limitations, notes, existing_doc, release`. `source` and `owner` are dropped at extract. The CSV is git-ignored because it names internal sources; never commit it here.
+- **Inventory CSV.** Export the *Inventory* tab of "formsflow.ai V8.3+ Docs — Action Inventory". Columns used: `action_id, action, purpose, capability, permissions, surfaces, nav_path, edition, deployment, status, prerequisites, concepts, limitations, notes, existing_doc, release`, and `examples` (optional, see below). `source` and `owner` are dropped at extract. The CSV is git-ignored because it names internal sources; never commit it here.
 - **`config.json`.** Releases (inventory release → docs version), features (folder key → inventory capability), the code repos the verifier reads, and lint lists. Pin each code repo's `ref` to a full commit SHA from the AOT-Technologies repo before a run, not a branch name: a branch ref resolves to whatever your local clone last fetched, and a fork's `origin` can be far behind.
 - **`glossary.json`.** Plain-language terms from the inventory's *Glossary* tab, keyed by capability. `audience` is `user` for words people see in the app (they go on the generated reference page) or `technical` for infrastructure (the writer uses them only on self-hosted and developer pages).
 - **`skills/`.** The writer, verifier and editor instructions. Change these to change the output; don't hand-edit generated pages to work around a skill.
@@ -88,6 +89,20 @@ Working files go to `tools/docs-pipeline/build/<release>/<feature>/` (git-ignore
 - **`showEditions: false`:** hides the Editions line on reference pages, and tells the writer not to state editions.
 
 The writer skill follows the brief's "Docs scope" section, and lint enforces it (below).
+
+### Example requests
+
+For features people use by asking an assistant (the MCP server), set `"examples": true` on the feature in `config.json` and fill the inventory's `examples` column: one request per line, in double quotes, optionally followed by context in brackets.
+
+```
+"Publish the Employee Intake form."
+"Recreate this form in formsflow." (with a PDF or image of an existing form attached)
+```
+
+- Add requests someone has tried, and leave out any that hit a known limit (for 8.4, date filters on submissions).
+- `extract` puts each action's examples in the brief and generates `example-requests.md`. `lint` and `publish` regenerate it grouped by how-to page, with a link to each, so the writer never rewords them.
+- The writer quotes examples word for word in steps and makes none up. The verifier removes any on a page that the action can't do, and reports any on the generated page.
+- Extract reports actions with no examples, and lines that aren't in the format above.
 
 ### Prerequisites rule
 
@@ -111,6 +126,7 @@ To release a version:
 - Beta features carry the `:::info Beta` notice on every page.
 - No tabs or collapsibles (agents can't read them reliably); how-to pages have "Before you start" and numbered steps; pages stay under the word limit.
 - Relative links resolve.
+- **Example requests** (features with `"examples": true`): `example-requests.md` exists, and every request a page quotes after "for example" or "ask the assistant" is one of the inventory's examples, word for word.
 - **Docs scope.** Pages, the generated reference page included, contain nothing from `lint.outOfScopePatterns`: "self-hosted", "single-tenant", "API", HTTP methods with paths, environment-variable names, Docker, Helm, nginx, Kubernetes or pgvector. While `showEditions` is false, no page states editions.
 
 ## Not in scope yet

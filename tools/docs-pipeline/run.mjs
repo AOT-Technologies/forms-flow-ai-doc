@@ -2,6 +2,7 @@
 // formsflow.ai user-guide docs pipeline.
 //
 //   extract  inventory CSV  -> build/<release>/<feature>/{actions.json, brief.md, pages/reference.md}
+//            (+ pages/example-requests.md for features with "examples": true; lint and publish regroup it by page)
 //   prompt   brief + skill  -> build/<release>/<feature>/<stage>-prompt.md   (stage: writer | verifier | editor | principles)
 //   draft    runs writer -> verifier -> editor -> principles through `claude -p` (needs the Claude Code CLI);
 //            principles is a report-only design principles review written to review-notes.md
@@ -80,6 +81,15 @@ function permissionLabel(p) {
   return p;
 }
 
+// Example requests (the inventory's optional examples column): one per line, each a request in
+// double quotes, optionally followed by context in brackets:
+//   "Recreate this form in formsflow." (with a PDF or image of an existing form attached)
+// Only features with "examples": true in config.json use them.
+const EXAMPLE_LINE = /^"([^"]+)"(\s+\([^)]+\))?$/;
+function examplesOf(row) { return String(row.examples ?? '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean); }
+function requestOf(line) { return line.match(EXAMPLE_LINE)?.[1] ?? line; }
+const EXAMPLES_FILE = 'example-requests.md';
+
 // Rows that must never reach a public page: where the fact came from, who owns it.
 const PRIVATE_FIELDS = ['source', 'owner'];
 
@@ -114,13 +124,24 @@ async function extract() {
         const m = (r[c] ?? '').match(OUT_OF_SCOPE_WORDING);
         if (OUT_OF_SCOPE_WORDING.source !== '(?!)' && m) problems.push(`${r.action_id}: ${c} mentions "${m[0]}", which is outside the docs scope; reword it in the inventory`);
       }
+      if (f.examples) {
+        const ex = examplesOf(r);
+        if (!ex.length) problems.push(`${r.action_id}: no example requests; add tested ones to the examples column`);
+        for (const line of ex) {
+          if (!EXAMPLE_LINE.test(line)) problems.push(`${r.action_id}: example "${line}" isn't a request in double quotes, optionally followed by (context)`);
+          const m = line.match(OUT_OF_SCOPE_WORDING);
+          if (OUT_OF_SCOPE_WORDING.source !== '(?!)' && m) problems.push(`${r.action_id}: example "${line}" mentions "${m[0]}", which is outside the docs scope`);
+        }
+      }
     }
 
     const actions = ordered.map((r) => {
       const clean = Object.fromEntries(Object.entries(r).filter(([k]) => !PRIVATE_FIELDS.includes(k)));
       const prereqs = prereqIds(r.prerequisites);
+      const { examples: _examples, ...rest } = clean;
       return {
-        ...clean,
+        ...rest,
+        ...(f.examples ? { examples: examplesOf(r).filter((l) => EXAMPLE_LINE.test(l)) } : {}),
         surfaces: scopedSurfaces(r).join(', '),
         prerequisites_in_feature: prereqs.filter((p) => capOf.get(p) === f.capability && !outIds.has(p)),
         // Set-up steps outside the docs scope (for example deploying a service): the reader's
@@ -137,6 +158,7 @@ async function extract() {
     write(path.join(dir, 'actions.json'), JSON.stringify(actions, null, 2));
     write(path.join(dir, 'brief.md'), brief(f, actions, problems, outOfScope));
     write(path.join(pagesDir(f), 'reference.md'), referencePage(f, actions));
+    if (f.examples) writeExamplesPage(f, actions, pagesDir(f));
     write(path.join(pagesDir(f), '_category_.json'), JSON.stringify({ label: f.title, position: f.position, link: { type: 'doc', id: `${f.key}/index` } }, null, 2) + '\n');
     console.log(`✓ ${f.key}: ${actions.length} actions, ${actions.filter((a) => a.unverified).length} with unverified behaviour, ${problems.length} data problems -> ${path.relative(SITE, dir)}`);
     if (outOfScope.length) console.log(`    out of docs scope: ${outOfScope.map((r) => r.action_id).join(', ')}`);
@@ -152,7 +174,7 @@ function brief(f, actions, problems, outOfScope = []) {
     '',
     `Feature key: \`${f.key}\` · inventory capability: \`${f.capability}\` · release ${release} · docs version ${rel.version}`,
     `Status in inventory: ${statuses.join(', ')}${statuses.includes('beta') ? ' → every page carries the beta notice' : ''}`,
-    `Output folder: \`${path.relative(SITE, pagesDir(f)).replace(/\\/g, '/')}\` (reference.md and _category_.json are generated; don't edit them)`,
+    `Output folder: \`${path.relative(SITE, pagesDir(f)).replace(/\\/g, '/')}\` (reference.md${f.examples ? `, ${EXAMPLES_FILE}` : ''} and _category_.json are generated; don't edit them)`,
     '',
   ];
   if (EXCLUDED_DEPLOYMENTS.length || EXCLUDED_SURFACES.length || !SHOW_EDITIONS) {
@@ -177,10 +199,20 @@ function brief(f, actions, problems, outOfScope = []) {
     lines.push(`### ${a.action_id}: ${a.action}${a.unverified ? '  ⚠ contains unverified behaviour' : ''}`);
     const fields = ['purpose', 'permissions', 'surfaces', 'nav_path', SHOW_EDITIONS && 'edition', 'deployment', 'status', 'concepts', 'limitations', 'notes', 'existing_doc'].filter(Boolean);
     for (const k of fields) if (a[k]) lines.push(`- **${k}:** ${a[k]}`);
+    if (a.examples?.length) lines.push('- **example requests (quote word for word; don\'t make up others):**', ...a.examples.map((e) => `  - ${e}`));
     lines.push(`- **before this:** ${a.prerequisites_text}`);
     if (a.prerequisites_elsewhere.length) lines.push(`- **prerequisites outside this feature (not documented in this version yet; name them, don't link):** ${a.prerequisites_elsewhere.map((p) => `${p.action} (${p.capability})`).join('; ')}`);
     if (a.prerequisites_out_of_scope.length) lines.push(`- **set-up outside the docs scope (the installation needs it; on SaaS it's done; don't describe how or link):** ${a.prerequisites_out_of_scope.map((p) => p.action).join('; ')}`);
     lines.push('');
+  }
+  if (f.examples) {
+    lines.push(
+      '## Example requests',
+      '',
+      `This feature is used by asking for things in words, so its pages show example requests, taken from the inventory. \`${EXAMPLES_FILE}\` is generated from them: it lists every action's examples, grouped by how-to page, so link to it from index.md's "Next steps".`,
+      'On a how-to page, quote one of the action\'s examples word for word where a step says what to ask (for example: "Publish the Employee Intake form."). Don\'t change an example\'s wording and don\'t make up requests: lint fails on a quoted request that isn\'t in this brief. When an action has no examples, say what to ask for without quoting a request.',
+      '',
+    );
   }
   const userTerms = terms.filter((t) => !isTechnical(t));
   const techTerms = terms.filter(isTechnical);
@@ -251,6 +283,57 @@ function referencePage(f, actions) {
   }
   return out.join('\n');
 }
+
+// ---------- example requests ----------
+// Built from the inventory's examples, so no model rewords them. Grouped by how-to page once the
+// pages exist (each page's actions front matter says which actions it covers); at extract, before
+// any pages are written, grouped by action instead.
+function howToPages(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((n) => /\.mdx?$/.test(n) && n !== 'index.md' && n !== EXAMPLES_FILE).map((name) => {
+    const [fm] = frontmatter(fs.readFileSync(path.join(dir, name), 'utf8'));
+    const acts = !fm ? [] : Array.isArray(fm.actions) ? fm.actions : fm.actions ? [fm.actions] : [];
+    return fm && !fm.generated && acts.length ? { name, title: fm.title, position: Number(fm.sidebar_position) || 0, actions: acts } : null;
+  }).filter(Boolean).sort((a, b) => a.position - b.position);
+}
+
+function examplesPage(f, actions, dir) {
+  const byId = new Map(actions.map((a) => [a.action_id, a]));
+  const pages = howToPages(dir);
+  const onPage = new Set(pages.flatMap((p) => p.actions));
+  const sections = [
+    ...pages.map((p) => ({
+      heading: p.title,
+      link: `For the steps and the permission you need, see [${p.title}](./${p.name}).`,
+      examples: p.actions.flatMap((id) => byId.get(id)?.examples ?? []),
+    })),
+    ...actions.filter((a) => !onPage.has(a.action_id)).map((a) => ({ heading: a.action, link: '', examples: a.examples ?? [] })),
+  ].filter((s) => s.examples.length);
+  const out = [
+    '---',
+    `title: "${f.title}: example requests"`,
+    'sidebar_label: Example requests',
+    'sidebar_position: 80',
+    `description: "Examples of what you can ask for in formsflow.ai ${rel.label}, grouped by task, with links to the steps and permissions."`,
+    'generated: true',
+    '---',
+    '',
+    `# ${f.title}: example requests`,
+    '',
+  ];
+  if (actions.some((a) => a.status === 'beta')) out.push(':::info Beta', `${f.title} is in beta in formsflow.ai ${rel.label}. Behaviour may change in a later release.`, ':::', '');
+  out.push(
+    `These requests show what you can ask for in formsflow.ai ${rel.label}, grouped by task. Use the names of your own forms, workflows and roles. Each section links to the page with the steps and the permission you need.`,
+    '',
+  );
+  for (const s of sections) {
+    out.push(`## ${s.heading}`, '', ...s.examples.map((e) => `- ${mdx(e)}`), '');
+    if (s.link) out.push(s.link, '');
+  }
+  return out.join('\n');
+}
+
+function writeExamplesPage(f, actions, dir) { write(path.join(dir, EXAMPLES_FILE), examplesPage(f, actions, dir)); }
 
 // ---------- prompt ----------
 function promptFor(f, stage) {
@@ -385,6 +468,17 @@ function lintFeature(f, dir) {
     }
   }
   for (const id of ids) if (!covered.has(id)) errors.push(`${f.key}: action ${id} isn't covered by any page's actions front matter`);
+  if (f.examples) {
+    if (!files.includes(EXAMPLES_FILE)) errors.push(`${f.key}: ${EXAMPLES_FILE} is missing; run extract or lint to generate it`);
+    // Requests a page quotes must be the inventory's tested examples, word for word.
+    const known = new Set(actions.flatMap((a) => (a.examples ?? []).map(requestOf)));
+    for (const name of files.filter((n) => n !== EXAMPLES_FILE)) {
+      const body = frontmatter(fs.readFileSync(path.join(dir, name), 'utf8'))[1];
+      for (const m of body.matchAll(/(?:for example|ask the assistant|ask your assistant|ask it)[^"\n]{0,40}?[:,]\s*"([^"\n]+)"/gi)) {
+        if (!known.has(m[1])) errors.push(`${f.key}/${name}: quotes the request "${m[1]}", which isn't one of the inventory's example requests; use one word for word, or describe what to ask without quoting`);
+      }
+    }
+  }
   return { errors, warnings };
 }
 
@@ -392,6 +486,7 @@ async function lint() {
   let failed = false;
   for (const f of features) {
     const dir = args.dir ? path.resolve(args.dir, f.key) : pagesDir(f);
+    if (f.examples && !args.dir) writeExamplesPage(f, JSON.parse(fs.readFileSync(path.join(buildDir(f), 'actions.json'), 'utf8')), dir);
     const { errors, warnings } = lintFeature(f, dir);
     const report = [`# Lint: ${f.key} (${release})`, '', `Errors: ${errors.length} · Warnings: ${warnings.length}`, '', ...errors.map((e) => `- ✗ ${e}`), ...warnings.map((w) => `- ⚠ ${w}`), ''].join('\n');
     write(path.join(buildDir(f), 'lint-report.md'), report);
@@ -411,6 +506,7 @@ async function lint() {
 async function publish() {
   const docsRoot = path.join(SITE, config.docs.docsDir);
   for (const f of features) {
+    if (f.examples) writeExamplesPage(f, JSON.parse(fs.readFileSync(path.join(buildDir(f), 'actions.json'), 'utf8')), pagesDir(f));
     const { errors } = lintFeature(f, pagesDir(f));
     if (errors.length && !args.force) die(`${f.key}: lint has ${errors.length} errors; fix them or pass --force`);
     const dest = path.join(docsRoot, f.key);

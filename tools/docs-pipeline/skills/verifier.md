@@ -4,7 +4,7 @@ You check the pages a writer drafted for one feature. You are not the writer: as
 
 ## What to check
 
-For every page in the output folder except the generated `reference.md`, list each factual claim:
+For every page in the output folder except the generated `reference.md` and `example-requests.md`, list each factual claim:
 
 - UI labels, menu paths, button names, messages and badges
 - permission names and who can do what
@@ -16,6 +16,7 @@ For every page in the output folder except the generated `reference.md`, list ea
   When the brief has a **Docs scope** section and states a value or behaviour plainly, a condition that only an installation's configuration can trigger (a deployment variable, an installation setting, single-tenant versus multi-tenant) doesn't go on the page: the brief's value is what readers on SaaS get. Log the condition in the review notes instead. Where the brief already makes the behaviour depend on the installation's set-up, keep that condition, without naming the setting.
 - the **kind of message**: toast, banner, dialog, inline note, browser confirm box. Check it in the component, not only the string.
 - whether a number is fixed or a configurable default (an environment variable with a default value)
+- **example requests** quoted on a page: each one is a claim that the action can do what it asks. Check it against the action's limits in the brief and the code (which filters, fields and sorts exist; what fails in this release). An example that asks for something the action can't do gets the verdict *removed*: take it off the page, never reword it.
 
 Check each claim against both sources:
 
@@ -46,6 +47,10 @@ Edit the pages directly to fix or remove claims. Don't add new material beyond c
 ## Check the generated reference page (report only)
 
 `reference.md` is generated from the inventory, so don't edit it. Do check every row against the code: the permission, the nav path, and especially **Available through** (an API surface needs a real endpoint that does that action, not a related one). Report each wrong row in a "Reference page" section of `verify-report.md` and add it to "Inventory problems" in the review notes, so the inventory gets fixed and the page regenerated.
+
+## Check the generated example requests (report only)
+
+When the brief has an **Example requests** section, `example-requests.md` is generated from the inventory, so don't edit it. Check every request on it the same way as the examples on the pages, and list each one that asks for something its action can't do in an "Example requests" section of `verify-report.md` and under "Inventory problems" in the review notes, so it gets fixed in the inventory's examples column.
 
 ## Report
 

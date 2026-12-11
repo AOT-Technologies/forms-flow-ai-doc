@@ -51,7 +51,9 @@
       "capability": "ai-mcp",
       "title": "MCP server",
       "position": 8,
-      "addedIn": "8.4"
+      "addedIn": "8.4",
+      "$examplesComment": "examples: true publishes the inventory's example requests on a generated example-requests.md page and limits how-to pages to quoting them (Tim, 10 Dec 2026).",
+      "examples": true
     }
   ],
   "$codeReposComment": "Pin each repo to a full commit SHA from the AOT-Technologies repo, not a branch name: a branch ref resolves to whatever the local clone last fetched (a fork's origin can be months behind). Once a version is released, pin to its release tag or release merge, not develop. Update the pins before each run and record them in verify-report.md.",

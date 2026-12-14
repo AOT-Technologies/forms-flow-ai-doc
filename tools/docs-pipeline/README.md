@@ -77,6 +77,18 @@ Working files go to `tools/docs-pipeline/build/<release>/<feature>/` (git-ignore
 - **`glossary.json`.** Plain-language terms from the inventory's *Glossary* tab, keyed by capability. `audience` is `user` for words people see in the app (they go on the generated reference page) or `technical` for infrastructure (the writer uses them only on self-hosted and developer pages).
 - **`skills/`.** The writer, verifier and editor instructions. Change these to change the output; don't hand-edit generated pages to work around a skill.
 
+### Docs scope
+
+`docs.scope` in `config.json` sets what the user guide covers:
+
+- **`excludeDeployments`, `excludeSurfaces`:** for 8.4, `Self-hosted` deployments and the `API` and `config/CLI` surfaces.
+  - `extract` drops any action whose deployment is excluded, or whose surfaces are all excluded, and lists the dropped ones in its output.
+  - The rest lose their excluded surfaces, so the reference page and the brief never mention them.
+  - When an in-scope action depends on a dropped one (for example, uploading a logo needs logo storage), the brief names it as set-up the installation needs, without saying how.
+- **`showEditions: false`:** hides the Editions line on reference pages, and tells the writer not to state editions.
+
+The writer skill follows the brief's "Docs scope" section, and lint enforces it (below).
+
 ### Prerequisites rule
 
 The inventory lists prerequisites **one step back**: only what you do immediately before an action, not the whole chain. `,` means all of these, `|` means any one, parentheses group, `—` means none. Extract uses this to order actions within a feature; prerequisites in other features are named in the text but not linked until those features are documented.
@@ -99,6 +111,7 @@ To release a version:
 - Beta features carry the `:::info Beta` notice on every page.
 - No tabs or collapsibles (agents can't read them reliably); how-to pages have "Before you start" and numbered steps; pages stay under the word limit.
 - Relative links resolve.
+- **Docs scope.** Pages, the generated reference page included, contain nothing from `lint.outOfScopePatterns`: "self-hosted", "single-tenant", "API", HTTP methods with paths, environment-variable names, Docker, Helm, nginx, Kubernetes or pgvector. While `showEditions` is false, no page states editions.
 
 ## Not in scope yet
 

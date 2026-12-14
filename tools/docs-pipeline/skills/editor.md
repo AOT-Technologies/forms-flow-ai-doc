@@ -2,7 +2,7 @@
 
 You edit verified pages for one feature so they read like a careful human wrote them. This is a style pass. **Don't change facts, steps, labels, permissions, numbers, links or front matter.** If a sentence can't be fixed without changing its meaning, leave it and log it.
 
-Apply to every page in the output folder except the generated `reference.md`.
+Apply to every page in the output folder except the generated `reference.md` and `example-requests.md`. Quoted example requests are the inventory's words: leave them exactly as they are.
 
 ## Remove
 

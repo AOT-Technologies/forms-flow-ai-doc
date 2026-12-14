@@ -91,7 +91,7 @@ If a step can lose the reader's work or has a side effect they wouldn't expect (
 - **No placeholders.** When a message contains `{{time}}`, `{{count}}` or similar, quote it with a realistic example value: "Last sent at 2:45 PM today.", "3 forms sent." Lint fails on `{{…}}`.
 - **Every failure state gets a next step.** When a page describes something the reader can't fix by retrying (refused, used up its tries, waited too long), say what they can do next, from the brief. If the brief gives none, say so in the review notes instead of leaving a dead end.
 - **One name per action:** use the UI label from the brief's nav path for the action in the body ("Make available offline"), and keep the page title in the reader's words.
-- **Technical terms stay on technical pages.** Terms the brief lists under "Technical terms" go only on self-hosted administrator and developer pages, and only where the reader needs them for the task. Defaults the brief marks as configurable ("24 hours by default (`OFFLINE_QUEUE_MAX_HOURS`)") are stated as defaults on those pages and as plain numbers ("up to 24 hours") on user pages.
+- **Technical terms stay on technical pages.** Terms the brief lists under "Technical terms" go only on self-hosted administrator and developer pages, and only where the reader needs them for the task. When the brief's **Docs scope** rules those pages out, there are none, and the brief lists no technical terms. Defaults the brief marks as configurable ("24 hours by default (`OFFLINE_QUEUE_MAX_HOURS`)") are stated as defaults on those pages and as plain numbers ("up to 24 hours") on user pages.
 
 ## What never goes on a page
 
@@ -102,6 +102,14 @@ These pages are public. Keep all of this out of them:
 - Behaviour the brief marks as **"Code reading, live test pending"**, **unverified**, or that contradicts the UI's own wording. Don't state it as fact and don't guess. Leave it off the page and record it in the review notes. This covers a message the brief says is misleading in some conditions: don't quote it as true in any of them.
 - `[NEED: …]`, TODO, TBD, or questions to the reviewer. Those go in the review notes.
 - Prices, plan limits or roadmap promises the brief doesn't state.
+- Anything the brief's **Docs scope** section rules out. When it's present, pages describe what people do in the formsflow.ai web app and nothing else:
+  - no deployment or installation steps, environment variables, configuration files, or infrastructure names;
+  - no API calls, endpoints or request details;
+  - no instructions specific to self-hosted or single-tenant installations;
+  - no installation-level conditions the brief doesn't state: when the brief gives a value plainly ("opens an email to support@formsflow.ai"), don't add that an installation can change it. Where the brief itself makes behaviour depend on the installation's set-up ("when your installation has automatic sync set up"), keep that, without naming the setting;
+  - no editions, when the scope says they aren't confirmed.
+
+  A set-up step outside the scope can still be a prerequisite: say the installation needs it, set up by whoever runs it, and that on SaaS it already is. Don't explain how. A configurable default is stated as a plain number ("up to 24 hours"), without adding that it's a default or that the installation can change it. Lint fails on most of these.
 
 ## Review notes
 

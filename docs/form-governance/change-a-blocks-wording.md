@@ -8,6 +8,8 @@ actions: [governed-content.edit-block]
 
 # Change a block's wording or type
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 When approved wording changes, you update its block in the formsflow.ai content library. New forms get the new wording. Forms that already carry the block keep the wording they have until the block is added to them again, so plan how the change will reach them.
 
 ## Before you start

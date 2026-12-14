@@ -8,6 +8,8 @@ actions: [governed-content.view-library, governed-content.create-block]
 
 # Add approved wording to the content library
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 In formsflow.ai, approved wording such as a privacy notice lives in the content library as a governed content block. When you add a block, designers stop copying the wording by hand. A required block goes on every new form built in the form builder. An optional block is there for designers to switch on when a form needs it.
 
 ## Before you start

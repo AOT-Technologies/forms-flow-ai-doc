@@ -8,6 +8,8 @@ actions: [governed-content.required-on-form, governed-content.reposition-block]
 
 # Build a form with required content
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 When you create a form in the formsflow.ai form builder, it already carries the wording your organization requires on every form, such as a privacy notice. You don't copy or type it. You can move it to where it fits, and people filling in the form see it exactly as it was approved.
 
 ## Before you start

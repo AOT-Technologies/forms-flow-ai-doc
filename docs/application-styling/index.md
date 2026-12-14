@@ -8,6 +8,8 @@ actions: []
 
 # Application styling
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 Out of the box, formsflow.ai shows the formsflow logo and its own button style. The people who use it every day, such as reviewers, designers and staff filling in forms, can't tell at a glance that it's your organization's app.
 
 Application styling lets you put your organization's name and logo in the app's menu and choose the shape of its buttons. Everyone in your organization then sees your branding each time they load a page.

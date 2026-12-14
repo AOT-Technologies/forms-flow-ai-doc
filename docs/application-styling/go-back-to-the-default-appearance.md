@@ -8,6 +8,8 @@ actions: [app-styling.restore-default]
 
 # Go back to the default appearance
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 Reset formsflow.ai to how it looked before you styled it, in one step. Use it to start your branding again or to remove it. When you're done, the app has no display name, uses rounded buttons and shows the formsflow logo.
 
 ## Before you start

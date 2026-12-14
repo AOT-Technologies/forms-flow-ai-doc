@@ -8,6 +8,8 @@ actions: [app-styling.view-branding]
 
 # Find your organization's logo and name in the app
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 When your organization has set its logo and display name, formsflow.ai shows them in the app's menu, so you know you're in your organization's app.
 
 ## Before you start

@@ -8,6 +8,8 @@ actions: [governed-content.retire-block, governed-content.view-retired-block]
 
 # Retire a block you no longer need
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 When approved wording is withdrawn, retire its block in the formsflow.ai content library. Designers can no longer switch it on, and it comes off each form that carries it as designers save their changes.
 
 ## Before you start

@@ -8,6 +8,8 @@ actions: [governed-content.retired-on-form]
 
 # Take retired content off a form
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 When your organization retires approved wording, formsflow.ai takes the retired block off your form the next time you save a change to it. There's nothing extra to do. If the form is published, you need to unpublish it before you can save it, so the old wording stays on it until you do.
 
 ## Before you start

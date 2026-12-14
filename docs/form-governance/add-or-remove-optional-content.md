@@ -8,6 +8,8 @@ actions: [governed-content.toggle-optional]
 
 # Add or remove optional content on a form
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 Some approved wording applies only to some forms, such as a notice about recorded calls or a research consent line. In formsflow.ai, your organization keeps it as optional content. You switch it on for the forms that need it, and people filling in the form see it exactly as it was approved.
 
 ## Before you start

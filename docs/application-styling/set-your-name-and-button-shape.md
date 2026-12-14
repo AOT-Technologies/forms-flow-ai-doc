@@ -8,6 +8,8 @@ actions: [app-styling.open, app-styling.set-display-name, app-styling.choose-but
 
 # Set your organization's name and button shape
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 Give formsflow.ai your organization's name and the button shape that suits your brand, so people know they're in your organization's app. When you're done, everyone in your organization sees the name in the sidebar and the new button shape the next time they load a page.
 
 ## Before you start

@@ -8,6 +8,8 @@ actions: []
 
 # Form governance
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 Many forms need the same approved wording: a privacy notice, a retention statement, a consent line. When each designer copies that wording into their own forms, it drifts, gets edited and goes out of date, and nobody can say which forms carry the approved version.
 
 With form governance in formsflow.ai, an administrator keeps approved wording in one library, as governed content blocks. Required blocks are added to every new form built in the form builder, and designers can't edit or remove them. Optional blocks are there for designers to switch on when a form needs them. People who fill in the form see the wording exactly as it was approved.

@@ -8,6 +8,8 @@ actions: [governed-content.toggle]
 
 # Turn governed content on or off
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 Before anyone can add approved wording to the content library in formsflow.ai, an administrator turns governed content on for the organization. When you're done, people with **Manage › Governed content** can create, change and retire blocks in **Manage › Content**.
 
 ## Before you start

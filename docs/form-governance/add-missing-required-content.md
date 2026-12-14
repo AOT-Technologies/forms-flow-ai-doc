@@ -8,6 +8,8 @@ actions: [governed-content.publish-check]
 
 # Add missing required content and publish
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 formsflow.ai won't publish a form that's missing your organization's required wording. A banner on the form tells you when it's missing, and one button adds it back and starts publishing. When you're done, the form carries every required block and people can fill it in.
 
 ## Before you start

@@ -8,6 +8,8 @@ actions: [offline.save-device-draft, offline.continue-device-draft, offline.dele
 
 # Save and continue drafts on your device
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 :::info Beta
 Offline form submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::

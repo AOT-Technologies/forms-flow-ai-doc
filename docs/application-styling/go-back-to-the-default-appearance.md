@@ -2,39 +2,45 @@
 title: Go back to the default appearance
 sidebar_label: Go back to the default appearance
 sidebar_position: 30
-description: Clear your organization's display name, delete its logo and set buttons back to rounded in formsflow.ai, all in one step.
+description: Reset formsflow.ai to its default appearance, with no display name, rounded buttons and the formsflow logo.
 actions: [app-styling.restore-default]
 ---
 
 # Go back to the default appearance
 
-In formsflow.ai, you can undo all of your organization's appearance changes at once. When you're done, the app shows the formsflow logo, no display name and rounded buttons, as it did before anyone changed it.
+Reset formsflow.ai to how it looked before you styled it, in one step. Use it to start your branding again or to remove it. When you're done, the app has no display name, uses rounded buttons and shows the formsflow logo.
 
 ## Before you start
 
 - Permission: **Manage › App styling**
-- You see the **Manage** menu in the sidebar only if your roles also grant **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**.
-- A saved change to the appearance: a display name, **Square** buttons or a logo. Until one is saved, **Restore to Default** is unavailable. See [Set your organization's name and button shape](./set-your-name-and-button-shape.md) and [Add or change your organization's logo](./add-or-change-your-logo.md).
+- The **Manage** menu. It shows only for users who also hold **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**.
+- A saved appearance that isn't the default: a display name, **Square** buttons or a logo. Until one of these is saved, **Restore to Default** is disabled. See [Set your organization's name and button shape](./set-your-name-and-button-shape.md) and [Add or change your organization's logo](./add-or-change-your-logo.md).
+- A copy of your logo file, if you might want it again. Restoring deletes the uploaded logo for good.
 
 ## Restore the default appearance
 
-:::warning
-Restoring resets everything at once, for everyone in your organization. It clears the display name, sets buttons back to **Rounded** and deletes your uploaded logo for good. To use the logo again, you need to upload the file again.
-:::
-
 1. Go to **Manage › Appearance**.
 2. Select **Restore to Default**. A dialog titled **Restore to Default** asks "Are you sure you want to restore to default state?"
-3. Select **Yes, Restore to default**. To keep your appearance as it is, select **Cancel**.
+
+:::warning
+Restoring resets everything at once, for everyone in your organization: the display name is cleared, buttons go back to **Rounded**, and the uploaded logo is deleted for good. You can't undo it.
+:::
+
+3. Select **Yes, Restore to default**. To keep your current appearance, select **Cancel**.
+
+Restoring doesn't change **Manage › Style**, so forms keep their styling.
 
 ## Check that it worked
 
-The display name is empty, **Rounded** is selected and the logo is gone. **Restore to Default** is unavailable until you save a change again.
+On **Manage › Appearance**, **Display name** is empty, **Rounded** is selected and the logo upload area is empty. In the expanded sidebar, the formsflow logo shows with no name under it.
 
-Other people see the formsflow logo, no display name and rounded buttons the next time they load a page.
-
-If an alert over the preview shows "Error: Appearance could not be restored. Please try again.", nothing was reset. Select **Restore to Default** again.
+If an alert that starts with "Error:" says "Appearance could not be restored. Please try again.", your appearance hasn't changed. Select **Restore to Default** again.
 
 ## Things to know
 
-- Restoring the default doesn't affect **Manage › Style**. Your forms keep their styling.
-- You can't restore one setting on its own. To clear only the display name, empty the field and select **Update**. To remove only the logo, select the trash icon and then **Update**.
+- Other people see the default appearance the next time they load a page.
+- To set a new logo after restoring, upload it and select **Update**. See [Add or change your organization's logo](./add-or-change-your-logo.md).
+
+## Next step
+
+[Find your organization's logo and name in the app](./find-your-logo-and-name.md).

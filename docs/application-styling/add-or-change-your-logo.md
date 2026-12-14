@@ -8,6 +8,8 @@ actions: [app-styling.upload-logo, app-styling.delete-logo]
 
 # Add or change your organization's logo
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 Put your organization's logo in formsflow.ai, in place of the formsflow logo, so people recognize the app as yours. When you're done, everyone in your organization sees your logo at the top of the expanded sidebar and the mobile menu.
 
 ## Before you start

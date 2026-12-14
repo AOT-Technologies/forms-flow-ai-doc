@@ -12,7 +12,7 @@ actions: [offline.save-device-draft, offline.continue-device-draft, offline.dele
 Offline form submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-When you can't finish a form in one go while you're offline, save it as a draft on your device and come back to it. When you're done, your answers are kept on this device until you submit the form or delete the draft.
+When you can't finish a formsflow.ai form in one go while you're offline, save it as a draft on your device and come back to it. When you're done, your answers are kept on this device until you submit the form or delete the draft.
 
 ## Before you start
 
@@ -23,17 +23,20 @@ When you can't finish a form in one go while you're offline, save it as a draft 
 
 ## Save a draft on this device
 
+**Save draft** shows only while offline mode is on, and only when you opened the form in offline mode or from a draft on this device.
+
+- If the connection drops after you open a form, you see **Save to offline** but no **Save draft**.
+- If you continue a draft on this device while you're online, there's no **Save draft**.
+
 :::warning
 A draft on this device isn't backed up and never becomes a draft on the server. Logging out or clearing your browser data deletes it.
 :::
-
-**Save draft** shows only when you opened the form in offline mode or from a draft on this device. If the connection drops after you open a form, you see **Save to offline** but no **Save draft**.
 
 1. In offline mode, open a form you carry, or continue a draft on this device.
 2. Fill in what you can.
 3. Select **Save draft**.
 
-Only **Save draft** creates the draft. After that, it's saved again when you leave the page or close it.
+Only **Save draft** creates the draft. After that, it's saved again when you switch away from the page or close it.
 
 ## Check that it worked
 

@@ -12,7 +12,7 @@ actions: [offline.review-needs-attention, offline.finish-incomplete, offline.vie
 Offline form submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-Most offline submissions sync without help. A few can't: a required question was hidden while you were offline, the form changed after you filled it in, or the server refused the submission. When you're done, you've sent the ones you can fix, so their workflows start, and reported refused ones to support.
+Most offline submissions sync to formsflow.ai without help. A few can't: a required question was hidden while you were offline, the form changed after you filled it in, or the server refused the submission. When you're done, the ones you can fix are sent and their workflows start. You've reported the rest to support.
 
 ## Before you start
 
@@ -21,7 +21,7 @@ Most offline submissions sync without help. A few can't: a required question was
 
 ## How a submission ends up here
 
-There's no manual retry. Your device tries to send each submission 3 times: once, then after 1 minute, then after 5 minutes. If those tries fail, the submission is listed under **Needs attention**.
+There's no **Retry** button. Your device tries to send each submission 3 times: once, then after 1 minute, then after 5 minutes. If those tries fail, the submission is listed under **Needs attention**.
 
 - A refusal, or a form that changed, goes to **Needs attention** straight away, without the tries.
 - No connection, or an expired sign-in, doesn't use up a try.
@@ -33,11 +33,11 @@ There's no manual retry. Your device tries to send each submission 3 times: once
 2. Under **Needs attention**, read the reason on the submission's row.
 3. Select **Open**.
 
-The reason is one of these:
+The reason tells you what to do next:
 
 - "Came back incomplete because a question that needed a connection was hidden." Finish it online (below).
 - "Needs your review: the form changed after you filled it in." Check your answers and submit again (below).
-- Any other reason means the submission wasn't saved and won't be sent again by itself. **Open** shows it with **Contact support**: view it and contact support (below). These reasons include:
+- Any other reason means the submission can't be sent again from this device. **Open** shows it with **Contact support**: view it and contact support (below). These reasons include:
   - "The server refused this submission." The server refused it and gave no reason.
   - "The server could not save the form right now." The server gave no reason.
   - The server's own reason, such as "Offline submissions are turned off for this form." or a reason that starts "Waited 6 days to be saved:". The server's reason can also say it stopped trying to save the submission because its tries ran out.

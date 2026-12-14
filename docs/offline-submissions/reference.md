@@ -21,7 +21,7 @@ Permissions are named as they appear on the role editor in **Manage › Roles**.
 | What you want to do | Permission needed | Where to find it | Available through |
 | --- | --- | --- | --- |
 | Turn offline submission on or off for your organization | Manage › Organization (Billing) | Manage › Organization › Offline Submission | formsflow.ai web app |
-| Choose whether submissions sync automatically by default | Manage › Organization (Billing) | Manage › Organization › Offline Submission › Automatic sync | formsflow.ai web app |
+| Choose whether submissions sync automatically by default | Manage › Organization (Billing) | Manage › Organization › Offline Submission | formsflow.ai web app |
 | Allow offline submissions on a form | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Settings › Form Permissions › Who Can Create Submissions | formsflow.ai web app |
 | Preview how a form works offline | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Preview › Offline | formsflow.ai web app |
 | Make a form available offline | Submit › Manage submissions (create, save drafts, resubmit) | Submit › Forms › &lt;form row&gt; › Submit ▾ › Make available offline | formsflow.ai web app |

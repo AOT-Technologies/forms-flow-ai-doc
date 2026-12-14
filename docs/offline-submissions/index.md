@@ -24,11 +24,13 @@ An administrator turns offline submission on for the organization. It's off by d
 
 ### Forms that allow offline submissions
 
-A form designer chooses which forms people can fill in offline, one form at a time. Each form is off by default.
+A form designer chooses which forms people can fill in offline, one form at a time. Each form is off by default. The designer can preview the form as it looks offline before people rely on it.
 
 ### Carrying a form
 
 When you select **Make available offline** on a form, formsflow saves a copy of the form on your device. The forms on your device are the forms you're carrying. A form you carry stays on the device until you remove it, and formsflow refreshes its copy when the form changes and you have a good connection.
+
+Everything offline is kept in the browser you use: the forms you carry, drafts on this device and submissions waiting to sync. Take a form offline in the browser you'll fill it in with.
 
 ### Offline mode
 
@@ -89,12 +91,12 @@ A person can do an action if any of their roles grants the permission.
 - Offline submission turned on for your organization.
 - A published form that allows offline submissions.
 - A signed-in user. Anonymous users can't submit offline.
-- The same browser. Your offline mode and sync choices are kept in the browser you use, and logging out resets them.
+- The same browser. The forms you carry, your drafts and waiting submissions, offline mode and your sync choice are kept in the browser you use.
 
 ## Known limits
 
 - Questions that need a connection are hidden offline, as listed above.
-- Bundles don't use the form's offline setting. They can be carried only when your installation has offline bundles set up.
+- Bundles don't use the form's offline setting. They can be carried only when your installation has offline bundles set up, and they can't be saved as drafts on the device.
 - Drafts on this device aren't backed up, and drafts on the server can't be opened offline.
 - Logging out deletes your offline data from the device, including drafts and submissions that haven't been sent.
 - There's no manual retry once a submission's tries are used up.

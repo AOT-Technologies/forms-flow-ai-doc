@@ -12,7 +12,7 @@ actions: [offline.allow-on-form, offline.preview-offline]
 Offline form submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-You choose which forms people can take with them and fill in without a connection. When you're done, people can carry the form once it's published, and you know which questions they can't answer offline. Their submissions start the form's workflow when they sync.
+In formsflow.ai, you choose which forms people can take with them and fill in without a connection. When you're done, people can carry the form once it's published, and you know which questions they can't answer offline. Their submissions start the form's workflow when they sync.
 
 ## Before you start
 
@@ -21,6 +21,8 @@ You choose which forms people can take with them and fill in without a connectio
 - Offline submission turned on for your organization. See [Turn on offline submission for your organization](./turn-on-offline-submission.md).
 
 ## Allow offline submissions on the form
+
+**Allow offline submissions** is off by default.
 
 1. Go to **Build › Forms** and open your form.
 2. Select **Form**, then **Settings**.
@@ -33,7 +35,7 @@ The setting is saved with the form. Once the form is published, people can make 
 
 The offline preview shows the form as people see it on their device without a connection. Use it to find questions that won't work offline before people rely on the form.
 
-**Preview** is unavailable until the form has been saved once. The **Online** and **Offline** tabs show only when **Allow offline submissions** is selected.
+**Preview** is unavailable until the form has been saved once. The **Online** and **Offline** tabs show only while **Allow offline submissions** is selected.
 
 1. Go to **Build › Forms** and open your form.
 2. Select **Preview**. The preview opens in a new browser tab.
@@ -56,7 +58,7 @@ If a required question is hidden, a submission saved offline comes back incomple
 
 ## Things to know
 
-- **Allow offline submissions** is off by default. It shows only while offline submission is on for your organization. If offline submission is turned off, the checkbox is hidden but keeps its value.
+- **Allow offline submissions** shows only while offline submission is on for your organization. If offline submission is turned off, the checkbox is hidden but keeps its value.
 - **Allow offline submissions** doesn't depend on **Also allow anonymous users to create submissions**. Anonymous users can't submit offline.
 - New versions of the form keep the setting, and so does importing a file into an existing form. Importing a file as a new form turns it off.
 - The offline preview doesn't look inside nested forms. On the device, a nested form that can't be downloaded is hidden.

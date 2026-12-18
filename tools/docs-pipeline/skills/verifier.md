@@ -31,6 +31,8 @@ Give each claim a verdict:
 - **removed:** not supported, unverified in the brief ("live test pending", "code reading"), or contradicted, and you took it out.
 - **unclear:** you couldn't settle it; leave it out of the page and log it.
 
+**List every claim you check, one row each, including claims you settle from the brief alone** (scope, permissions, prerequisites, limitations). Don't leave the easy ones out of the table: the report is how a reviewer sees how much was checked, and the counts in "Claims checked" must match the rows. Cite the brief's action ID as the basis for a brief-only claim and a code path with line number for a code claim.
+
 ## Fix in place
 
 Edit the pages directly to fix or remove claims. Don't add new material beyond corrections. Don't change `actions` front matter unless an action is in the wrong page. Then check:

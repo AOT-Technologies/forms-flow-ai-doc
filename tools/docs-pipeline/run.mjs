@@ -4,7 +4,8 @@
 //   extract  inventory CSV  -> build/<release>/<feature>/{actions.json, brief.md, pages/reference.md}
 //   prompt   brief + skill  -> build/<release>/<feature>/<stage>-prompt.md   (stage: writer | verifier | editor | principles)
 //   draft    runs writer -> verifier -> editor -> principles through `claude -p` (needs the Claude Code CLI);
-//            principles is a report-only design principles review written to review-notes.md
+//            principles is a report-only design principles review written to review-notes.md.
+//            --model / --effort choose the model; per-stage tokens, cost and time go to usage.json
 //   lint     deterministic checks on build/<release>/<feature>/pages
 //   publish  copies pages into docs/<feature>/ (the v8 set) and adds an "Added in <release>" label
 //
@@ -34,10 +35,16 @@ for (let i = 0; i < rest.length; i++) {
 const release = String(args.release ?? Object.keys(config.releases)[0]);
 const rel = config.releases[release];
 if (!rel) die(`Unknown release ${release}. Add it to config.json "releases".`);
-const features = args.feature ? config.features.filter((f) => f.key === args.feature) : config.features;
-if (!features.length) die(`Unknown feature ${args.feature}. Known: ${config.features.map((f) => f.key).join(', ')}`);
+// Without --feature, a release covers the features that same release added (addedIn), so
+// `--release 8.0` doesn't try to extract, draft or publish the 8.4 features, and vice versa.
+const features = args.feature ? config.features.filter((f) => f.key === args.feature) : config.features.filter((f) => (f.addedIn ?? release) === release);
+if (!features.length) die(`Unknown feature ${args.feature ?? `for release ${release}`}. Known: ${config.features.map((f) => `${f.key} (${f.addedIn})`).join(', ')}`);
 
-const buildDir = (f) => path.join(HERE, 'build', release, f.key);
+// --run <id> keeps a run's working files apart (build/<release>/runs/<id>/<feature>), so several
+// runs of the same release (for example one per model) never overwrite each other.
+if (args.run === true || (args.run !== undefined && !/^[\w.-]+$/.test(String(args.run)))) die('--run needs an id of letters, digits, ".", "_" or "-"');
+const runId = args.run === undefined ? null : String(args.run);
+const buildDir = (f) => (runId ? path.join(HERE, 'build', release, 'runs', runId, f.key) : path.join(HERE, 'build', release, f.key));
 const pagesDir = (f) => path.join(buildDir(f), 'pages');
 
 // ---------- helpers ----------
@@ -288,14 +295,99 @@ async function draft() {
   if (args.stage && !all.includes(args.stage)) die(`Unknown stage ${args.stage}. Known: ${all.join(', ')}`);
   const stages = args.stage ? [args.stage] : all;
   const tools = 'Read,Glob,Grep,Write,Edit,Bash(git -C *),Bash(git grep *),Bash(git show *)';
+
+  // --model <id|alias> and --effort <level> pass through to the CLI; without them the session default applies.
+  // Either takes one value for every stage, or a list that assigns stages separately:
+  //   --model writer=claude-opus-5-5,*=claude-sonnet-5-5   (* covers the stages not named)
+  const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
+  const perStage = (flag, check) => {
+    const v = args[flag];
+    if (v === true) die(`--${flag} needs a value`);
+    const map = Object.fromEntries(all.map((s) => [s, null]));
+    if (v === undefined) return { map, label: 'session default' };
+    const text = String(v);
+    if (!text.includes('=')) { check?.(text); for (const s of all) map[s] = text; return { map, label: text }; }
+    let fallback = null;
+    for (const part of text.split(',')) {
+      const [k, val] = part.split('=').map((x) => x.trim());
+      if (!k || !val) die(`--${flag}: expected stage=value pairs, got "${part}"`);
+      if (k !== '*' && !all.includes(k)) die(`--${flag}: unknown stage ${k}. Known: ${all.join(', ')}, *`);
+      check?.(val);
+      if (k === '*') fallback = val; else map[k] = val;
+    }
+    for (const s of all) if (!map[s]) map[s] = fallback;
+    return { map, label: text.replace(/,/g, ', ') };
+  };
+  const models = perStage('model');
+  const efforts = perStage('effort', (e) => { if (!EFFORTS.includes(e)) die(`Unknown effort ${e}. Known: ${EFFORTS.join(', ')}`); });
+  // Isolation: load only the project's settings, so user-level hooks and plugins don't add context
+  // to every call. That keeps token counts comparable between runs and machines. --user-settings opts out.
+  const isolated = !args['user-settings'];
+  const baseArgs = ['-p', '--output-format', 'json', '--no-session-persistence', '--allowedTools', tools, '--permission-mode', 'acceptEdits'];
+  if (isolated) baseArgs.push('--setting-sources', 'project,local');
+  // The verifier reads the code repos next to this one with `git -C ../<repo>`. Without --add-dir
+  // a session may refuse git outside the docs repo, and the stage then "verifies" from the brief alone.
+  // Listed last because --add-dir takes a list.
+  const repoDirs = config.codeRepos.map((c) => path.resolve(SITE, '..', c.name));
+  const missingRepos = repoDirs.filter((d) => !fs.existsSync(d));
+  if (missingRepos.length) die(`code repos not found next to this one: ${missingRepos.map((d) => path.basename(d)).join(', ')}`);
+  const argsFor = (stage) => [
+    ...baseArgs,
+    ...(models.map[stage] ? ['--model', models.map[stage]] : []),
+    ...(efforts.map[stage] ? ['--effort', efforts.map[stage]] : []),
+    '--add-dir', ...repoDirs,
+  ];
+  const claudeVersion = spawnSync('claude', ['--version'], { encoding: 'utf8', shell: process.platform === 'win32' }).stdout?.trim() ?? 'unknown';
+
   for (const f of features) {
+    // usage.json: what this run was (meta) and what each stage cost, for the model comparison.
+    const usageFile = path.join(buildDir(f), 'usage.json');
+    const prior = fs.existsSync(usageFile) ? JSON.parse(fs.readFileSync(usageFile, 'utf8')) : { stages: {} };
+    const record = {
+      meta: {
+        runId, release, feature: f.key, model: models.label, effort: efforts.label, stageModels: models.map, stageEfforts: efforts.map, isolated, claudeVersion,
+        codeRepoRefs: Object.fromEntries(config.codeRepos.map((c) => [c.name, c.ref])),
+      },
+      stages: prior.stages ?? {},
+    };
     for (const stage of stages) {
       console.log(`→ ${f.key}: ${stage}`);
-      const r = spawnSync('claude', ['-p', '--allowedTools', tools, '--permission-mode', 'acceptEdits'], {
+      const r = spawnSync('claude', argsFor(stage), {
         cwd: SITE, input: promptFor(f, stage), encoding: 'utf8', shell: process.platform === 'win32', maxBuffer: 64 * 1024 * 1024,
       });
-      if (r.error || r.status !== 0) die(`${f.key} ${stage} failed: ${r.error?.message ?? r.stderr}`);
-      write(path.join(buildDir(f), `${stage}-log.md`), r.stdout);
+      let out;
+      try { out = JSON.parse(r.stdout); } catch { out = null; }
+      if (r.error || r.status !== 0 || !out || out.is_error) die(`${f.key} ${stage} failed: ${r.error?.message ?? (out?.result || r.stderr || r.stdout.slice(0, 500))}`);
+      write(path.join(buildDir(f), `${stage}-log.md`), `${out.result ?? ''}\n`);
+      const u = out.usage ?? {};
+      const answeredBy = Object.keys(out.modelUsage ?? {});
+      const asked = models.map[stage];
+      if (asked && /^claude-/.test(asked) && !answeredBy.includes(asked)) console.warn(`  ! ${stage}: asked for ${asked}, but ${answeredBy.join(', ') || 'no model'} answered`);
+      record.stages[stage] = {
+        requested_model: models.map[stage] ?? 'session default',
+        requested_effort: efforts.map[stage] ?? 'session default',
+        models: answeredBy,
+        input_tokens: u.input_tokens ?? 0,
+        output_tokens: u.output_tokens ?? 0,
+        thinking_tokens: u.output_tokens_details?.thinking_tokens ?? 0,
+        cache_read_input_tokens: u.cache_read_input_tokens ?? 0,
+        cache_creation_input_tokens: u.cache_creation_input_tokens ?? 0,
+        total_cost_usd: out.total_cost_usd ?? 0,
+        duration_ms: out.duration_ms ?? 0,
+        duration_api_ms: out.duration_api_ms ?? 0,
+        num_turns: out.num_turns ?? 0,
+        session_id: out.session_id,
+      };
+      record.meta.updated = new Date().toISOString();
+      write(usageFile, JSON.stringify(record, null, 2) + '\n');
+      // A verifier that couldn't read the code has checked nothing. Stop before the editor and
+      // principles stages spend more on unverified pages (--allow-unverified carries on).
+      if (stage === 'verifier' && !args['allow-unverified']) {
+        const reportFile = path.join(buildDir(f), 'verify-report.md');
+        const report = fs.existsSync(reportFile) ? fs.readFileSync(reportFile, 'utf8') : '';
+        if (!report) die(`${f.key}: the verifier wrote no verify-report.md (see ${path.relative(SITE, path.join(buildDir(f), 'verifier-log.md'))}). Fix that and rerun with --stage verifier, or pass --allow-unverified.`);
+        if (/code checked:?\s*none|access (was )?blocked|code (was|could) not be (read|checked)|not checked against code/i.test(report)) die(`${f.key}: the verifier could not read the code, so nothing was verified (see verify-report.md). Fix the access and rerun with --stage verifier, or pass --allow-unverified.`);
+      }
     }
   }
   console.log('Drafts written. Run lint next, then read review-notes.md (including "Design principles") and verify-report.md before publishing.');
@@ -440,7 +532,7 @@ async function publish() {
 // ---------- dispatch (last, so every const above is initialised) ----------
 const commands = { extract, prompt, draft, lint, publish };
 if (!commands[cmd]) {
-  console.log('usage: node tools/docs-pipeline/run.mjs <extract|prompt|draft|lint|publish> [--release 8.4] [--feature key] [--inventory file.csv] [--stage writer]');
+  console.log('usage: node tools/docs-pipeline/run.mjs <extract|prompt|draft|lint|publish> [--release 8.4] [--feature key] [--inventory file.csv] [--stage writer]\n       draft only: [--model id | stage=id,*=id] [--effort medium | stage=level,*=level] [--user-settings]   any command: [--run id] (separate working folder per run)');
   process.exit(cmd ? 1 : 0);
 }
 await commands[cmd]();

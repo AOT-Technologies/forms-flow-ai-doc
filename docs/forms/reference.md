@@ -20,12 +20,10 @@ Permissions are named as they appear on the role editor in **Manage › Roles**.
 | --- | --- | --- | --- |
 | Find a form (browse or search) | Design › View forms & flows | Build › Forms | formsflow.ai web app, MCP connector |
 | Create a new form | Design › Manage forms & flows you create and that are shared with you | Build › Forms › Create New Form › Create a form or flow from scratch using Form Builder | formsflow.ai web app |
-| Create a new form using AI | Design › Manage forms & flows you create and that are shared with you | Build › Forms › Create New Form › Create a new form instantly with AI from a prompt, link or image | formsflow.ai web app, MCP connector |
 | Import an existing form | Design › Manage forms & flows you create and that are shared with you | Build › Forms › Create New Form › Upload an existing form | formsflow.ai web app |
 | Preview a form | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Preview | formsflow.ai web app, MCP connector |
 | Add and arrange form components | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Builder | formsflow.ai web app |
 | Edit form name, description and URL slug | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Settings | formsflow.ai web app |
-| Edit a form using AI | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Form › Edit with AI | formsflow.ai web app, MCP connector |
 | Export a form | Design › View forms & flows | Build › Forms › &lt;form&gt; › Actions › Export Form › Export | formsflow.ai web app |
 | Delete a form | Design › Manage forms & flows you create and that are shared with you | Build › Forms › &lt;form&gt; › Actions › Delete Form | formsflow.ai web app |
 | Duplicate a form | Design › Manage forms & flows you create and that are shared with you | Build › Forms › Edit (dropdown on the form's row) › Duplicate form | formsflow.ai web app |

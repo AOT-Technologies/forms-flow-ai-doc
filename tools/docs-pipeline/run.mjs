@@ -7,6 +7,7 @@
 //            principles is a report-only design principles review written to review-notes.md
 //   lint     deterministic checks on build/<release>/<feature>/pages
 //   publish  copies pages into docs/<feature>/ (the v8 set) and adds an "Added in <release>" label
+//            to pages whose actions all come from the latest release (docs.badge, see README)
 //
 // See README.md for the full flow and the review rules.
 
@@ -34,6 +35,16 @@ for (let i = 0; i < rest.length; i++) {
 const release = String(args.release ?? Object.keys(config.releases)[0]);
 const rel = config.releases[release];
 if (!rel) die(`Unknown release ${release}. Add it to config.json "releases".`);
+// Releases compare numerically ("8.10" is after "8.9"). Inventory rows carry the release that first
+// shipped them; --release is the release being documented, and a feature's pages cover every row
+// shipped in it or earlier. The latest release in config.json is the one that gets "Added in" labels.
+const RELEASE_RE = /^\d+\.\d+$/;
+function cmpRelease(a, b) {
+  const [a1, a2] = a.split('.').map(Number);
+  const [b1, b2] = b.split('.').map(Number);
+  return a1 - b1 || a2 - b2;
+}
+const LATEST_RELEASE = Object.keys(config.releases).filter((k) => RELEASE_RE.test(k)).sort(cmpRelease).pop();
 const features = args.feature ? config.features.filter((f) => f.key === args.feature) : config.features;
 if (!features.length) die(`Unknown feature ${args.feature}. Known: ${config.features.map((f) => f.key).join(', ')}`);
 
@@ -83,6 +94,9 @@ function permissionLabel(p) {
 // Rows that must never reach a public page: where the fact came from, who owns it.
 const PRIVATE_FIELDS = ['source', 'owner'];
 
+// The distinct releases among a feature's actions, oldest first.
+function releasesOf(actions) { return [...new Set(actions.map((a) => a.release))].sort(cmpRelease); }
+
 // ---------- extract ----------
 async function extract() {
   const file = args.inventory;
@@ -96,8 +110,13 @@ async function extract() {
   const capOf = new Map(rows.map((r) => [r.action_id, r.capability]));
 
   for (const f of features) {
-    const all = rows.filter((r) => r.capability === f.capability && r.release === release);
-    if (!all.length) { console.warn(`! ${f.key}: no rows for capability=${f.capability} release=${release}`); continue; }
+    const ofCapability = rows.filter((r) => r.capability === f.capability);
+    const badRelease = ofCapability.filter((r) => !RELEASE_RE.test(r.release) && r.release !== 'TBD');
+    if (badRelease.length) die(`${f.key}: unrecognised release value in ${badRelease.map((r) => `${r.action_id} ("${r.release}")`).join(', ')}. Use a version like 8.3, or TBD.`);
+    // Every row shipped in the documented release or earlier. Later and TBD rows wait for their release.
+    const all = ofCapability.filter((r) => RELEASE_RE.test(r.release) && cmpRelease(r.release, release) <= 0);
+    const notYet = ofCapability.filter((r) => !all.includes(r));
+    if (!all.length) { console.warn(`! ${f.key}: no rows for capability=${f.capability} released in ${release} or earlier`); continue; }
     const mine = all.filter(inScope);
     const outOfScope = all.filter((r) => !inScope(r));
     const outIds = new Set(outOfScope.map((r) => r.action_id));
@@ -140,6 +159,9 @@ async function extract() {
     write(path.join(pagesDir(f), '_category_.json'), JSON.stringify({ label: f.title, position: f.position, link: { type: 'doc', id: `${f.key}/index` } }, null, 2) + '\n');
     console.log(`✓ ${f.key}: ${actions.length} actions, ${actions.filter((a) => a.unverified).length} with unverified behaviour, ${problems.length} data problems -> ${path.relative(SITE, dir)}`);
     if (outOfScope.length) console.log(`    out of docs scope: ${outOfScope.map((r) => r.action_id).join(', ')}`);
+    if (notYet.length) console.log(`    not yet released in ${release}: ${notYet.map((r) => `${r.action_id} (${r.release})`).join(', ')}`);
+    const spread = releasesOf(actions);
+    if (spread.length > 1) console.log(`    spans releases ${spread.join(', ')}`);
     problems.forEach((p) => console.log(`    - ${p}`));
   }
 }
@@ -167,6 +189,19 @@ function brief(f, actions, problems, outOfScope = []) {
     if (!SHOW_EDITIONS) lines.push('Editions are not confirmed for this version: don\'t state which editions include the feature, on any page.');
     lines.push('');
   }
+  // A feature can mix releases (some actions shipped in 8.0, others in 8.3). The pages still read as one
+  // guide for release ${release}; the writer marks a release inline only where it changes what the reader sees.
+  const spread = releasesOf(actions);
+  const mixed = spread.length > 1;
+  if (mixed) {
+    lines.push(
+      '## Releases',
+      '',
+      `The actions below shipped in different releases (${spread.join(', ')}). Write one guide for formsflow.ai ${rel.label}, with each action described as the reader finds it today. Group actions by task, not by release.`,
+      `Say a release only when an action is newer than the rest of the page it sits on and the reader could look for it on an older version: one short sentence, for example "From 8.3, …". Never write "Added in", and never give a release for actions from ${spread[0]} unless the brief says behaviour changed. The pipeline labels whole pages itself.`,
+      '',
+    );
+  }
   lines.push(
     '## Actions, in prerequisite order',
     '',
@@ -175,7 +210,7 @@ function brief(f, actions, problems, outOfScope = []) {
   );
   for (const a of actions) {
     lines.push(`### ${a.action_id}: ${a.action}${a.unverified ? '  ⚠ contains unverified behaviour' : ''}`);
-    const fields = ['purpose', 'permissions', 'surfaces', 'nav_path', SHOW_EDITIONS && 'edition', 'deployment', 'status', 'concepts', 'limitations', 'notes', 'existing_doc'].filter(Boolean);
+    const fields = [mixed && 'release', 'purpose', 'permissions', 'surfaces', 'nav_path', SHOW_EDITIONS && 'edition', 'deployment', 'status', 'concepts', 'limitations', 'notes', 'existing_doc'].filter(Boolean);
     for (const k of fields) if (a[k]) lines.push(`- **${k}:** ${a[k]}`);
     lines.push(`- **before this:** ${a.prerequisites_text}`);
     if (a.prerequisites_elsewhere.length) lines.push(`- **prerequisites outside this feature (not documented in this version yet; name them, don't link):** ${a.prerequisites_elsewhere.map((p) => `${p.action} (${p.capability})`).join('; ')}`);
@@ -208,6 +243,7 @@ function referencePage(f, actions) {
   const beta = actions.some((a) => a.status === 'beta');
   const editions = [...new Set(actions.flatMap((a) => a.edition.split(',').map((s) => s.trim()).filter(Boolean)))];
   const selfHostedOnly = actions.filter((a) => a.deployment === 'Self-hosted');
+  const mixed = releasesOf(actions).length > 1;
   const terms = termsFor(f).filter((t) => !isTechnical(t));
   const out = [
     '---',
@@ -236,13 +272,14 @@ function referencePage(f, actions) {
     '',
     'Permissions are named as they appear on the role editor in **Manage › Roles**. A user can do an action if any of their roles grants the permission.',
     '',
-    '| What you want to do | Permission needed | Where to find it | Available through |',
-    '| --- | --- | --- | --- |',
+    // A Since column appears only when the feature's actions shipped in different releases.
+    `| What you want to do | Permission needed | Where to find it | Available through |${mixed ? ' Since |' : ''}`,
+    `| --- | --- | --- | --- |${mixed ? ' --- |' : ''}`,
   );
   for (const a of actions) {
     const where = a.nav_path ? mdx(a.nav_path) : '—';
     const through = surfacesOf(a).map((s) => SURFACE_LABEL[s] ?? s).join(', ');
-    out.push(`| ${mdx(a.action)} | ${mdx(permissionLabel(a.permissions))} | ${where} | ${mdx(through)} |`);
+    out.push(`| ${mdx(a.action)} | ${mdx(permissionLabel(a.permissions))} | ${where} | ${mdx(through)} |${mixed ? ` ${mdx(a.release)} |` : ''}`);
   }
   out.push('');
   if (terms.length) {
@@ -264,7 +301,7 @@ function promptFor(f, stage) {
     '---',
     '',
     `Working directory: the docs site root. The pages are in \`${out}/\` (edit them only if your skill says so). Write review notes to \`${notes}\`.`,
-    `Docs version: ${rel.version} (label ${rel.label}). Pages publish to ${config.docs.docsDir}/<feature>/ (the v8 set, not copied per minor release). Publish labels each page "Added in ${rel.label}"; don't write that label yourself.`,
+    `Docs version: ${rel.version} (label ${rel.label}). Pages publish to ${config.docs.docsDir}/<feature>/ (the v8 set, not copied per minor release). Publish adds an "Added in ${LATEST_RELEASE}" label to pages whose actions all shipped in ${LATEST_RELEASE}; don't write that label yourself.`,
     '',
     b,
   ].join('\n');
@@ -337,7 +374,7 @@ function lintFeature(f, dir) {
 
     const acts = Array.isArray(fm.actions) ? fm.actions : fm.actions ? [fm.actions] : [];
     for (const a of acts) {
-      if (!ids.has(a)) errors.push(`${where}: actions lists ${a}, which isn't a ${f.capability} action in release ${release}`);
+      if (!ids.has(a)) errors.push(`${where}: actions lists ${a}, which isn't a ${f.capability} action released in ${release} or earlier`);
       if (covered.has(a)) errors.push(`${where}: ${a} is already covered by ${covered.get(a)}`);
       covered.set(a, name);
     }
@@ -413,11 +450,25 @@ const RELEASE_BADGE = /^<span className="badge badge--secondary">Added in [^<]+<
 // matter if there is no H1). Idempotent: an existing label is replaced.
 function addReleaseBadge(text, label) {
   const badge = `<span className="badge badge--secondary">Added in ${label}</span>\n\n`;
-  const t = text.replace(RELEASE_BADGE, '');
+  const t = removeReleaseBadge(text);
   if (/^# .*$/m.test(t)) return t.replace(/^(# .*)\r?\n(\r?\n)?/m, (_, h) => `${h}\n\n${badge}`);
   const fm = t.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n(\r?\n)?/);
   const at = fm ? fm[0].length : 0;
   return t.slice(0, at) + badge + t.slice(at);
+}
+function removeReleaseBadge(text) { return text.replace(RELEASE_BADGE, ''); }
+
+// Which label a published page gets, or null for none (config docs.badge):
+//   "latest-only" (default): "Added in <latest release>" only on a page whose actions all shipped in the
+//                            latest release in config.json, so it flags new pages and never older ones.
+//                            Pages without their own actions (the overview, the reference) count every
+//                            action of the feature.
+//   "feature":               the old rule, "Added in <addedIn>" on every page of the feature.
+function badgeFor(f, pageActionIds, featureActions) {
+  if ((config.docs.badge ?? 'latest-only') === 'feature') return f.addedIn || rel.label;
+  const ids = new Set(pageActionIds);
+  const mine = ids.size ? featureActions.filter((a) => ids.has(a.action_id)) : featureActions;
+  return mine.length && mine.every((a) => a.release === LATEST_RELEASE) ? LATEST_RELEASE : null;
 }
 
 async function publish() {
@@ -425,14 +476,21 @@ async function publish() {
   for (const f of features) {
     const { errors } = lintFeature(f, pagesDir(f));
     if (errors.length && !args.force) die(`${f.key}: lint has ${errors.length} errors; fix them or pass --force`);
+    const featureActions = JSON.parse(fs.readFileSync(path.join(buildDir(f), 'actions.json'), 'utf8'));
     const dest = path.join(docsRoot, f.key);
     fs.rmSync(dest, { recursive: true, force: true });
     fs.cpSync(pagesDir(f), dest, { recursive: true });
+    const labels = [];
     for (const name of fs.readdirSync(dest).filter((n) => n.endsWith('.md'))) {
       const file = path.join(dest, name);
-      fs.writeFileSync(file, addReleaseBadge(fs.readFileSync(file, 'utf8'), f.addedIn || rel.label));
+      const text = fs.readFileSync(file, 'utf8');
+      const [fm] = frontmatter(text);
+      const acts = Array.isArray(fm?.actions) ? fm.actions : fm?.actions ? [fm.actions] : [];
+      const label = badgeFor(f, acts, featureActions);
+      fs.writeFileSync(file, label ? addReleaseBadge(text, label) : removeReleaseBadge(text));
+      if (label) labels.push(name);
     }
-    console.log(`✓ ${f.key} -> ${path.relative(SITE, dest)} (Added in ${f.addedIn || rel.label})`);
+    console.log(`✓ ${f.key} -> ${path.relative(SITE, dest)} (${labels.length ? `"Added in" label on ${labels.join(', ')}` : 'no "Added in" labels'})`);
   }
   console.log('Next: npm run build (broken links fail the build), then open the PR.');
 }

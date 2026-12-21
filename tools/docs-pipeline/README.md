@@ -10,7 +10,7 @@ The pipeline drafts. People decide. Nothing it writes merges without review by P
 action inventory (Google Sheet)
    │  export the Inventory tab as CSV  →  tools/docs-pipeline/input/inventory.csv   (git-ignored)
    ▼
-1. extract   deterministic   filter by release + capability, order by prerequisites,
+1. extract   deterministic   filter by capability and release (this one or earlier), order by prerequisites,
                              strip private fields, write a brief per feature, and
                              generate each feature's reference page and sidebar category
    ▼
@@ -94,19 +94,28 @@ The inventory lists prerequisites **one step back**: only what you do immediatel
 
 `docs/` is the **v8 documentation set**: the default version, labelled **8.x**, served at the site root. It contains only pages written for v8. The v7 and v6 docs stay frozen in `versioned_docs/version-7.0.0/` and `version-6.0.2/`, and their old root links redirect to `/7.0.0/...`.
 
-v8 is **not** copied per minor release. Instead, each feature in `config.json` has an `addedIn` release, and `publish` puts an "Added in <release>" label under every page's heading. Don't run `docs:version` for 8.x minor releases.
+v8 is **not** copied per minor release. Don't run `docs:version` for 8.x minor releases.
+
+### Releases and the "Added in" label
+
+Each inventory row has a `release`: the version in which the action first shipped (`8.0`, `8.3`, …, or `TBD` for planned work). `--release` is the release you are documenting, and a feature's pages cover **every row shipped in that release or earlier**, so one feature can mix releases (for example, Forms rows from 8.0, 8.1 and 8.3). Rows from a later release, and `TBD` rows, are left out and listed in the extract output. A release value that isn't `8.x` or `TBD` stops the run.
+
+- **Brief and writer.** When a feature spans releases, the brief gets a "Releases" section and a `release` line on each action. The writer groups actions by task, not by release, and says a release inline only where an action is newer than the rest of its page ("From 8.3, …").
+- **Reference page.** A **Since** column appears when the feature's actions shipped in different releases.
+- **Label.** `docs.badge` in `config.json` sets who gets the "Added in" label. With `latest-only` (the default), `publish` labels a page only when every action on it shipped in the latest release in `config.json`: a new page, not an old one. Pages with no actions of their own (the overview and the reference page) count all of the feature's actions. Older and mixed pages get no label. `feature` keeps the old rule: every page of a feature gets the feature's `addedIn`.
+- **Latest release.** It is the highest version under `releases` in `config.json`. Adding a release there stops labelling the previous release's pages the next time they are published.
 
 To document a new release's features:
 
 1. Add the release to `config.json` (`"8.5": { "version": "8.5.0", "label": "8.5" }`) and each new feature with `"addedIn": "8.5"` and a `position` after the existing categories.
 2. Run the pipeline for each feature, review, and merge each feature PR.
-3. When a feature changes in a later release, regenerate it with the new release. Keep its `addedIn`, and describe the change on the page.
+3. When a feature changes in a later release, regenerate it with the new release. Its older rows stay on the page; the new rows carry their own `release`, and the page loses its "Added in" label once it's no longer entirely new.
 
 Freeze v8 with `npm run docusaurus docs:version 8.x` only when v9 documentation starts, or if a specific 8.x release needs its own frozen docs.
 
 ## What lint enforces
 
-- Every inventory action for the feature appears in exactly one page's `actions` front matter.
+- Every inventory action for the feature released in the documented release or earlier appears in exactly one page's `actions` front matter.
 - First product mention on a page is `formsflow.ai`; no `FormsFlow` / `Formsflow`.
 - No banned words, and no internal markers: Confluence, Figma, Jira keys, "code sweep", "live test pending", private repo paths, `[NEED`, TODO, TBD.
 - Beta features carry the `:::info Beta` notice on every page.

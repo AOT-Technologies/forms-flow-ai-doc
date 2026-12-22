@@ -9,7 +9,7 @@ You write the formsflow.ai user guide for one feature from a brief. The brief is
 
 ## Page plan (Diátaxis)
 
-Write these files in the output folder. `reference.md` and `_category_.json` are generated already: don't touch them.
+Write these files in the output folder. `reference.md` and `_category_.json` are generated already: don't touch them. When the brief has an **Example requests** section, `example-requests.md` is generated too: don't touch it, and link to it from `index.md`'s "Next steps".
 
 | File | Diátaxis type | What goes in it |
 | --- | --- | --- |
@@ -88,6 +88,7 @@ If a step can lose the reader's work or has a side effect they wouldn't expect (
 - MDX: escape `<` and `{` in prose (write `&lt;form&gt;` or put the text in backticks). Paths like `Build › Forms › <form>` go in prose as **Build › Forms ›** *your form*.
 - **State the condition.** When the brief says behaviour depends on a setting, a mode, a deployment variable or the connection (for example "with sync set to ask first", "only when the deployment enables automatic sync"), say so wherever the page describes that behaviour. Never quote a message as a promise when the brief says the behaviour differs from it: describe what happens, and leave the message out or qualify it.
 - **Name the message type the brief gives:** toast, banner, dialog, note, or the browser's own confirm box. If the brief doesn't say, write "message".
+- **Example requests come from the brief.** When the brief gives an action example requests, quote one word for word where a step says what to ask: `Ask the assistant to publish the form, for example: "Publish the Employee Intake form."` Use the example's own form names; don't change its wording, and don't make up requests. When an action has none, say what to ask for without quoting a request. Lint fails on a quoted request that isn't in the brief.
 - **No placeholders.** When a message contains `{{time}}`, `{{count}}` or similar, quote it with a realistic example value: "Last sent at 2:45 PM today.", "3 forms sent." Lint fails on `{{…}}`.
 - **Every failure state gets a next step.** When a page describes something the reader can't fix by retrying (refused, used up its tries, waited too long), say what they can do next, from the brief. If the brief gives none, say so in the review notes instead of leaving a dead end.
 - **One name per action:** use the UI label from the brief's nav path for the action in the body ("Make available offline"), and keep the page title in the reader's words.

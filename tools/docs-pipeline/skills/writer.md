@@ -22,6 +22,7 @@ Rules for grouping:
 - Keep the brief's prerequisite order. If action B needs action A, A's page comes first or A comes first on the same page.
 - Split by reader: an administrator's setup, a designer's task and a respondent's task go on different pages. Actions whose only surface is API or config/CLI go on a developer or self-hosted administrator page.
 - Aim for 3–7 how-to pages per feature. One action can be its own page if it's a real task on its own.
+- **Mixed releases.** When the brief has a "Releases" section, the actions shipped in different releases. Group them by task, not by release. Mention a release only as the brief says: one short sentence such as "From 8.3, …" for an action newer than the rest of its page. Never write an "Added in" label; publish adds it, and only to pages that are entirely new in the latest release.
 
 ## Front matter
 

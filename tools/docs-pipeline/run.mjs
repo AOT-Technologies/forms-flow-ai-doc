@@ -2,12 +2,14 @@
 // formsflow.ai user-guide docs pipeline.
 //
 //   extract  inventory CSV  -> build/<release>/<feature>/{actions.json, brief.md, pages/reference.md}
+//            (+ pages/example-requests.md for features with "examples": true; lint and publish regroup it by page)
 //   prompt   brief + skill  -> build/<release>/<feature>/<stage>-prompt.md   (stage: writer | verifier | editor | principles)
 //   draft    runs writer -> verifier -> editor -> principles through `claude -p` (needs the Claude Code CLI);
 //            principles is a report-only design principles review written to review-notes.md.
 //            --model / --effort choose the model; per-stage tokens, cost and time go to usage.json
 //   lint     deterministic checks on build/<release>/<feature>/pages
 //   publish  copies pages into docs/<feature>/ (the v8 set) and adds an "Added in <release>" label
+//            to pages whose actions all come from the latest release (docs.badge, see README)
 //
 // See README.md for the full flow and the review rules.
 
@@ -35,10 +37,21 @@ for (let i = 0; i < rest.length; i++) {
 const release = String(args.release ?? Object.keys(config.releases)[0]);
 const rel = config.releases[release];
 if (!rel) die(`Unknown release ${release}. Add it to config.json "releases".`);
-// Without --feature, a release covers the features that same release added (addedIn), so
-// `--release 8.0` doesn't try to extract, draft or publish the 8.4 features, and vice versa.
-const features = args.feature ? config.features.filter((f) => f.key === args.feature) : config.features.filter((f) => (f.addedIn ?? release) === release);
-if (!features.length) die(`Unknown feature ${args.feature ?? `for release ${release}`}. Known: ${config.features.map((f) => `${f.key} (${f.addedIn})`).join(', ')}`);
+// Releases compare numerically ("8.10" is after "8.9"). Inventory rows carry the release that first
+// shipped them; --release is the release being documented, and a feature's pages cover every row
+// shipped in it or earlier. The latest release in config.json is the one that gets "Added in" labels.
+const RELEASE_RE = /^\d+\.\d+$/;
+function cmpRelease(a, b) {
+  const [a1, a2] = a.split('.').map(Number);
+  const [b1, b2] = b.split('.').map(Number);
+  return a1 - b1 || a2 - b2;
+}
+const LATEST_RELEASE = Object.keys(config.releases).filter((k) => RELEASE_RE.test(k)).sort(cmpRelease).pop();
+// Without --feature, a release covers every feature added in it or earlier, the same rule extract
+// uses for rows: an older feature may have gained actions since. Features added later are left out.
+const features = args.feature ? config.features.filter((f) => f.key === args.feature) : config.features.filter((f) => cmpRelease(f.addedIn ?? release, release) <= 0);
+if (!features.length) die(`${args.feature ? `Unknown feature ${args.feature}` : `No features added in ${release} or earlier`}. Known: ${config.features.map((f) => `${f.key} (${f.addedIn})`).join(', ')}`);
+
 
 // --run <id> keeps a run's working files apart (build/<release>/runs/<id>/<feature>), so several
 // runs of the same release (for example one per model) never overwrite each other.
@@ -87,8 +100,20 @@ function permissionLabel(p) {
   return p;
 }
 
+// Example requests (the inventory's optional examples column): one per line, each a request in
+// double quotes, optionally followed by context in brackets:
+//   "Recreate this form in formsflow." (with a PDF or image of an existing form attached)
+// Only features with "examples": true in config.json use them.
+const EXAMPLE_LINE = /^"([^"]+)"(\s+\([^)]+\))?$/;
+function examplesOf(row) { return String(row.examples ?? '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean); }
+function requestOf(line) { return line.match(EXAMPLE_LINE)?.[1] ?? line; }
+const EXAMPLES_FILE = 'example-requests.md';
+
 // Rows that must never reach a public page: where the fact came from, who owns it.
 const PRIVATE_FIELDS = ['source', 'owner'];
+
+// The distinct releases among a feature's actions, oldest first.
+function releasesOf(actions) { return [...new Set(actions.map((a) => a.release))].sort(cmpRelease); }
 
 // ---------- extract ----------
 async function extract() {
@@ -103,8 +128,13 @@ async function extract() {
   const capOf = new Map(rows.map((r) => [r.action_id, r.capability]));
 
   for (const f of features) {
-    const all = rows.filter((r) => r.capability === f.capability && r.release === release);
-    if (!all.length) { console.warn(`! ${f.key}: no rows for capability=${f.capability} release=${release}`); continue; }
+    const ofCapability = rows.filter((r) => r.capability === f.capability);
+    const badRelease = ofCapability.filter((r) => !RELEASE_RE.test(r.release) && r.release !== 'TBD');
+    if (badRelease.length) die(`${f.key}: unrecognised release value in ${badRelease.map((r) => `${r.action_id} ("${r.release}")`).join(', ')}. Use a version like 8.3, or TBD.`);
+    // Every row shipped in the documented release or earlier. Later and TBD rows wait for their release.
+    const all = ofCapability.filter((r) => RELEASE_RE.test(r.release) && cmpRelease(r.release, release) <= 0);
+    const notYet = ofCapability.filter((r) => !all.includes(r));
+    if (!all.length) { console.warn(`! ${f.key}: no rows for capability=${f.capability} released in ${release} or earlier`); continue; }
     const mine = all.filter(inScope);
     const outOfScope = all.filter((r) => !inScope(r));
     const outIds = new Set(outOfScope.map((r) => r.action_id));
@@ -121,13 +151,24 @@ async function extract() {
         const m = (r[c] ?? '').match(OUT_OF_SCOPE_WORDING);
         if (OUT_OF_SCOPE_WORDING.source !== '(?!)' && m) problems.push(`${r.action_id}: ${c} mentions "${m[0]}", which is outside the docs scope; reword it in the inventory`);
       }
+      if (f.examples) {
+        const ex = examplesOf(r);
+        if (!ex.length) problems.push(`${r.action_id}: no example requests; add tested ones to the examples column`);
+        for (const line of ex) {
+          if (!EXAMPLE_LINE.test(line)) problems.push(`${r.action_id}: example "${line}" isn't a request in double quotes, optionally followed by (context)`);
+          const m = line.match(OUT_OF_SCOPE_WORDING);
+          if (OUT_OF_SCOPE_WORDING.source !== '(?!)' && m) problems.push(`${r.action_id}: example "${line}" mentions "${m[0]}", which is outside the docs scope`);
+        }
+      }
     }
 
     const actions = ordered.map((r) => {
       const clean = Object.fromEntries(Object.entries(r).filter(([k]) => !PRIVATE_FIELDS.includes(k)));
       const prereqs = prereqIds(r.prerequisites);
+      const { examples: _examples, ...rest } = clean;
       return {
-        ...clean,
+        ...rest,
+        ...(f.examples ? { examples: examplesOf(r).filter((l) => EXAMPLE_LINE.test(l)) } : {}),
         surfaces: scopedSurfaces(r).join(', '),
         prerequisites_in_feature: prereqs.filter((p) => capOf.get(p) === f.capability && !outIds.has(p)),
         // Set-up steps outside the docs scope (for example deploying a service): the reader's
@@ -144,9 +185,13 @@ async function extract() {
     write(path.join(dir, 'actions.json'), JSON.stringify(actions, null, 2));
     write(path.join(dir, 'brief.md'), brief(f, actions, problems, outOfScope));
     write(path.join(pagesDir(f), 'reference.md'), referencePage(f, actions));
+    if (f.examples) writeExamplesPage(f, actions, pagesDir(f));
     write(path.join(pagesDir(f), '_category_.json'), JSON.stringify({ label: f.title, position: f.position, link: { type: 'doc', id: `${f.key}/index` } }, null, 2) + '\n');
     console.log(`✓ ${f.key}: ${actions.length} actions, ${actions.filter((a) => a.unverified).length} with unverified behaviour, ${problems.length} data problems -> ${path.relative(SITE, dir)}`);
     if (outOfScope.length) console.log(`    out of docs scope: ${outOfScope.map((r) => r.action_id).join(', ')}`);
+    if (notYet.length) console.log(`    not yet released in ${release}: ${notYet.map((r) => `${r.action_id} (${r.release})`).join(', ')}`);
+    const spread = releasesOf(actions);
+    if (spread.length > 1) console.log(`    spans releases ${spread.join(', ')}`);
     problems.forEach((p) => console.log(`    - ${p}`));
   }
 }
@@ -159,7 +204,7 @@ function brief(f, actions, problems, outOfScope = []) {
     '',
     `Feature key: \`${f.key}\` · inventory capability: \`${f.capability}\` · release ${release} · docs version ${rel.version}`,
     `Status in inventory: ${statuses.join(', ')}${statuses.includes('beta') ? ' → every page carries the beta notice' : ''}`,
-    `Output folder: \`${path.relative(SITE, pagesDir(f)).replace(/\\/g, '/')}\` (reference.md and _category_.json are generated; don't edit them)`,
+    `Output folder: \`${path.relative(SITE, pagesDir(f)).replace(/\\/g, '/')}\` (reference.md${f.examples ? `, ${EXAMPLES_FILE}` : ''} and _category_.json are generated; don't edit them)`,
     '',
   ];
   if (EXCLUDED_DEPLOYMENTS.length || EXCLUDED_SURFACES.length || !SHOW_EDITIONS) {
@@ -174,6 +219,19 @@ function brief(f, actions, problems, outOfScope = []) {
     if (!SHOW_EDITIONS) lines.push('Editions are not confirmed for this version: don\'t state which editions include the feature, on any page.');
     lines.push('');
   }
+  // A feature can mix releases (some actions shipped in 8.0, others in 8.3). The pages still read as one
+  // guide for release ${release}; the writer marks a release inline only where it changes what the reader sees.
+  const spread = releasesOf(actions);
+  const mixed = spread.length > 1;
+  if (mixed) {
+    lines.push(
+      '## Releases',
+      '',
+      `The actions below shipped in different releases (${spread.join(', ')}). Write one guide for formsflow.ai ${rel.label}, with each action described as the reader finds it today. Group actions by task, not by release.`,
+      `Say a release only when an action is newer than the rest of the page it sits on and the reader could look for it on an older version: one short sentence, for example "From 8.3, …". Never write "Added in", and never give a release for actions from ${spread[0]} unless the brief says behaviour changed. The pipeline labels whole pages itself.`,
+      '',
+    );
+  }
   lines.push(
     '## Actions, in prerequisite order',
     '',
@@ -182,12 +240,22 @@ function brief(f, actions, problems, outOfScope = []) {
   );
   for (const a of actions) {
     lines.push(`### ${a.action_id}: ${a.action}${a.unverified ? '  ⚠ contains unverified behaviour' : ''}`);
-    const fields = ['purpose', 'permissions', 'surfaces', 'nav_path', SHOW_EDITIONS && 'edition', 'deployment', 'status', 'concepts', 'limitations', 'notes', 'existing_doc'].filter(Boolean);
+    const fields = [mixed && 'release', 'purpose', 'permissions', 'surfaces', 'nav_path', SHOW_EDITIONS && 'edition', 'deployment', 'status', 'concepts', 'limitations', 'notes', 'existing_doc'].filter(Boolean);
     for (const k of fields) if (a[k]) lines.push(`- **${k}:** ${a[k]}`);
+    if (a.examples?.length) lines.push('- **example requests (quote word for word; don\'t make up others):**', ...a.examples.map((e) => `  - ${e}`));
     lines.push(`- **before this:** ${a.prerequisites_text}`);
     if (a.prerequisites_elsewhere.length) lines.push(`- **prerequisites outside this feature (not documented in this version yet; name them, don't link):** ${a.prerequisites_elsewhere.map((p) => `${p.action} (${p.capability})`).join('; ')}`);
     if (a.prerequisites_out_of_scope.length) lines.push(`- **set-up outside the docs scope (the installation needs it; on SaaS it's done; don't describe how or link):** ${a.prerequisites_out_of_scope.map((p) => p.action).join('; ')}`);
     lines.push('');
+  }
+  if (f.examples) {
+    lines.push(
+      '## Example requests',
+      '',
+      `This feature is used by asking for things in words, so its pages show example requests, taken from the inventory. \`${EXAMPLES_FILE}\` is generated from them: it lists every action's examples, grouped by how-to page, so link to it from index.md's "Next steps".`,
+      'On a how-to page, quote one of the action\'s examples word for word where a step says what to ask (for example: "Publish the Employee Intake form."). Don\'t change an example\'s wording and don\'t make up requests: lint fails on a quoted request that isn\'t in this brief. When an action has no examples, say what to ask for without quoting a request.',
+      '',
+    );
   }
   const userTerms = terms.filter((t) => !isTechnical(t));
   const techTerms = terms.filter(isTechnical);
@@ -215,6 +283,7 @@ function referencePage(f, actions) {
   const beta = actions.some((a) => a.status === 'beta');
   const editions = [...new Set(actions.flatMap((a) => a.edition.split(',').map((s) => s.trim()).filter(Boolean)))];
   const selfHostedOnly = actions.filter((a) => a.deployment === 'Self-hosted');
+  const mixed = releasesOf(actions).length > 1;
   const terms = termsFor(f).filter((t) => !isTechnical(t));
   const out = [
     '---',
@@ -243,13 +312,14 @@ function referencePage(f, actions) {
     '',
     'Permissions are named as they appear on the role editor in **Manage › Roles**. A user can do an action if any of their roles grants the permission.',
     '',
-    '| What you want to do | Permission needed | Where to find it | Available through |',
-    '| --- | --- | --- | --- |',
+    // A Since column appears only when the feature's actions shipped in different releases.
+    `| What you want to do | Permission needed | Where to find it | Available through |${mixed ? ' Since |' : ''}`,
+    `| --- | --- | --- | --- |${mixed ? ' --- |' : ''}`,
   );
   for (const a of actions) {
     const where = a.nav_path ? mdx(a.nav_path) : '—';
     const through = surfacesOf(a).map((s) => SURFACE_LABEL[s] ?? s).join(', ');
-    out.push(`| ${mdx(a.action)} | ${mdx(permissionLabel(a.permissions))} | ${where} | ${mdx(through)} |`);
+    out.push(`| ${mdx(a.action)} | ${mdx(permissionLabel(a.permissions))} | ${where} | ${mdx(through)} |${mixed ? ` ${mdx(a.release)} |` : ''}`);
   }
   out.push('');
   if (terms.length) {
@@ -258,6 +328,57 @@ function referencePage(f, actions) {
   }
   return out.join('\n');
 }
+
+// ---------- example requests ----------
+// Built from the inventory's examples, so no model rewords them. Grouped by how-to page once the
+// pages exist (each page's actions front matter says which actions it covers); at extract, before
+// any pages are written, grouped by action instead.
+function howToPages(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((n) => /\.mdx?$/.test(n) && n !== 'index.md' && n !== EXAMPLES_FILE).map((name) => {
+    const [fm] = frontmatter(fs.readFileSync(path.join(dir, name), 'utf8'));
+    const acts = !fm ? [] : Array.isArray(fm.actions) ? fm.actions : fm.actions ? [fm.actions] : [];
+    return fm && !fm.generated && acts.length ? { name, title: fm.title, position: Number(fm.sidebar_position) || 0, actions: acts } : null;
+  }).filter(Boolean).sort((a, b) => a.position - b.position);
+}
+
+function examplesPage(f, actions, dir) {
+  const byId = new Map(actions.map((a) => [a.action_id, a]));
+  const pages = howToPages(dir);
+  const onPage = new Set(pages.flatMap((p) => p.actions));
+  const sections = [
+    ...pages.map((p) => ({
+      heading: p.title,
+      link: `For the steps and the permission you need, see [${p.title}](./${p.name}).`,
+      examples: p.actions.flatMap((id) => byId.get(id)?.examples ?? []),
+    })),
+    ...actions.filter((a) => !onPage.has(a.action_id)).map((a) => ({ heading: a.action, link: '', examples: a.examples ?? [] })),
+  ].filter((s) => s.examples.length);
+  const out = [
+    '---',
+    `title: "${f.title}: example requests"`,
+    'sidebar_label: Example requests',
+    'sidebar_position: 80',
+    `description: "Examples of what you can ask for in formsflow.ai ${rel.label}, grouped by task, with links to the steps and permissions."`,
+    'generated: true',
+    '---',
+    '',
+    `# ${f.title}: example requests`,
+    '',
+  ];
+  if (actions.some((a) => a.status === 'beta')) out.push(':::info Beta', `${f.title} is in beta in formsflow.ai ${rel.label}. Behaviour may change in a later release.`, ':::', '');
+  out.push(
+    `These requests show what you can ask for in formsflow.ai ${rel.label}, grouped by task. Use the names of your own forms, workflows and roles. Each section links to the page with the steps and the permission you need.`,
+    '',
+  );
+  for (const s of sections) {
+    out.push(`## ${s.heading}`, '', ...s.examples.map((e) => `- ${mdx(e)}`), '');
+    if (s.link) out.push(s.link, '');
+  }
+  return out.join('\n');
+}
+
+function writeExamplesPage(f, actions, dir) { write(path.join(dir, EXAMPLES_FILE), examplesPage(f, actions, dir)); }
 
 // ---------- prompt ----------
 function promptFor(f, stage) {
@@ -271,7 +392,7 @@ function promptFor(f, stage) {
     '---',
     '',
     `Working directory: the docs site root. The pages are in \`${out}/\` (edit them only if your skill says so). Write review notes to \`${notes}\`.`,
-    `Docs version: ${rel.version} (label ${rel.label}). Pages publish to ${config.docs.docsDir}/<feature>/ (the v8 set, not copied per minor release). Publish labels each page "Added in ${rel.label}"; don't write that label yourself.`,
+    `Docs version: ${rel.version} (label ${rel.label}). Pages publish to ${config.docs.docsDir}/<feature>/ (the v8 set, not copied per minor release). Publish adds an "Added in ${LATEST_RELEASE}" label to pages whose actions all shipped in ${LATEST_RELEASE}; don't write that label yourself.`,
     '',
     b,
   ].join('\n');
@@ -429,7 +550,7 @@ function lintFeature(f, dir) {
 
     const acts = Array.isArray(fm.actions) ? fm.actions : fm.actions ? [fm.actions] : [];
     for (const a of acts) {
-      if (!ids.has(a)) errors.push(`${where}: actions lists ${a}, which isn't a ${f.capability} action in release ${release}`);
+      if (!ids.has(a)) errors.push(`${where}: actions lists ${a}, which isn't a ${f.capability} action released in ${release} or earlier`);
       if (covered.has(a)) errors.push(`${where}: ${a} is already covered by ${covered.get(a)}`);
       covered.set(a, name);
     }
@@ -477,6 +598,17 @@ function lintFeature(f, dir) {
     }
   }
   for (const id of ids) if (!covered.has(id)) errors.push(`${f.key}: action ${id} isn't covered by any page's actions front matter`);
+  if (f.examples) {
+    if (!files.includes(EXAMPLES_FILE)) errors.push(`${f.key}: ${EXAMPLES_FILE} is missing; run extract or lint to generate it`);
+    // Requests a page quotes must be the inventory's tested examples, word for word.
+    const known = new Set(actions.flatMap((a) => (a.examples ?? []).map(requestOf)));
+    for (const name of files.filter((n) => n !== EXAMPLES_FILE)) {
+      const body = frontmatter(fs.readFileSync(path.join(dir, name), 'utf8'))[1];
+      for (const m of body.matchAll(/(?:for example|ask the assistant|ask your assistant|ask it)[^"\n]{0,40}?[:,]\s*"([^"\n]+)"/gi)) {
+        if (!known.has(m[1])) errors.push(`${f.key}/${name}: quotes the request "${m[1]}", which isn't one of the inventory's example requests; use one word for word, or describe what to ask without quoting`);
+      }
+    }
+  }
   return { errors, warnings };
 }
 
@@ -484,6 +616,7 @@ async function lint() {
   let failed = false;
   for (const f of features) {
     const dir = args.dir ? path.resolve(args.dir, f.key) : pagesDir(f);
+    if (f.examples && !args.dir) writeExamplesPage(f, JSON.parse(fs.readFileSync(path.join(buildDir(f), 'actions.json'), 'utf8')), dir);
     const { errors, warnings } = lintFeature(f, dir);
     const report = [`# Lint: ${f.key} (${release})`, '', `Errors: ${errors.length} · Warnings: ${warnings.length}`, '', ...errors.map((e) => `- ✗ ${e}`), ...warnings.map((w) => `- ⚠ ${w}`), ''].join('\n');
     write(path.join(buildDir(f), 'lint-report.md'), report);
@@ -505,26 +638,48 @@ const RELEASE_BADGE = /^<span className="badge badge--secondary">Added in [^<]+<
 // matter if there is no H1). Idempotent: an existing label is replaced.
 function addReleaseBadge(text, label) {
   const badge = `<span className="badge badge--secondary">Added in ${label}</span>\n\n`;
-  const t = text.replace(RELEASE_BADGE, '');
+  const t = removeReleaseBadge(text);
   if (/^# .*$/m.test(t)) return t.replace(/^(# .*)\r?\n(\r?\n)?/m, (_, h) => `${h}\n\n${badge}`);
   const fm = t.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n(\r?\n)?/);
   const at = fm ? fm[0].length : 0;
   return t.slice(0, at) + badge + t.slice(at);
 }
+function removeReleaseBadge(text) { return text.replace(RELEASE_BADGE, ''); }
+
+// Which label a published page gets, or null for none (config docs.badge):
+//   "latest-only" (default): "Added in <latest release>" only on a page whose actions all shipped in the
+//                            latest release in config.json, so it flags new pages and never older ones.
+//                            Pages without their own actions (the overview, the reference) count every
+//                            action of the feature.
+//   "feature":               the old rule, "Added in <addedIn>" on every page of the feature.
+function badgeFor(f, pageActionIds, featureActions) {
+  if ((config.docs.badge ?? 'latest-only') === 'feature') return f.addedIn || rel.label;
+  const ids = new Set(pageActionIds);
+  const mine = ids.size ? featureActions.filter((a) => ids.has(a.action_id)) : featureActions;
+  return mine.length && mine.every((a) => a.release === LATEST_RELEASE) ? LATEST_RELEASE : null;
+}
 
 async function publish() {
   const docsRoot = path.join(SITE, config.docs.docsDir);
   for (const f of features) {
+    if (f.examples) writeExamplesPage(f, JSON.parse(fs.readFileSync(path.join(buildDir(f), 'actions.json'), 'utf8')), pagesDir(f));
     const { errors } = lintFeature(f, pagesDir(f));
     if (errors.length && !args.force) die(`${f.key}: lint has ${errors.length} errors; fix them or pass --force`);
+    const featureActions = JSON.parse(fs.readFileSync(path.join(buildDir(f), 'actions.json'), 'utf8'));
     const dest = path.join(docsRoot, f.key);
     fs.rmSync(dest, { recursive: true, force: true });
     fs.cpSync(pagesDir(f), dest, { recursive: true });
+    const labels = [];
     for (const name of fs.readdirSync(dest).filter((n) => n.endsWith('.md'))) {
       const file = path.join(dest, name);
-      fs.writeFileSync(file, addReleaseBadge(fs.readFileSync(file, 'utf8'), f.addedIn || rel.label));
+      const text = fs.readFileSync(file, 'utf8');
+      const [fm] = frontmatter(text);
+      const acts = Array.isArray(fm?.actions) ? fm.actions : fm?.actions ? [fm.actions] : [];
+      const label = badgeFor(f, acts, featureActions);
+      fs.writeFileSync(file, label ? addReleaseBadge(text, label) : removeReleaseBadge(text));
+      if (label) labels.push(name);
     }
-    console.log(`✓ ${f.key} -> ${path.relative(SITE, dest)} (Added in ${f.addedIn || rel.label})`);
+    console.log(`✓ ${f.key} -> ${path.relative(SITE, dest)} (${labels.length ? `"Added in" label on ${labels.join(', ')}` : 'no "Added in" labels'})`);
   }
   console.log('Next: npm run build (broken links fail the build), then open the PR.');
 }

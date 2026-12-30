@@ -10,9 +10,10 @@ The pipeline drafts. People decide. Nothing it writes merges without review by P
 action inventory (Google Sheet)
    │  export the Inventory tab as CSV  →  tools/docs-pipeline/input/inventory.csv   (git-ignored)
    ▼
-1. extract   deterministic   filter by release + capability, order by prerequisites,
+1. extract   deterministic   filter by capability and release (this one or earlier), order by prerequisites,
                              strip private fields, write a brief per feature, and
                              generate each feature's reference page and sidebar category
+                             (and its example requests page, for features with examples)
    ▼
 2. writer    LLM             Diátaxis pages from the brief: one explanation page (index.md)
                              and task-based how-to pages; every action lands on exactly one page
@@ -62,7 +63,7 @@ Working files go to `tools/docs-pipeline/build/<release>/<feature>/` (git-ignore
 | --- | --- | --- |
 | `actions.json` | The feature's inventory rows, ordered, with `source` and `owner` removed | No |
 | `brief.md` | What the writer and verifier work from | No |
-| `pages/` | The pages: `index.md`, how-to pages, generated `reference.md` and `_category_.json` | Yes |
+| `pages/` | The pages: `index.md`, how-to pages, generated `reference.md`, `example-requests.md` (features with examples) and `_category_.json` | Yes |
 | `review-notes.md` | Held-back behaviour, open questions, inventory gaps, page map, design principles findings and product issues | No: goes in the PR description |
 | `verify-report.md` | Every claim checked, with its verdict and basis (brief row or code path) | No: goes in the PR description |
 | `lint-report.md` | Lint output | No |
@@ -90,7 +91,7 @@ Each feature folder gets a `usage.json`: the run's settings (model, effort, code
 
 ## Inputs
 
-- **Inventory CSV.** Export the *Inventory* tab of "formsflow.ai V8.3+ Docs — Action Inventory". Columns used: `action_id, action, purpose, capability, permissions, surfaces, nav_path, edition, deployment, status, prerequisites, concepts, limitations, notes, existing_doc, release`. `source` and `owner` are dropped at extract. The CSV is git-ignored because it names internal sources; never commit it here.
+- **Inventory CSV.** Export the *Inventory* tab of "formsflow.ai V8.3+ Docs — Action Inventory". Columns used: `action_id, action, purpose, capability, permissions, surfaces, nav_path, edition, deployment, status, prerequisites, concepts, limitations, notes, existing_doc, release`, and `examples` (optional, see below). `source` and `owner` are dropped at extract. The CSV is git-ignored because it names internal sources; never commit it here.
 - **`config.json`.** Releases (inventory release → docs version), features (folder key → inventory capability), the code repos the verifier reads, and lint lists. Pin each code repo's `ref` to a full commit SHA from the AOT-Technologies repo before a run, not a branch name: a branch ref resolves to whatever your local clone last fetched, and a fork's `origin` can be far behind.
 - **`glossary.json`.** Plain-language terms from the inventory's *Glossary* tab, keyed by capability. `audience` is `user` for words people see in the app (they go on the generated reference page) or `technical` for infrastructure (the writer uses them only on self-hosted and developer pages).
 - **`skills/`.** The writer, verifier and editor instructions. Change these to change the output; don't hand-edit generated pages to work around a skill.
@@ -107,6 +108,20 @@ Each feature folder gets a `usage.json`: the run's settings (model, effort, code
 
 The writer skill follows the brief's "Docs scope" section, and lint enforces it (below).
 
+### Example requests
+
+For features people use by asking an assistant (the MCP server), set `"examples": true` on the feature in `config.json` and fill the inventory's `examples` column: one request per line, in double quotes, optionally followed by context in brackets.
+
+```
+"Publish the Employee Intake form."
+"Recreate this form in formsflow." (with a PDF or image of an existing form attached)
+```
+
+- Add requests someone has tried, and leave out any that hit a known limit (for 8.4, date filters on submissions).
+- `extract` puts each action's examples in the brief and generates `example-requests.md`. `lint` and `publish` regenerate it grouped by how-to page, with a link to each, so the writer never rewords them.
+- The writer quotes examples word for word in steps and makes none up. The verifier removes any on a page that the action can't do, and reports any on the generated page.
+- Extract reports actions with no examples, and lines that aren't in the format above.
+
 ### Prerequisites rule
 
 The inventory lists prerequisites **one step back**: only what you do immediately before an action, not the whole chain. `,` means all of these, `|` means any one, parentheses group, `—` means none. Extract uses this to order actions within a feature; prerequisites in other features are named in the text but not linked until those features are documented.
@@ -115,24 +130,34 @@ The inventory lists prerequisites **one step back**: only what you do immediatel
 
 `docs/` is the **v8 documentation set**: the default version, labelled **8.x**, served at the site root. It contains only pages written for v8. The v7 and v6 docs stay frozen in `versioned_docs/version-7.0.0/` and `version-6.0.2/`, and their old root links redirect to `/7.0.0/...`.
 
-v8 is **not** copied per minor release. Instead, each feature in `config.json` has an `addedIn` release, and `publish` puts an "Added in <release>" label under every page's heading. Don't run `docs:version` for 8.x minor releases.
+v8 is **not** copied per minor release. Don't run `docs:version` for 8.x minor releases.
+
+### Releases and the "Added in" label
+
+Each inventory row has a `release`: the version in which the action first shipped (`8.0`, `8.3`, …, or `TBD` for planned work). `--release` is the release you are documenting, and a feature's pages cover **every row shipped in that release or earlier**, so one feature can mix releases (for example, Forms rows from 8.0, 8.1 and 8.3). Rows from a later release, and `TBD` rows, are left out and listed in the extract output. A release value that isn't `8.x` or `TBD` stops the run.
+
+- **Brief and writer.** When a feature spans releases, the brief gets a "Releases" section and a `release` line on each action. The writer groups actions by task, not by release, and says a release inline only where an action is newer than the rest of its page ("From 8.3, …").
+- **Reference page.** A **Since** column appears when the feature's actions shipped in different releases.
+- **Label.** `docs.badge` in `config.json` sets who gets the "Added in" label. With `latest-only` (the default), `publish` labels a page only when every action on it shipped in the latest release in `config.json`: a new page, not an old one. Pages with no actions of their own (the overview and the reference page) count all of the feature's actions. Older and mixed pages get no label. `feature` keeps the old rule: every page of a feature gets the feature's `addedIn`.
+- **Latest release.** It is the highest version under `releases` in `config.json`. Adding a release there stops labelling the previous release's pages the next time they are published.
 
 To document a new release's features:
 
 1. Add the release to `config.json` (`"8.5": { "version": "8.5.0", "label": "8.5" }`) and each new feature with `"addedIn": "8.5"` and a `position` after the existing categories.
 2. Run the pipeline for each feature, review, and merge each feature PR.
-3. When a feature changes in a later release, regenerate it with the new release. Keep its `addedIn`, and describe the change on the page.
+3. When a feature changes in a later release, regenerate it with the new release. Its older rows stay on the page; the new rows carry their own `release`, and the page loses its "Added in" label once it's no longer entirely new.
 
 Freeze v8 with `npm run docusaurus docs:version 8.x` only when v9 documentation starts, or if a specific 8.x release needs its own frozen docs.
 
 ## What lint enforces
 
-- Every inventory action for the feature appears in exactly one page's `actions` front matter.
+- Every inventory action for the feature released in the documented release or earlier appears in exactly one page's `actions` front matter.
 - First product mention on a page is `formsflow.ai`; no `FormsFlow` / `Formsflow`.
 - No banned words, and no internal markers: Confluence, Figma, Jira keys, "code sweep", "live test pending", private repo paths, `[NEED`, TODO, TBD.
 - Beta features carry the `:::info Beta` notice on every page.
 - No tabs or collapsibles (agents can't read them reliably); how-to pages have "Before you start" and numbered steps; pages stay under the word limit.
 - Relative links resolve.
+- **Example requests** (features with `"examples": true`): `example-requests.md` exists, and every request a page quotes after "for example" or "ask the assistant" is one of the inventory's examples, word for word.
 - **Docs scope.** Pages, the generated reference page included, contain nothing from `lint.outOfScopePatterns`: "self-hosted", "single-tenant", "API", HTTP methods with paths, environment-variable names, Docker, Helm, nginx, Kubernetes or pgvector. While `showEditions` is false, no page states editions.
 
 ## Not in scope yet

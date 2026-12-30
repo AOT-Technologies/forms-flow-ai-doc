@@ -52,7 +52,6 @@ const LATEST_RELEASE = Object.keys(config.releases).filter((k) => RELEASE_RE.tes
 const features = args.feature ? config.features.filter((f) => f.key === args.feature) : config.features.filter((f) => cmpRelease(f.addedIn ?? release, release) <= 0);
 if (!features.length) die(`${args.feature ? `Unknown feature ${args.feature}` : `No features added in ${release} or earlier`}. Known: ${config.features.map((f) => `${f.key} (${f.addedIn})`).join(', ')}`);
 
-
 // --run <id> keeps a run's working files apart (build/<release>/runs/<id>/<feature>), so several
 // runs of the same release (for example one per model) never overwrite each other.
 if (args.run === true || (args.run !== undefined && !/^[\w.-]+$/.test(String(args.run)))) die('--run needs an id of letters, digits, ".", "_" or "-"');
@@ -416,6 +415,9 @@ async function draft() {
   if (args.stage && !all.includes(args.stage)) die(`Unknown stage ${args.stage}. Known: ${all.join(', ')}`);
   const stages = args.stage ? [args.stage] : all;
   const tools = 'Read,Glob,Grep,Write,Edit,Bash(git -C *),Bash(git grep *),Bash(git show *)';
+  // On Windows the CLI runs through a shell (claude is a .cmd file), and Node joins the arguments
+  // without quoting them, so any argument that can contain a space needs its own quotes.
+  const q = (v) => (process.platform === 'win32' ? `"${v}"` : v);
 
   // --model <id|alias> and --effort <level> pass through to the CLI; without them the session default applies.
   // Either takes one value for every stage, or a list that assigns stages separately:
@@ -444,7 +446,7 @@ async function draft() {
   // Isolation: load only the project's settings, so user-level hooks and plugins don't add context
   // to every call. That keeps token counts comparable between runs and machines. --user-settings opts out.
   const isolated = !args['user-settings'];
-  const baseArgs = ['-p', '--output-format', 'json', '--no-session-persistence', '--allowedTools', tools, '--permission-mode', 'acceptEdits'];
+  const baseArgs = ['-p', '--output-format', 'json', '--no-session-persistence', '--allowedTools', q(tools), '--permission-mode', 'acceptEdits'];
   if (isolated) baseArgs.push('--setting-sources', 'project,local');
   // The verifier reads the code repos next to this one with `git -C ../<repo>`. Without --add-dir
   // a session may refuse git outside the docs repo, and the stage then "verifies" from the brief alone.
@@ -456,7 +458,7 @@ async function draft() {
     ...baseArgs,
     ...(models.map[stage] ? ['--model', models.map[stage]] : []),
     ...(efforts.map[stage] ? ['--effort', efforts.map[stage]] : []),
-    '--add-dir', ...repoDirs,
+    '--add-dir', ...repoDirs.map(q),
   ];
   const claudeVersion = spawnSync('claude', ['--version'], { encoding: 'utf8', shell: process.platform === 'win32' }).stdout?.trim() ?? 'unknown';
 

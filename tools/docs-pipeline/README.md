@@ -40,7 +40,7 @@ Only steps 2–5 use a model. The principles stage never edits pages: its page f
 Node 18+. From the site root:
 
 ```bash
-# 1. extract (all features in config.json, or --feature <key>)
+# 1. extract (every feature added in --release or earlier, or --feature <key>)
 node tools/docs-pipeline/run.mjs extract --inventory tools/docs-pipeline/input/inventory.csv --release 8.4
 
 # 2–5. with the Claude Code CLI installed and signed in:
@@ -73,14 +73,14 @@ Working files go to `tools/docs-pipeline/build/<release>/<feature>/` (git-ignore
 `draft` accepts `--model <id>` and `--effort <low|medium|high|xhigh|max>`, passed to the Claude Code CLI; without them the CLI's session default applies. `--run <id>` (on any command) moves the working files to `build/<release>/runs/<id>/<feature>/`, so runs of the same release don't overwrite each other. Run `extract` with the same `--run`, because the brief names its own output folder.
 
 ```bash
-node tools/docs-pipeline/run.mjs extract --inventory tools/docs-pipeline/input/inventory.csv --release 8.0 --run sonnet-medium
-node tools/docs-pipeline/run.mjs draft --release 8.0 --run sonnet-medium --model claude-sonnet-5-5 --effort medium
+node tools/docs-pipeline/run.mjs extract --inventory tools/docs-pipeline/input/inventory.csv --release 8.4 --feature offline-submissions --run sonnet-medium
+node tools/docs-pipeline/run.mjs draft --release 8.4 --feature offline-submissions --run sonnet-medium --model claude-sonnet-5-5 --effort medium
 ```
 
 To use a different model (or effort) for each stage, give `--model` or `--effort` a list of `stage=value` pairs. The stages are `writer`, `verifier`, `editor` and `principles`, and `*` covers any stage you don't name. For example, Opus writes and Sonnet does everything else:
 
 ```bash
-node tools/docs-pipeline/run.mjs draft --release 8.0 --run opus-writer --model 'writer=claude-opus-5-5,*=claude-sonnet-5-5' --effort medium
+node tools/docs-pipeline/run.mjs draft --release 8.4 --feature offline-submissions --run opus-writer --model 'writer=claude-opus-5-5,*=claude-sonnet-5-5' --effort medium
 ```
 
 Quote the list, because `*` is a shell wildcard. A stage with no model or effort set uses the session default. `usage.json` records the model and effort asked for and the model that answered, for each stage, and the run warns if they differ. A `--stage` rerun applies the same rules, so rerunning one stage with the same flags keeps the assignment.
@@ -136,6 +136,7 @@ v8 is **not** copied per minor release. Don't run `docs:version` for 8.x minor r
 
 Each inventory row has a `release`: the version in which the action first shipped (`8.0`, `8.3`, …, or `TBD` for planned work). `--release` is the release you are documenting, and a feature's pages cover **every row shipped in that release or earlier**, so one feature can mix releases (for example, Forms rows from 8.0, 8.1 and 8.3). Rows from a later release, and `TBD` rows, are left out and listed in the extract output. A release value that isn't `8.x` or `TBD` stops the run.
 
+- **Features.** Without `--feature`, every command covers the features whose `addedIn` is `--release` or earlier, so an older feature that gained actions is included. Features added in a later release are left out.
 - **Brief and writer.** When a feature spans releases, the brief gets a "Releases" section and a `release` line on each action. The writer groups actions by task, not by release, and says a release inline only where an action is newer than the rest of its page ("From 8.3, …").
 - **Reference page.** A **Since** column appears when the feature's actions shipped in different releases.
 - **Label.** `docs.badge` in `config.json` sets who gets the "Added in" label. With `latest-only` (the default), `publish` labels a page only when every action on it shipped in the latest release in `config.json`: a new page, not an old one. Pages with no actions of their own (the overview and the reference page) count all of the feature's actions. Older and mixed pages get no label. `feature` keeps the old rule: every page of a feature gets the feature's `addedIn`.

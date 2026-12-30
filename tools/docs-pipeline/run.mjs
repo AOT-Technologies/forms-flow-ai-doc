@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // formsflow.ai user-guide docs pipeline.
 //
-//   extract  inventory CSV  -> build/<release>/<feature>/{actions.json, brief.md, pages/reference.md}
+//   extract  inventory sheet (or --inventory file.csv)
+//                           -> build/<release>/<feature>/{actions.json, brief.md, pages/reference.md}
 //            (+ pages/example-requests.md for features with "examples": true; lint and publish regroup it by page)
 //   prompt   brief + skill  -> build/<release>/<feature>/<stage>-prompt.md   (stage: writer | verifier | editor | principles)
 //   draft    runs writer -> verifier -> editor -> principles through `claude -p` (needs the Claude Code CLI);
@@ -16,8 +17,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { parseCsvObjects } from './lib/csv.mjs';
+import { fetchSheetCsv, readSheetSettings } from './lib/sheet.mjs';
 import { orderActions, prereqIds, describePrereqs } from './lib/prereq.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -115,10 +118,35 @@ const PRIVATE_FIELDS = ['source', 'owner'];
 function releasesOf(actions) { return [...new Set(actions.map((a) => a.release))].sort(cmpRelease); }
 
 // ---------- extract ----------
+// The inventory comes from the Google Sheet named in input/sheet.json, or from --inventory <csv>.
+// A failed fetch stops the run: falling back to an older copy would hide that the pages are stale.
+// Each fetched version is kept in input/snapshots, named by its content, so a run can be repeated.
+// It stays out of build/ because it still has the private columns.
+const INPUT = path.join(HERE, 'input');
+const SHEET_SETTINGS = path.join(INPUT, 'sheet.json');
+async function loadInventory() {
+  if (args.inventory === true) die('--inventory needs a CSV file');
+  const sha = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
+  const shown = (file) => path.relative(SITE, file).replace(/\\/g, '/');
+  if (args.inventory) {
+    const text = fs.readFileSync(args.inventory, 'utf8');
+    const modified = fs.statSync(args.inventory).mtime.toISOString();
+    console.log(`inventory: ${args.inventory}, last modified ${modified.slice(0, 10)}`);
+    return { text, record: { source: 'file', file: shown(path.resolve(args.inventory)), modified, sha256: sha(text) } };
+  }
+  if (!fs.existsSync(SHEET_SETTINGS)) die(`no inventory: set up ${shown(SHEET_SETTINGS)} to read the Google Sheet (see README), or pass --inventory <csv export of the Inventory tab>`);
+  let text;
+  try { text = await fetchSheetCsv(readSheetSettings(SHEET_SETTINGS)); } catch (e) { die(`${e.message}. To use an exported copy instead, pass --inventory <csv>.`); }
+  const file = path.join(INPUT, 'snapshots', `${sha(text)}.csv`);
+  write(file, text);
+  console.log(`inventory: Google Sheet, fetched now, saved as ${shown(file)}`);
+  return { text, record: { source: 'sheet', file: shown(file), fetched: new Date().toISOString(), sha256: sha(text) } };
+}
+
 async function extract() {
-  const file = args.inventory;
-  if (!file) die('--inventory <csv export of the Inventory sheet> is required');
-  const rows = parseCsvObjects(fs.readFileSync(file, 'utf8'));
+  const inventory = await loadInventory();
+  const rows = parseCsvObjects(inventory.text);
+  if (!rows.length) die('the inventory has no rows');
   const required = ['action_id', 'action', 'capability', 'permissions', 'surfaces', 'status', 'prerequisites', 'release'];
   const missingCols = required.filter((c) => !(c in rows[0]));
   if (missingCols.length) die(`inventory is missing columns: ${missingCols.join(', ')}`);
@@ -182,6 +210,7 @@ async function extract() {
     const dir = buildDir(f);
     fs.rmSync(dir, { recursive: true, force: true });
     write(path.join(dir, 'actions.json'), JSON.stringify(actions, null, 2));
+    write(path.join(dir, 'inventory.json'), JSON.stringify(inventory.record, null, 2) + '\n');
     write(path.join(dir, 'brief.md'), brief(f, actions, problems, outOfScope));
     write(path.join(pagesDir(f), 'reference.md'), referencePage(f, actions));
     if (f.examples) writeExamplesPage(f, actions, pagesDir(f));

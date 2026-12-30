@@ -8,7 +8,7 @@ The pipeline drafts. People decide. Nothing it writes merges without review by P
 
 ```
 action inventory (Google Sheet)
-   │  export the Inventory tab as CSV  →  tools/docs-pipeline/input/inventory.csv   (git-ignored)
+   │  read at the start of every extract (or export the Inventory tab as CSV and pass --inventory)
    ▼
 1. extract   deterministic   filter by capability and release (this one or earlier), order by prerequisites,
                              strip private fields, write a brief per feature, and
@@ -41,7 +41,8 @@ Node 18+. From the site root:
 
 ```bash
 # 1. extract (every feature added in --release or earlier, or --feature <key>)
-node tools/docs-pipeline/run.mjs extract --inventory tools/docs-pipeline/input/inventory.csv --release 8.4
+#    reads the Google Sheet; add --inventory <file.csv> to use an exported copy instead
+node tools/docs-pipeline/run.mjs extract --release 8.4
 
 # 2–5. with the Claude Code CLI installed and signed in:
 node tools/docs-pipeline/run.mjs draft --release 8.4 --feature offline-submissions
@@ -62,6 +63,7 @@ Working files go to `tools/docs-pipeline/build/<release>/<feature>/` (git-ignore
 | File | What it is | Published? |
 | --- | --- | --- |
 | `actions.json` | The feature's inventory rows, ordered, with `source` and `owner` removed | No |
+| `inventory.json` | Which inventory the run used: the sheet (with the fetch time) or a file (with its modified date), and the saved copy | No |
 | `brief.md` | What the writer and verifier work from | No |
 | `pages/` | The pages: `index.md`, how-to pages, generated `reference.md`, `example-requests.md` (features with examples) and `_category_.json` | Yes |
 | `review-notes.md` | Held-back behaviour, open questions, inventory gaps, page map, design principles findings and product issues | No: goes in the PR description |
@@ -73,7 +75,7 @@ Working files go to `tools/docs-pipeline/build/<release>/<feature>/` (git-ignore
 `draft` accepts `--model <id>` and `--effort <low|medium|high|xhigh|max>`, passed to the Claude Code CLI; without them the CLI's session default applies. `--run <id>` (on any command) moves the working files to `build/<release>/runs/<id>/<feature>/`, so runs of the same release don't overwrite each other. Run `extract` with the same `--run`, because the brief names its own output folder.
 
 ```bash
-node tools/docs-pipeline/run.mjs extract --inventory tools/docs-pipeline/input/inventory.csv --release 8.4 --feature offline-submissions --run sonnet-medium
+node tools/docs-pipeline/run.mjs extract --release 8.4 --feature offline-submissions --run sonnet-medium
 node tools/docs-pipeline/run.mjs draft --release 8.4 --feature offline-submissions --run sonnet-medium --model claude-sonnet-5-5 --effort medium
 ```
 
@@ -91,10 +93,28 @@ Each feature folder gets a `usage.json`: the run's settings (model, effort, code
 
 ## Inputs
 
-- **Inventory CSV.** Export the *Inventory* tab of "formsflow.ai V8.3+ Docs — Action Inventory". Columns used: `action_id, action, purpose, capability, permissions, surfaces, nav_path, edition, deployment, status, prerequisites, concepts, limitations, notes, existing_doc, release`, and `examples` (optional, see below). `source` and `owner` are dropped at extract. The CSV is git-ignored because it names internal sources; never commit it here.
+- **Inventory.** The *Inventory* tab of "formsflow.ai V8.3+ Docs — Action Inventory", read from Google Sheets (set-up below) or from a CSV export passed with `--inventory`. Columns used: `action_id, action, purpose, capability, permissions, surfaces, nav_path, edition, deployment, status, prerequisites, concepts, limitations, notes, existing_doc, release`, and `examples` (optional, see below). `source` and `owner` are dropped at extract. Everything in `input/` is git-ignored because the inventory names internal sources; never commit it here.
 - **`config.json`.** Releases (inventory release → docs version), features (folder key → inventory capability), the code repos the verifier reads, and lint lists. Pin each code repo's `ref` to a full commit SHA from the AOT-Technologies repo before a run, not a branch name: a branch ref resolves to whatever your local clone last fetched, and a fork's `origin` can be far behind.
 - **`glossary.json`.** Plain-language terms from the inventory's *Glossary* tab, keyed by capability. `audience` is `user` for words people see in the app (they go on the generated reference page) or `technical` for infrastructure (the writer uses them only on self-hosted and developer pages).
 - **`skills/`.** The writer, verifier and editor instructions. Change these to change the output; don't hand-edit generated pages to work around a skill.
+
+### Reading the inventory from Google Sheets
+
+`extract` reads the sheet once, at the start, and every later stage works from that copy. Each version it reads is saved as `input/snapshots/<hash>.csv`; to repeat a run on the same data, pass that file with `--inventory`. If the sheet can't be read, `extract` stops instead of using an older copy.
+
+Set it up once per machine:
+
+1. Get a key file for a Google Cloud service account, in a project with the Google Sheets API turned on. The account needs no project roles.
+2. Share the sheet with the service account's email address as a **Viewer**.
+3. Create `tools/docs-pipeline/input/sheet.json`:
+
+   ```json
+   { "spreadsheetId": "<the sheet's URL or ID>", "tab": "Inventory", "keyFile": "<path to the key file>" }
+   ```
+
+   Keep the key file outside this repo, because the `draft` stages can read files in it. This repo is public, so never commit the sheet's address either.
+
+`glossary.json` is still copied by hand: the *Glossary* tab has no `capability` or `audience` columns to build it from.
 
 ### Docs scope
 

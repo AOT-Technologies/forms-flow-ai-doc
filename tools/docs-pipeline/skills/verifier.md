@@ -56,7 +56,7 @@ When the brief has an **Example requests** section, `example-requests.md` is gen
 
 ## Report
 
-Write `verify-report.md` next to the review notes (same folder as `brief.md`):
+Write `verify-report.md` to the path given below. It sits in the same folder as `brief.md`, not in the pages folder:
 
 ```markdown
 # Verification: <feature>
@@ -70,4 +70,4 @@ Claims checked: N · supported: N · corrected: N · removed: N · unclear: N
 | index.md | "Submissions retry for up to 24 hours" | supported | brief: offline.review-needs-attention |
 ```
 
-In the Basis column, cite the brief's action ID or a code path with line number. Code paths are fine here: this report is for reviewers and isn't published. Then append any new held-back items and questions to the review notes.
+In the Basis column, cite the brief's action ID or a code path with line number. Code paths are fine here: this report is for reviewers and isn't published. Then append any new held-back items and questions to the existing review notes, at the path given below. Don't start a second notes file, and never put one in the pages folder.

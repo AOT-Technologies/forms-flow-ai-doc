@@ -384,13 +384,17 @@ function promptFor(f, stage) {
   const skill = fs.readFileSync(path.join(HERE, 'skills', `${stage}.md`), 'utf8');
   const b = fs.readFileSync(path.join(buildDir(f), 'brief.md'), 'utf8');
   const out = path.relative(SITE, pagesDir(f)).replace(/\\/g, '/');
-  const notes = path.relative(SITE, path.join(buildDir(f), 'review-notes.md')).replace(/\\/g, '/');
+  const inBuild = (name) => path.relative(SITE, path.join(buildDir(f), name)).replace(/\\/g, '/');
+  // The writer creates the review notes; later stages add to them.
+  const notes = stage === 'writer' ? 'Write the review notes to' : 'The review notes already exist: append to';
   return [
     skill,
     '',
     '---',
     '',
-    `Working directory: the docs site root. The pages are in \`${out}/\` (edit them only if your skill says so). Write review notes to \`${notes}\`.`,
+    `Working directory: the docs site root. The pages are in \`${out}/\` (edit them only if your skill says so). ${notes} \`${inBuild('review-notes.md')}\`.`,
+    ...(stage === 'verifier' ? [`Write the verification report to \`${inBuild('verify-report.md')}\`.`] : []),
+    `Everything in \`${out}/\` gets published, so never put notes or reports there.`,
     `Docs version: ${rel.version} (label ${rel.label}). Pages publish to ${config.docs.docsDir}/<feature>/ (the v8 set, not copied per minor release). Publish adds an "Added in ${LATEST_RELEASE}" label to pages whose actions all shipped in ${LATEST_RELEASE}; don't write that label yourself.`,
     '',
     b,
@@ -475,6 +479,8 @@ async function draft() {
     };
     for (const stage of stages) {
       console.log(`→ ${f.key}: ${stage}`);
+      // Without this, a verifier that writes no report would pass the check below on an earlier run's.
+      if (stage === 'verifier') fs.rmSync(path.join(buildDir(f), 'verify-report.md'), { force: true });
       const r = spawnSync('claude', argsFor(stage), {
         cwd: SITE, input: promptFor(f, stage), encoding: 'utf8', shell: process.platform === 'win32', maxBuffer: 64 * 1024 * 1024,
       });

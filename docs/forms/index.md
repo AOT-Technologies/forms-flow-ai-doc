@@ -8,8 +8,6 @@ actions: []
 
 # Forms
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 A process usually starts with someone filling in a form: an application, a request, an inspection report. The people who design that form need to build it, decide who can fill it in and who can see the answers, and change it later without losing track of what was there before.
 
 In formsflow.ai, you build forms in **Build › Forms**. Each form comes with its own workflow, so when someone submits the form, formsflow starts the steps that follow: reviews, approvals, tasks and notifications. When the form is ready, you publish it and share its link.

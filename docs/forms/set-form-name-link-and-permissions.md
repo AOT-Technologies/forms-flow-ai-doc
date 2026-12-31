@@ -8,8 +8,6 @@ actions: [forms.edit-settings, forms.copy-link, forms.set-permissions]
 
 # Name a form, share its link and set who can use it
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 In formsflow.ai, a form's settings decide how people find it and who can do what with it. When you're done here, your form has a clear name and link, and only the right people can change it, fill it in and see what was submitted.
 
 ## Before you start

@@ -8,8 +8,6 @@ actions: [forms.view-definition, forms.view-permissions, forms.attach-workflow]
 
 # Work with forms from an AI assistant
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 When your AI assistant is connected to formsflow.ai through the formsflow MCP connector, you can ask it about your forms in plain words. Each request needs the same formsflow permission as the matching task in the web app. A few things, such as attaching an existing workflow to a form, are possible only this way.
 
 ## Before you start

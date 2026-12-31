@@ -8,8 +8,6 @@ actions: [forms.publish, forms.unpublish]
 
 # Publish or unpublish a form
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 In formsflow.ai, a form goes live when you publish it. From then on, the people you allowed can fill it in, and each submission starts the form's workflow. When you need to change the form or stop taking submissions, you unpublish it.
 
 ## Before you start

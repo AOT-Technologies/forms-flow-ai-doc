@@ -8,8 +8,6 @@ actions: [forms.build, forms.set-multipage, forms.style, forms.save, forms.previ
 
 # Build, style and save a form
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 In formsflow.ai, the form's layout decides what people are asked and what reaches the workflow when they submit. When you're done here, your form has its fields, its look and, if it's long, its pages, and you've checked it in a preview the way people will see it.
 
 ## Before you start

@@ -8,8 +8,6 @@ actions: [versions.view-history, versions.revert, forms.replace-via-import]
 
 # Go back to an earlier version of a form
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 formsflow.ai keeps a history of every form and of its flow. When a change didn't work out, you can see what changed and when, and go back to a version that worked. You can also replace the form's layout or flow with one from a file, for example a version exported from another form.
 
 ## Before you start

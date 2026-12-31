@@ -8,8 +8,6 @@ generated: true
 
 # Forms: reference
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 This page lists every forms action in formsflow.ai 8.0, the permission each one needs, and where to find it.
 
 ## Actions and permissions

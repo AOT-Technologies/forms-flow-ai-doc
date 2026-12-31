@@ -8,8 +8,6 @@ actions: [forms.manage-variables]
 
 # Send form answers to the workflow
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 In formsflow.ai, a form's workflow can act on what people enter only for the fields you make into form variables. For example, a variable for the requested amount lets the workflow use that amount to decide what happens next. When you're done here, the fields your workflow needs are form variables.
 
 ## Before you start

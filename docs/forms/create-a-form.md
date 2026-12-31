@@ -8,8 +8,6 @@ actions: [forms.find, forms.create, forms.import, forms.duplicate]
 
 # Create a form
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 In formsflow.ai, every process starts from a form. When you're done here, you have a form open in the editor, ready to build, along with its own flow for the workflow that runs on each submission. You can start from scratch, from a form file someone exported, or from a copy of a form you already have.
 
 ## Before you start

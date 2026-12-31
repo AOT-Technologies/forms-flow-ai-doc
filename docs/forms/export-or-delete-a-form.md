@@ -8,8 +8,6 @@ actions: [forms.export, forms.delete]
 
 # Export or delete a form
 
-<span className="badge badge--secondary">Added in 8.0</span>
-
 In formsflow.ai, you can download a form as a file to keep a copy or to import it into another form. When a form was never used, you can delete it to keep your Forms list tidy.
 
 ## Before you start

@@ -2,66 +2,73 @@
 title: Control who can use a form
 sidebar_label: Control who can use a form
 sidebar_position: 50
-description: Ask your AI assistant who can edit a formsflow.ai form, submit it and see its submissions, and change those settings safely.
+description: Check and set, from your AI assistant, which roles can edit a formsflow.ai form, submit it and see its submissions.
 actions: [mcp.view-form-permissions, mcp.set-form-permissions]
 ---
 
 # Control who can use a form
 
-Check and change who can edit a form, who can submit it and who can see its submissions in formsflow.ai. These settings decide who can start the form's workflow and who can read what people send, so check them before a form goes live.
+<span className="badge badge--secondary">Added in 8.4</span>
+
+Each formsflow.ai form has its own settings for who can edit it, submit it and see what was submitted. You can check and change the roles in these settings from your AI assistant, so the right people have access before the form goes live.
 
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- To see or change a form's settings, you must be on its **Who Can View/Edit This Form** setting.
-- An AI assistant connected to formsflow. See [Connect an AI assistant to formsflow](./connect-an-ai-assistant.md).
-- The form you want to check. See [Find, read and preview forms from an AI assistant](./find-and-preview-forms.md).
+- Access to the form: its **Who Can View/Edit This Form** setting includes you.
+- A connected assistant. See [Connect an AI assistant](./connect-an-ai-assistant.md).
 
-## The three form permission settings
+## The three settings
 
-The assistant works with the same three settings as the web app. Each holds a list of roles.
+These are the same settings you see in the web app:
 
-- **Who Can View/Edit This Form**: who can view and change the form. In the web app, its options are **Only you** and **Owner and specific roles**.
-- **Who Can Create Submissions**: who can submit the form.
-- **Who Can View Submissions**: who can see the form's submissions.
+- **Who Can View/Edit This Form:** the people who can open and change the form.
+- **Who Can Create Submissions:** the people who can fill in the form and submit it.
+- **Who Can View Submissions:** the people who can see what was submitted.
 
-## See who can use a form
+## Check who can use a form
 
-1. Ask the assistant about the settings you want to check, for example: "Who can see the submissions for the Employee Intake form?"
-2. Read the roles it lists for each setting.
-
-If the request is refused even though you have **Design › Manage forms & flows you create and that are shared with you**, you aren't on the form's **Who Can View/Edit This Form** setting. The refusal message says you need a designer role, but a different role won't help. Ask the form's owner to add one of your roles to that setting.
+1. Ask about the form, for example: "Who can see the submissions for the Employee Intake form?"
+2. To see all three settings, ask for all of the form's permissions.
 
 ## Change who can use a form
 
 :::warning
-Changes apply straight away, with no confirmation, undo or history. For each setting you change, the roles you give replace its current roles. Check the current settings first, and name at least one role for every setting you change.
+Changes take effect straight away. formsflow doesn't ask you to confirm, and there's no undo and no history of earlier roles.
+
+- The roles you name replace the roles already in that setting. To add a role, also name the roles that are already there.
+- Name at least one role for each setting you change. If you empty **Who Can Create Submissions**, every registered user can submit the form. Emptying either of the other two settings can also change who has access in ways you don't expect.
+- If **Who Can View Submissions** is set to **Submitter** in the web app, naming roles removes that choice.
 :::
 
-An empty role list doesn't mean "nobody":
+1. Ask the assistant which roles each setting has now.
+2. Keep a note of them.
+3. Ask for the change, for example: "Let reviewers see the submissions for my RSVP form." If the setting already has roles you want to keep, name them in the same request.
+4. Ask the assistant for the form's permissions again.
+5. Compare them with your note.
 
-- An empty **Who Can Create Submissions** lets every registered user submit the form.
-- An empty **Who Can View Submissions** lets every reviewer see its submissions.
-- An empty **Who Can View/Edit This Form** keeps the form owner-only, but only if it was set to **Only you** in the web app. If it was set to **Owner and specific roles**, or the form was created from an AI assistant, an empty list lets every designer view and edit the form. This applies even when the web app shows **Only you** because every role was removed from **Owner and specific roles**.
+Settings you don't mention stay as they are. If a role is missing afterwards, ask again and name every role the setting should have.
 
-1. Ask the assistant who can use the form now, as in [See who can use a form](#see-who-can-use-a-form).
-2. Tell the assistant what to change, for example: "Let reviewers see the submissions for my RSVP form."
-3. To add a role to a setting, also name the roles it already has. Otherwise the roles you give replace them.
-4. Check that the assistant's reply lists the roles you meant for each setting.
+## Make a form available only to you
 
-Settings you don't mention are left as they are.
+Do this in the web app, not from the assistant.
+
+1. If the form is published, [unpublish it first](./publish-and-unpublish-a-form.md#unpublish-a-form). You can't save the settings of a published form in the web app.
+2. In the web app, open the form's settings.
+3. Under **Who Can View/Edit This Form**, choose **Only you**.
+4. Select **Save**.
+
+To choose **Submitter** under **Who Can View Submissions**, use the web app's form settings too.
 
 ## Check that it worked
 
-Ask the assistant who can use the form again. Each setting you changed lists the roles you gave.
+Ask the assistant for the form's permissions. Each setting you changed lists the roles you named. The form's settings in the web app show the same roles.
 
 ## Things to know
 
-- One request can change one or more settings.
-- The assistant can't choose the web app's **Submitter** or **Only you** options. To make a form owner-only, choose **Only you** in the form's settings in the web app.
-- Changing **Who Can View Submissions** from the assistant removes the web app's **Submitter** choice from that setting. To add it back, set it in the web app.
-- You can't turn on offline submissions this way.
+- If a request is refused although you have the permission above, the form's **Who Can View/Edit This Form** setting probably doesn't include you. The message can wrongly suggest that you're missing a permission. Ask the form's owner to add one of your roles to that setting.
+- You can't turn on offline submissions for a form this way.
 
 ## Next step
 
-[Publish or unpublish a form from an AI assistant](./publish-and-unpublish-a-form.md)
+[Publish or unpublish a form](./publish-and-unpublish-a-form.md).

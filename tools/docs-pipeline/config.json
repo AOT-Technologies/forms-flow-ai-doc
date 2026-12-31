@@ -66,9 +66,9 @@
   "codeRepos": [
     {
       "name": "forms-flow-ai-ee",
-      "ref": "7dfe4efe2be3c39c999dac87d0e46ad891814535",
+      "ref": "a3b2b637c2dff132539982b7f853274ee70a3fa4",
       "public": false,
-      "pinned": "AOT-Technologies tag v8.4.0 (8.4.0 release)"
+      "pinned": "AOT-Technologies tag v8.4.1 (8.4.1 release)"
     },
     {
       "name": "forms-flow-ai-micro-front-ends",

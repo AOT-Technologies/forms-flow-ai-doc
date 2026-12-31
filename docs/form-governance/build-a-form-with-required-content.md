@@ -2,7 +2,7 @@
 title: Build a form with required content
 sidebar_label: Build a form with required content
 sidebar_position: 50
-description: Create a formsflow.ai form that carries your organization's required wording, and move the locked governed blocks to where they belong on the form.
+description: Create a formsflow.ai form that already carries your organization's required wording, and move that wording to where people should read it.
 actions: [governed-content.required-on-form, governed-content.reposition-block]
 ---
 
@@ -10,69 +10,73 @@ actions: [governed-content.required-on-form, governed-content.reposition-block]
 
 <span className="badge badge--secondary">Added in 8.4</span>
 
-When you create a form in the formsflow.ai form builder, it already carries the wording your organization requires on every form, such as a privacy notice. You don't copy or type it. You can move it to where it fits, and people filling in the form see it exactly as it was approved.
+A form you create in the formsflow.ai form builder already carries the wording your organization requires, such as a privacy notice. You don't have to find the approved version and copy it. You decide where on the form people read it.
 
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- Your organization has at least one required block in its content library. An administrator adds it in **Manage › Content**: see [Add approved wording to the content library](./add-approved-wording-to-the-library.md).
+- An administrator has added at least one required block to the library. See [Add approved wording to the content library](./add-approved-wording-to-the-library.md).
 
 ## Create a form that carries required content
 
 1. Go to **Build › Forms**.
 2. Select **Create New Form**.
-3. Select **Create a form or flow from scratch using Form Builder**.
+3. Select **Create a form or flow from scratch using Form Builder**. The form opens in the **Builder** with every required block on it, below the **Submit** button.
+4. Build the rest of your form.
+5. Select **Save**.
 
-The form opens in the **Builder** with every required block already on it, below the **Submit** button. On a wizard form, they're on the last page.
+A form you create with AI also gets the required blocks. On a wizard form, they're on the last page.
 
-Forms you create with AI get required content in the same way. Forms you import with **Upload an existing form** don't. See [Add missing required content and publish](./add-missing-required-content.md) for how to add it to them.
+A form you import with **Upload an existing form** doesn't get them. See [Add missing required content and publish](./add-missing-required-content.md).
 
-A notice above the builder reads "This form includes content your organization requires." Select **Learn more** to open the form's **Content** tab, which lists your organization's required and optional content. Select **×** to dismiss the notice for this form in this browser. formsflow remembers this only once the form has been saved.
+## Read the notice in the builder
+
+On a form that carries a required block, a notice in the builder says "This form includes content your organization requires."
+
+- Select **Learn more** to open the form's **Content** tab, which lists your organization's required and optional content.
+- Select **×** to dismiss the notice for this form in this browser. formsflow doesn't remember this until the form has been saved once.
 
 ## Recognize a governed block
 
-Each governed block on the form has a strip that shows:
+A strip on each governed block shows **Governed**, its owner and policy reference, and **Locked**. For example: "Owned by Privacy Office · Privacy Policy 4.2".
 
-- **Governed**
-- who owns it and its policy reference, for example "Owned by Privacy Office · Privacy Policy 4.2"
-- **Locked**
-
-You can't edit, copy or remove a governed block in the builder. To ask for a change to the wording, contact the owner shown on the block.
+You can drag a governed block, but no one can edit, copy or remove it in the builder. To request a change to the wording, contact the owner shown on the strip.
 
 ## Move a governed block
 
-1. Go to **Build › Forms** and open your form.
-2. On the **Form** tab, select **Builder**.
-3. Drag the governed block to where you want it on the form.
-4. Select **Save**.
-
-Saving keeps the block in its new position.
-
-## If you delete a container that holds a governed block
+Blocks start below the **Submit** button. If people should read the wording before they submit, drag it higher.
 
 :::warning
-Deleting a panel, columns or wizard page that contains a governed block deletes the block too. Move the block out first if you want to keep it.
-
-If your roles include **Manage › Governed content** or the admin role, formsflow saves the form without a required block you deleted. The form is then missing required content, and **Publish** stays unavailable while it is.
+Deleting a panel, columns or wizard page also deletes any governed block inside it. Drag the block out before you delete the container.
 :::
 
-If you delete a container that holds a required block, the "Required content is missing" banner appears straight away, and **Publish** is unavailable. If you select **Save**, formsflow shows an error and doesn't save the form. To put the block back:
+1. Go to **Build › Forms** and open your form. It must be unpublished, because you can't save a published form.
+2. Go to **Form › Builder**.
+3. Drag the block to its new position.
+4. Select **Save**.
 
-1. Select **Add it** on the banner. formsflow puts the block back below the **Submit** button and starts publishing the form.
-2. In the publish dialog that opens, select **Cancel** if you're not ready to publish. To save and publish now, select **Publish This Form** instead. See [Add missing required content and publish](./add-missing-required-content.md).
-3. If you selected **Cancel**, select **Save**. The form saves this time.
+## Put back a required block you deleted
 
-Or leave the form without saving. Your earlier saved version, with the block, stays as it was.
+If you delete a container with a required block inside it, the "Required content is missing" banner appears and **Publish** is unavailable. If the form was already saved with the block and you select **Save**, the save is refused. To put the block back:
+
+1. Select **Add it** on the banner. The block goes back below the **Submit** button, or on the last page of a wizard form, and formsflow starts the publish steps.
+2. If you're not ready to publish, select **Cancel** in the dialog that opens.
+3. Drag the block to where you want it.
+4. Select **Save**.
+
+If the form was already saved with the block, you can also leave without saving. The last saved version still has it.
+
+If your roles grant **Manage › Governed content** or you have the admin role, the save isn't refused: the form is saved without the block. **Publish** stays unavailable until you select **Add it**.
 
 ## Check that it worked
 
-After you select **Save**, the governed block, with its **Governed** and **Locked** strip, stays where you dragged it when you reopen the form.
+Open the form again. The governed block is where you left it, with **Governed** and **Locked** on its strip.
 
 ## Things to know
 
-- Required content is added only when a form is created in the form builder. Forms created before a required block existed don't get it automatically.
-- Each form keeps the wording it was created with. Changes to the block in the content library don't update this form.
+- A form created before a required block existed doesn't get that block automatically. See [Add missing required content and publish](./add-missing-required-content.md).
+- Your form keeps the wording it was given. Later changes in the library don't update it.
 
 ## Next step
 
-[Add or remove optional content on a form](./add-or-remove-optional-content.md).
+[Add or remove optional content on a form](./add-or-remove-optional-content.md)

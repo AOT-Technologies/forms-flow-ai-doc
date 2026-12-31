@@ -2,7 +2,7 @@
 title: Add missing required content and publish
 sidebar_label: Add missing required content
 sidebar_position: 80
-description: Add the required wording a formsflow.ai form is missing, so you can publish it, using Add it on the Required content is missing banner.
+description: Find out why Publish is unavailable on a formsflow.ai form, add the required wording it's missing, and publish it.
 actions: [governed-content.publish-check]
 ---
 
@@ -10,60 +10,67 @@ actions: [governed-content.publish-check]
 
 <span className="badge badge--secondary">Added in 8.4</span>
 
-formsflow.ai won't publish a form that's missing your organization's required wording. A banner on the form tells you when it's missing, and one button adds it back and starts publishing. When you're done, the form carries every required block and people can fill it in.
+If a formsflow.ai form is missing wording your organization requires, **Publish** is unavailable. A banner on the form lets you add the wording and go straight on to publishing, so the form doesn't go live without it.
 
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- A form to work on. You can create a new form, create a new form using AI, or import an existing form.
-- Your organization has at least one required block in its content library. See [Add approved wording to the content library](./add-approved-wording-to-the-library.md).
-- The form is unpublished. The banner shows only on unpublished forms.
+- You have a form to work on: create a new form, create a new form using AI, or import an existing form.
+- Your organization has at least one active required block. See [Add approved wording to the content library](./add-approved-wording-to-the-library.md).
 
 ## Why a form is missing required content
 
-A form misses a required block when:
+- The form was created before the required block was.
+- The form was imported.
+- An administrator changed an optional block to required, and the form doesn't carry it.
+- The form was changed outside the form builder.
 
-- it was created before the required block existed;
-- it was imported with **Upload an existing form**;
-- it was saved somewhere other than the form builder without the block;
-- an optional block it doesn't carry was changed to required.
-
-Saving the form doesn't add the block. You add it from the banner.
+Saving the form doesn't add the block.
 
 ## Find the banner
 
 1. Go to **Build › Forms** and open your form.
+2. Look for the warning banner above the page header.
 
-If the form is missing required content, a warning banner above the page header reads: "Required content is missing from this form. This form was changed outside the builder. Adding it restores the content and publishes." The banner stays until the content is added. While it shows, **Publish** is unavailable.
+The banner says: "Required content is missing from this form. This form was changed outside the builder. Adding it restores the content and publishes." The wording is the same whatever the cause, so you can see it on a form that was never changed outside the builder.
 
-The banner uses the same wording whatever the reason the content is missing.
+### If the form is published
 
-If the form is published, you don't see the banner. Select **Unpublish** and confirm with **Unpublish This Form & Flow** to see it. While the form is unpublished, it's unavailable for new submissions.
-
-## Add the missing content and publish
+The banner shows only on unpublished forms.
 
 :::warning
-**Add it** also starts publishing. After you confirm, formsflow saves and publishes the form. If you're not ready to publish, select **Cancel** in the dialog that follows: the content stays on the form as an unsaved change.
+Unpublishing makes the form unavailable for new submissions until you publish it again.
 :::
 
-1. Select **Add it** on the banner. formsflow adds every missing required block below the **Submit** button and opens a dialog to start publishing. On a wizard form, the blocks go on the last page.
+1. Select **Unpublish**.
+2. In the dialog, select **Unpublish This Form & Flow**. If the form is missing required content, the banner appears.
 
-   The dialog is usually the publish confirmation. If the form hasn't been migrated yet, the migration dialog opens first. If the form has no title, a dialog asks you to name it first.
+## Add the content and publish
 
-2. Select **Publish This Form**.
+:::warning
+**Add it** also starts the publish steps. If you want to check or move the wording first, follow [Add the content without publishing](#add-the-content-without-publishing) instead.
+:::
 
-## If you cancel instead
+1. Select **Add it** on the banner. formsflow adds every missing required block below the **Submit** button, or on the last page of a wizard form.
+2. If the form has no title, enter a name when formsflow asks for one. formsflow saves the form when you enter it.
+3. If the form hasn't been migrated, a migration dialog opens instead of the publish dialog. Migrate the form. formsflow returns you to the forms list without saving the added blocks, so open the form and select **Add it** again.
+4. In the publish dialog, select **Publish This Form**. formsflow saves the form and publishes it.
 
-1. Select **Cancel** in the dialog.
+## Add the content without publishing
 
-The required blocks stay on the form as an unsaved change, and the banner goes away. Select **Save** to keep them, and **Publish** when you're ready.
+1. Select **Add it** on the banner.
+2. Select **Cancel** in the dialog that opens. The blocks stay on the form as an unsaved change, and the banner goes away.
+3. Move the blocks if you need to. See [Move a governed block](./build-a-form-with-required-content.md#move-a-governed-block).
+4. Select **Save**.
+5. When you're ready, select **Publish**.
+
+If you leave without saving, the form is still missing the blocks and the banner shows the next time you open it.
 
 ## Check that it worked
 
-The banner is gone, the form's status reads **Published**, and the required blocks show in the **Builder** with a **Governed** and **Locked** strip, below the **Submit** button.
+The banner is gone. In the **Builder**, each added block shows a strip with **Governed** and **Locked**. If you published, the form's status reads **Published**.
 
 ## Things to know
 
-- Every existing form reaches this state when an administrator creates a new required block or changes an optional block to required.
-- You can drag the added blocks to another position. See [Build a form with required content](./build-a-form-with-required-content.md#move-a-governed-block).
-- Added blocks use the library's current wording.
+- When an administrator creates a required block, every existing form is missing it until a designer adds it. Published forms stay live as they are.
+- The banner shows only to people who can manage forms.

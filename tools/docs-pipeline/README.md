@@ -158,6 +158,7 @@ Freeze v8 with `npm run docusaurus docs:version 8.x` only when v9 documentation 
 - Beta features carry the `:::info Beta` notice on every page.
 - No tabs or collapsibles (agents can't read them reliably); how-to pages have "Before you start" and numbered steps; pages stay under the word limit.
 - Relative links resolve.
+- **Published page names** (warning): a how-to page in `docs/<feature>/` that the draft no longer has. Its file name is its web address, and `publish` replaces the whole folder. The brief lists these pages and the writer keeps their names, so a warning means a page was merged, split or renamed: restore the name or add a redirect.
 - **Example requests** (features with `"examples": true`): `example-requests.md` exists, and every request a page quotes after "for example" or "ask the assistant" is one of the inventory's examples, word for word.
 - **Docs scope.** Pages, the generated reference page included, contain nothing from `lint.outOfScopePatterns`: "self-hosted", "single-tenant", "API", HTTP methods with paths, environment-variable names, Docker, Helm, nginx, Kubernetes or pgvector. While `showEditions` is false, no page states editions.
 

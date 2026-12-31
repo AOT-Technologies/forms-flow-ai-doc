@@ -21,6 +21,7 @@ Rules for grouping:
 - Every action in the brief goes in exactly one how-to page's `actions` front matter. The lint step fails otherwise.
 - Keep the brief's prerequisite order. If action B needs action A, A's page comes first or A comes first on the same page.
 - Split by reader: an administrator's setup, a designer's task and a respondent's task go on different pages. Actions whose only surface is API or config/CLI go on a developer or self-hosted administrator page.
+- **Keep published file names.** When the brief has a "Pages already published" section, reuse those file names and their grouping. Readers and other sites link to them. Add a page only for actions that don't fit an existing one. Merge, split or drop a page only when its actions have left the brief or the grouping breaks a rule above, and explain it in the review notes.
 - Aim for 3–7 how-to pages per feature. One action can be its own page if it's a real task on its own.
 - **Mixed releases.** When the brief has a "Releases" section, the actions shipped in different releases. Group them by task, not by release. Mention a release only as the brief says: one short sentence such as "From 8.3, …" for an action newer than the rest of its page. Never write an "Added in" label; publish adds it, and only to pages that are entirely new in the latest release.
 

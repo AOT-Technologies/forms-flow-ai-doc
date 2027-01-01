@@ -14,62 +14,70 @@ actions: [ai-submissions.open-assistant, ai-submissions.ask-question, ai-submiss
 AI-assisted submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-Some forms in formsflow.ai have an AI assistant that answers questions about the form while you fill it in. You can ask what a field means or which rule applies to you without leaving the form. The assistant explains. It doesn't fill in the form for you.
+Some forms in formsflow.ai have an AI assistant. Ask it what a question means or what you need to provide, and get an answer without leaving the form. The assistant explains the form, but you fill it in yourself.
 
 ## Before you start
 
 - Permission: **Submit › Manage submissions (create, save drafts, resubmit)**
-- You must be signed in. If you open a public form link without signing in, the assistant doesn't appear.
-- The form must be published, with its AI assistant turned on by the form designer ("Publish a form" and [Turn on the AI assistant for a form](./turn-on-the-ai-assistant-for-a-form.md)).
+- You're signed in. The assistant doesn't appear if you open a public form link without signing in.
+- The form is published, and its designer has [turned on the assistant](./turn-on-the-ai-assistant-for-a-form.md). Bundled forms don't have it.
 
 ## Open the assistant
 
-1. Go to **Submit** and open the form, or open a draft of a form to keep editing it. The assistant opens by itself. It shows the form's welcome message and a reminder such as "Form Assistant is AI and can make mistakes."
-2. To read how your information is used, open the **Privacy Policy** toggle.
+1. From **Submit**, open the form or a draft of it. The assistant opens by itself.
+2. To read how what you type is used, select **Privacy Policy**.
 3. Select **I understand**.
 
-If the form allows chat, you can now ask questions. If it doesn't, **I understand** closes the assistant, and there's no question box.
+If the form allows chat, a question box appears. If it doesn't, the assistant closes.
 
-The assistant opens each time the page loads. When you close it, it becomes a **Need help?** button: select it to open the assistant again. On a narrow screen, such as a phone, the assistant opens as a panel at the bottom of the screen.
+A closed assistant becomes a **Need help?** button. Select it to open the assistant again. On a narrow screen, the assistant opens from the bottom of the screen.
 
-If the assistant doesn't appear on a form that should have it, reload the page.
+If you expected the assistant and it isn't there, reload the page.
 
 ## Ask a question
 
-You can ask questions when the form allows chat.
+:::warning
+Your question and the recent conversation are sent to an AI model provider, and the conversation is stored. You can't clear it afterwards, so leave out personal or sensitive information.
+:::
 
-1. In the **Ask a question...** box, type your question. To ask about a field, name it, for example "What counts as proof of address?"
-2. Select the send button. The assistant shows **Thinking...** while it works. The answer appears all at once.
+1. In **Ask a question...**, type your question. To ask about a field, use its name, because the assistant can't tell which field you're on.
+2. Select the send button. The assistant shows **Thinking...**, then the whole answer at once.
+3. To ask a follow-up question, type it in the same box. The assistant takes up to your last 5 questions and answers into account.
 
-Ask follow-up questions the same way. The assistant uses up to your last 5 questions and answers to understand them.
+The assistant can make mistakes. Check anything important before you submit the form.
 
-A question can be up to 4,000 characters, and there's no counter. If a question is too long, a message gives the limit. Shorten it and send it again.
+### What the assistant knows
 
-### What the assistant knows about the form
+The assistant knows the form's fields: their labels, types, descriptions and rules, and most lists of choices.
 
-The assistant knows each field's label, type, description and validation rules, and the fixed options in drop-down lists, radio buttons and checkbox groups. It doesn't know options that the form loads from elsewhere, so it can't list them for you. It also knows the guidance and documents the form designer added.
+Some lists are loaded from another source, and it can't see the choices in those. It also knows any context text and documents the form's designer added.
+
+### If your question is too long
+
+A question can be up to 4,000 characters, and the box doesn't count them. If yours is longer, a message gives the limit. Ask again with a shorter question, or split it into several.
 
 ## See which documents an answer drew on
 
-Under an answer, the assistant may show **The answers I give are based on these documents.** followed by document names.
+If the form lets you download documents, an answer can have a list under it, labelled **The answers I give are based on these documents.**
 
-1. Select a document name. The document opens in a new browser tab. DOCX, XLSX, PPTX and CSV files download instead, under a generated file name rather than the document's name.
+1. Under the answer, select a document's name. It opens in a new browser tab.
 
-The list shows the documents that relate to your question. The answer may not rely on all of them. Written guidance the form designer added is never listed. If the form doesn't allow downloads, no documents are listed.
+Word, Excel, PowerPoint and CSV files download instead. The downloaded file has a generated name, not the name you selected, so look for the newest file in your downloads.
+
+The list shows the documents the assistant found for your question. The answer may not rely on all of them. It can also draw on the designer's context text, which is never listed.
 
 ## Pick up a conversation after reloading the page
 
-You don't need to do anything. If you reload the page in the same browser, your conversation comes back. If at least one of your questions was answered, the assistant skips **I understand**.
+1. Reload the page, or come back to the form later in the same browser without signing out. Your earlier questions and answers appear by themselves.
 
-A draft of the same version of the form shows the same conversation.
+If at least one of your questions was answered, you don't have to select **I understand** again. A draft of the same version of the form shows the same conversation.
+
+You start a new conversation if you use another browser, sign out or clear your browser's site data. You can't get back to the earlier one, but it's still stored on the server.
 
 ## Check that it worked
 
-After you send a question, **Thinking...** appears and is replaced by the assistant's answer. After a reload, your earlier questions and answers are still there.
+The assistant's answer appears under your question. After a reload, both are still there.
 
-## Things to know
+## Next step
 
-- The assistant can make mistakes. Check important answers against the form and its documents.
-- Your conversation is stored on the server. It starts again if you use another browser, sign out or clear your browser's site data. The earlier conversation isn't deleted, but you can't get back to it.
-- You can't clear your conversation history.
-- The assistant isn't available on bundled forms.
+Finish the form and submit it as usual. The assistant doesn't submit it for you.

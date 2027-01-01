@@ -195,6 +195,10 @@ async function extract() {
   }
 }
 
+// The how-to pages already published for a feature. A page's file name is its web address, so the
+// writer is told to keep these names, and lint warns when a draft drops one.
+function publishedPages(f) { return howToPages(path.join(SITE, config.docs.docsDir, f.key)); }
+
 function brief(f, actions, problems, outOfScope = []) {
   const terms = termsFor(f);
   const statuses = [...new Set(actions.map((a) => a.status))];
@@ -228,6 +232,18 @@ function brief(f, actions, problems, outOfScope = []) {
       '',
       `The actions below shipped in different releases (${spread.join(', ')}). Write one guide for formsflow.ai ${rel.label}, with each action described as the reader finds it today. Group actions by task, not by release.`,
       `Say a release only when an action is newer than the rest of the page it sits on and the reader could look for it on an older version: one short sentence, for example "From 8.3, …". Never write "Added in", and never give a release for actions from ${spread[0]} unless the brief says behaviour changed. The pipeline labels whole pages itself.`,
+      '',
+    );
+  }
+  const published = publishedPages(f);
+  if (published.length) {
+    const ids = new Set(actions.map((a) => a.action_id));
+    lines.push(
+      '## Pages already published',
+      '',
+      'These how-to pages are live. The file name is the page\'s web address, so keep it: write each page below to the same file name, with the same title unless the title is now wrong. The list fixes the names and how actions are grouped, not the content: write the content from this brief.',
+      '',
+      ...published.map((p) => `- \`${p.name}\`: ${p.title}. Actions: ${p.actions.map((id) => (ids.has(id) ? id : `${id} (no longer in this brief)`)).join(', ')}${p.actions.some((id) => ids.has(id)) ? '' : '. **None of its actions are in this brief any more: don\'t write this page, and say so in the review notes.**'}`),
       '',
     );
   }
@@ -546,6 +562,7 @@ function lintFeature(f, dir) {
   const beta = actions.some((a) => a.status === 'beta');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /\.mdx?$/.test(n)) : [];
   if (!files.includes('index.md')) errors.push('index.md (feature overview) is missing');
+  for (const p of publishedPages(f)) if (!files.includes(p.name)) warnings.push(`${f.key}/${p.name}: published page is missing from this draft, so publishing removes its web address; keep the file name, or add a redirect`);
 
   const covered = new Map();
   for (const name of files) {

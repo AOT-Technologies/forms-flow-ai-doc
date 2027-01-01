@@ -2,7 +2,7 @@
 title: Go back to the default appearance
 sidebar_label: Go back to the default appearance
 sidebar_position: 30
-description: Reset formsflow.ai to its default appearance, with no display name, rounded buttons and the formsflow logo.
+description: Remove your organization's display name and logo and return the app to rounded buttons, all in one step.
 actions: [app-styling.restore-default]
 ---
 
@@ -10,39 +10,38 @@ actions: [app-styling.restore-default]
 
 <span className="badge badge--secondary">Added in 8.4</span>
 
-Reset formsflow.ai to how it looked before you styled it, in one step. Use it to start your branding again or to remove it. When you're done, the app has no display name, uses rounded buttons and shows the formsflow logo.
+When you're done, the formsflow.ai app has its original look for everyone in your organization: the formsflow logo, no display name and rounded buttons.
 
 ## Before you start
 
 - Permission: **Manage › App styling**
-- The **Manage** menu. It shows only for users who also hold **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**.
-- A saved appearance that isn't the default: a display name, **Square** buttons or a logo. Until one of these is saved, **Restore to Default** is disabled. See [Set your organization's name and button shape](./set-your-name-and-button-shape.md) and [Add or change your organization's logo](./add-or-change-your-logo.md).
-- A copy of your logo file, if you might want it again. Restoring deletes the uploaded logo for good.
+- To see the **Manage** menu, you also need **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**. If the menu is missing, ask an administrator to check your role's permissions.
+- Someone has already [saved a change to the appearance](./set-your-name-and-button-shape.md). **Restore to Default** isn't available until a display name, square buttons or a logo has been saved.
 
 ## Restore the default appearance
 
-1. Go to **Manage › Appearance**.
-2. Select **Restore to Default**. A dialog titled **Restore to Default** asks "Are you sure you want to restore to default state?"
-
 :::warning
-Restoring resets everything at once, for everyone in your organization: the display name is cleared, buttons go back to **Rounded**, and the uploaded logo is deleted for good. You can't undo it.
+This resets the display name, button shape and logo together, and deletes the uploaded logo for good. Keep a copy of the logo file if you might want it again. To change only one setting, edit it and select **Update** instead.
 :::
 
+1. Go to **Manage › Appearance**.
+2. Select **Restore to Default**. A dialog asks "Are you sure you want to restore to default state?"
 3. Select **Yes, Restore to default**. To keep your current appearance, select **Cancel**.
-
-Restoring doesn't change **Manage › Style**, so forms keep their styling.
 
 ## Check that it worked
 
-On **Manage › Appearance**, **Display name** is empty, **Rounded** is selected and the logo upload area is empty. In the expanded sidebar, the formsflow logo shows with no name under it.
+- **Display name** is empty, **Rounded** is selected under **Buttons**, and the upload area under **Logo** is empty.
+- **Restore to Default** is no longer available.
+- The expanded sidebar shows the formsflow logo and no display name.
 
-If an alert that starts with "Error:" says "Appearance could not be restored. Please try again.", your appearance hasn't changed. Select **Restore to Default** again.
+Other people see the change the next time they load a page.
+
+If you see "Appearance could not be restored. Please try again.", select **Restore to Default** again.
 
 ## Things to know
 
-- Other people see the default appearance the next time they load a page.
-- To set a new logo after restoring, upload it and select **Update**. See [Add or change your organization's logo](./add-or-change-your-logo.md).
+- Form styling in **Manage › Style** doesn't change.
 
 ## Next step
 
-[Find your organization's logo and name in the app](./find-your-logo-and-name.md).
+To brand the app again, [set your display name and button shape](./set-your-name-and-button-shape.md) or [add a logo](./add-or-change-your-logo.md).

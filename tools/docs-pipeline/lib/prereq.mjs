@@ -16,10 +16,12 @@ export function prereqIds(cell) {
 /** Human-readable rendering: "A, then either B or C". Used in briefs. */
 export function describePrereqs(cell, labelFor) {
   if (!cell || cell.trim() === '—') return 'None';
+  // Join first and fill in the action names last: a name can contain a comma
+  // ("Edit form name, description and URL slug") that must not become "; and".
   return cell
-    .replace(ID, (id) => labelFor(id))
     .replace(/\s*\|\s*/g, ' or ')
-    .replace(/\s*,\s*/g, '; and ');
+    .replace(/\s*,\s*/g, '; and ')
+    .replace(ID, (id) => labelFor(id));
 }
 
 /**

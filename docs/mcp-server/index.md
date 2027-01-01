@@ -2,76 +2,80 @@
 title: MCP server
 sidebar_label: Overview
 sidebar_position: 1
-description: How the formsflow.ai MCP server lets an AI assistant find, build and publish forms and read submissions for you, within your own permissions.
+description: How to work with formsflow.ai forms, workflows and submissions from an AI assistant such as Claude, ChatGPT or Cursor, and what to know first.
 actions: []
 ---
 
 # MCP server
 
-Building a form or checking on its submissions usually means switching between your AI assistant and formsflow.ai. You describe the form in one place, then build it, set its permissions and publish it in another, and come back later to read what people sent.
+<span className="badge badge--secondary">Added in 8.4</span>
 
-The formsflow MCP server connects an AI assistant, such as Claude, ChatGPT or Cursor, to your formsflow account. You ask the assistant in plain words, and it does the work in formsflow for you. It finds forms, drafts new ones, attaches workflows, sets who can use a form and publishes it. It also reads and summarizes the submissions that start the form's workflow.
+Building a form, checking who can use it, or finding out what people submitted usually means moving between several screens. With the formsflow.ai MCP server, you can ask for these things in words, in an AI assistant you already use, such as Claude, ChatGPT or Cursor. You describe a form and get a draft to refine, or ask about a form's submissions and get a summary to share.
 
 ## How it works
 
-### MCP
+### The connection
 
-MCP (Model Context Protocol) is an open standard that lets an AI assistant use tools from another application. The formsflow MCP server gives your assistant a set of tools, one for each thing it can do in formsflow, such as listing forms or publishing one. When you ask for something, the assistant picks the tool, and formsflow does the work.
+MCP (Model Context Protocol) is a standard way for AI assistants to work with other applications. The formsflow MCP server is what your assistant connects to. You add its address to the assistant once and sign in to formsflow in your browser.
 
-You connect once, from your assistant's settings, and sign in to formsflow in your browser. After that, the assistant acts as you.
+After that, you ask for what you need in a chat, and the assistant does it in formsflow.
 
-### Your permissions apply
+### The assistant works with your permissions
 
-The assistant can do only what your formsflow roles let you do. Each tool checks your permissions before it runs, and formsflow checks them again.
+The assistant acts as you. Your permissions are checked before each action runs, and formsflow checks them again. If your roles don't allow an action, the assistant is refused.
 
-When a request is refused, the message sometimes names a role key (for example `manage_advance_workflows`) rather than the permission name you see in **Manage › Roles**. The pages in this section say which permission each task needs.
+### Forms start as drafts
 
-### What the assistant sees
+A form that the assistant creates is a draft, so nobody can submit it yet. The assistant can change draft forms only. To change a published form, you unpublish it first.
 
-Whatever a tool returns goes to your AI assistant. That includes form definitions and, when you read or summarize submissions, the answers in them, including hidden fields such as the submitter's name and email. Check what the assistant writes before you share it.
+### Forms and their workflows
 
-### Form previews in the chat
+Each form has a workflow, which starts when someone submits the form. There are two kinds:
 
-Some assistants support MCP Apps, which lets them show a form inline in the chat. In assistants that don't, you get the form as text instead, and a share link when the form has one.
+- Low-code workflows are built in the form editor's **Flow** tab. A form created by the assistant gets its own low-code workflow, unless you name an existing workflow.
+- BPMN workflows include the shared subflows that your organization keeps for reuse. You can attach one to a form from the assistant.
 
-### What's recorded
+The difference matters when you publish. The assistant can publish forms with BPMN workflows. Publish forms with low-code workflows from the web app: if you publish them from the assistant, formsflow runs the default workflow instead of the one you built.
 
-The MCP server records your IP address for each request, and your username and organization for each action the assistant takes. Passwords and sign-in tokens are left out of these records; other personal data isn't.
+### Where your data goes
 
-Many actions, such as permission changes, workflow attachments and summaries, also record your username and what changed. Publishing, unpublishing and changing a form are recorded only as the request. There's no separate audit log of changes made through an assistant.
+- What the assistant reads from formsflow, including people's submitted answers, goes to the AI assistant you connected. That assistant's own terms and privacy settings apply to it.
+- The MCP server logs your username, IP address and organization with each request. Passwords and sign-in tokens are removed from the logs.
 
 ## Who does what
 
-| Who | What they do | Permission |
+| Who | What they can ask for | Permission |
 | --- | --- | --- |
-| Anyone with a formsflow account | Connects an AI assistant | Any signed-in user |
-| Form designer | Finds, reads, previews, creates, changes, publishes and unpublishes forms; attaches workflows; views and sets who can use a form | **Design › View forms & flows** or **Design › Manage forms & flows you create and that are shared with you**, depending on the task |
-| Workflow designer | Browses the organization's shared workflows | **Design › Manage advance flows (BPMNs + SubFlows + Decision Tables)** |
-| Submitter or reviewer | Finds forms, lists submissions, reads answers and summarizes a form's submissions | **Submit › View their own past submissions** |
+| Anyone with a formsflow account | Connect an assistant | Any signed-in user (each tool is gated by your own permissions) |
+| Form designer | Create, change, publish and unpublish forms, attach a workflow, and see or set who can use a form | **Design › Manage forms & flows you create and that are shared with you** |
+| Anyone who views forms in Build | Find, read and preview forms | **Design › View forms & flows** |
+| Workflow designer | See the shared workflows to choose from | **Design › Manage advance flows (BPMNs + SubFlows + Decision Tables)** |
+| Submitter or reviewer | List, read and summarize submissions | **Submit › View their own past submissions** |
 
-A person can do an action if any of their roles grants the permission.
+You can do an action if any of your roles grants the permission.
 
 ## What you need
 
-- The formsflow MCP server. Your installation needs it set up by whoever runs it. On SaaS, it's already set up.
-- An AI assistant that can connect to a remote MCP server. These pages give steps for Claude (web and desktop), ChatGPT (web and desktop) and Cursor.
-- A formsflow account with the permissions for the tasks you want to do.
+- An AI assistant that can connect to MCP servers. This guide has steps for Claude, ChatGPT and Cursor.
+- A formsflow account.
+- The MCP server. Your installation needs it set up by whoever runs it. On SaaS, it's already set up.
 
 ## Known limits
 
-- You can make up to 30 requests a minute. Every message the assistant sends to formsflow counts, not only each task, and signing in counts too. Over the limit, requests are refused for up to a minute.
-- When your session ends, you're signed out. A restart or update of the MCP server can also sign you out. Connect again.
-- Forms you create from an assistant start as drafts.
-- Publishing from an assistant doesn't deploy a low-code workflow built in the form editor's **Flow** tab. Publish those forms from the web app.
-- Filtering the list of submissions by date doesn't work in 8.4.
+- You can make up to 30 requests a minute. One thing you ask for can use several requests.
+- Form previews show inside the chat only in assistants that support MCP Apps, an addition to MCP for showing interactive content. Others give you the form as text.
+- You can't fill in or submit a form from its preview in the chat.
+- Changing who can use a form, or which workflow it uses, takes effect straight away. formsflow doesn't ask you to confirm.
+- You can't list submissions by date. Use the status or the submitter instead.
+- A summary covers up to 200 submissions at a time.
 
 ## Next steps
 
-- [Connect an AI assistant to formsflow](./connect-an-ai-assistant.md)
-- [Find, read and preview forms from an AI assistant](./find-and-preview-forms.md)
-- [Create and change a form from an AI assistant](./create-and-change-a-form.md)
+- [Connect an AI assistant to formsflow.ai](./connect-an-ai-assistant.md)
+- [Find, read and preview forms](./find-and-preview-forms.md)
+- [Create and change a form](./create-and-change-a-form.md)
 - [Attach a shared workflow to a form](./attach-a-shared-workflow.md)
 - [Control who can use a form](./control-who-can-use-a-form.md)
-- [Publish or unpublish a form from an AI assistant](./publish-and-unpublish-a-form.md)
-- [Review and summarize submissions from an AI assistant](./review-and-summarize-submissions.md)
-- [Example requests](./example-requests.md): what you can ask for, grouped by task
+- [Publish or unpublish a form](./publish-and-unpublish-a-form.md)
+- [Review and summarize submissions](./review-and-summarize-submissions.md)
+- [Example requests](./example-requests.md)

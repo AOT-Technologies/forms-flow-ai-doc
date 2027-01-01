@@ -2,7 +2,7 @@
 title: Add approved wording to the content library
 sidebar_label: Add approved wording
 sidebar_position: 20
-description: Find the formsflow.ai content library and create a governed content block, required on every new form or optional for designers to switch on.
+description: Find your way around the formsflow.ai content library and create a governed content block that's required on every form or optional.
 actions: [governed-content.view-library, governed-content.create-block]
 ---
 
@@ -10,92 +10,79 @@ actions: [governed-content.view-library, governed-content.create-block]
 
 <span className="badge badge--secondary">Added in 8.4</span>
 
-In formsflow.ai, approved wording such as a privacy notice lives in the content library as a governed content block. When you add a block, designers stop copying the wording by hand. A required block goes on every new form built in the form builder. An optional block is there for designers to switch on when a form needs it.
+Add a privacy notice, consent line or other approved wording to the formsflow.ai content library once, and designers no longer copy it by hand. Each piece of wording is a governed content block.
+
+A required block is added to every new form built in the form builder. An optional block is there for designers to switch on.
 
 ## Before you start
 
 - Permission: **Manage › Governed content**
-- You see the **Manage** menu in the sidebar only if your roles also grant **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**.
-- Governed content is turned on for your organization. See [Turn governed content on or off](./turn-governed-content-on-or-off.md).
-- The approved wording, the name of the person or team who owns it, and the policy it comes from, if there is one.
+- The **Manage** menu shows only if your roles also grant **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**.
+- To create a block, you need governed content turned on. See [Turn governed content on or off](./turn-governed-content-on-or-off.md).
+- Have the approved wording ready, and know who owns it.
 
-## Open the content library
+## View the content library
 
 1. Go to **Manage › Content**.
 
-The library lists every block, with these columns:
+The library lists every block with its **Name**, **Type**, **Owner** and **Policy reference**. Retired blocks have a **Retired** chip next to their name.
 
-- **Name**, with a **Retired** chip on retired blocks
-- **Type**: **Required** or **Optional**
-- **Owner**
-- **Policy reference**
+- Active blocks come before retired ones, then required before optional, then A to Z. Select the **Name** or **Owner** header to sort by that column. You can't sort by **Type** or **Policy reference**.
+- The library shows 10 blocks per page. You can change it to 25, 50 or 100.
+- Select **Refresh** in the table header to load the latest list.
 
-Active blocks come first, then retired ones. Within each group, required blocks come before optional ones, then blocks are sorted A to Z. To sort by name or owner, select the **Name** or **Owner** column header. **Type** and **Policy reference** can't be sorted.
-
-The library shows 10 blocks per page. You can show 10, 25, 50 or 100. Select **Refresh** in the table header to load the latest list.
-
-If the library is empty, it reads "No governed content yet", with a **Create new block** button.
-
-If governed content is off, a notice says so, and you can't create, change or retire blocks.
+An empty library reads "No governed content yet" and has a **Create new block** button.
 
 ## Create a block
 
+:::warning
+A new required block affects forms you already have:
+
+- Unpublished forms can't be published until a designer adds the block. Designers see a "Required content is missing" banner on each one.
+- Published forms stay as they are. When someone unpublishes one, it can't be published again until the block is added.
+
+Saving a form never adds the block. If only some forms need the wording, make the block optional.
+:::
+
 1. Go to **Manage › Content**.
 2. Select **Create new block**.
-3. In **Name**, type a name that identifies the block in the library, up to 200 characters. It isn't shown on forms.
-4. Optional: in **Heading**, type a heading to show above the wording on the form.
-5. In **Body**, enter the wording exactly as it was approved. Use the toolbar for bold, italic, links, and bulleted and numbered lists.
-6. In **Owner**, type who designers contact to request a change.
-7. Optional: in **Policy reference**, type the policy the wording comes from.
+3. In **Name**, enter a name of up to 200 characters. It identifies the block in the library and isn't shown on forms.
+4. Optional: in **Heading**, enter a heading to show above the wording.
+5. In **Body**, enter the wording exactly as it was approved. The toolbar has bold, italic, links, and bulleted and numbered lists.
+6. In **Owner**, enter who designers contact to request a change.
+7. Optional: in **Policy reference**, enter the policy the wording comes from.
 8. Under **Type**, select **Required — on every form** or **Optional — designers switch it on**.
+9. Check the wording in the **Preview** panel, which shows the heading and body as people filling in a form will see them.
+10. Select **Create block**. It's unavailable until **Name**, **Body**, **Owner** and **Type** are filled in.
+11. For a required block, a dialog asks "Create a required block?" Select **Create block** in the dialog.
 
-The **Preview** panel shows the heading and body as people filling in the form will see them.
-
-**Name**, **Body**, **Owner** and **Type** are required. **Create block** stays unavailable until they're filled in.
-
-### Add a link to the body
+## Add a link to the body
 
 1. In **Body**, select the text you want to link.
-2. Select **Link** in the editor's toolbar.
+2. Select **Link** in the toolbar.
 3. In **Address**, enter a full web address that starts with `http://` or `https://`, or an email address.
 4. Select **Add link**.
 
-An email address becomes a link that opens an email to that address. When you edit an existing link, the button reads **Update link** instead.
+An email address becomes a link that starts an email. When you change an existing link, the button reads **Update link**.
 
-### Save an optional block
-
-1. Select **Create block**.
-
-### Save a required block
-
-:::warning
-A new required block affects forms that already exist:
-
-- Every unpublished form that doesn't carry it shows a "Required content is missing" banner to its designers. They can't publish that form until they add the block.
-- Published forms don't change. They get the banner when someone unpublishes them.
-- Saving a form never adds the block. Designers add it from the banner.
-
-Forms created in the form builder after this get the block automatically.
-:::
-
-1. Select **Create block**. A dialog, **Create a required block?**, asks you to confirm.
-2. Select **Create block** in the dialog.
+If formsflow shows "Enter a web address starting with https://, or an email address.", it can't use the address. Correct it and select **Add link** again.
 
 ## Check that it worked
 
-A toast says "Block created successfully", and the block appears in the library.
+A toast says "Block created successfully", and the block is in the library.
 
-If a message under **Name** says "Active governed content with this name already exists", another active block has the same name. Names are compared without regard to capital letters. Choose a different name and select **Create block** again.
+If the block wasn't created:
 
-If a toast says "The block could not be saved. Please try again.", nothing was saved. Select **Create block** again.
+- **"Active governed content with this name already exists"** shows under **Name** when another active block has that name. Capital letters don't count as a difference. Change the name and select **Create block** again.
+- An error toast means nothing was saved. What you entered is still on the page, so select **Create block** again.
 
 ## Things to know
 
-- Names must be unique among active blocks. A retired block's name is free to reuse.
-- Required content goes on forms created in the form builder, from scratch or with AI. Importing a form doesn't add it.
-- formsflow adds governed blocks below the form's **Submit** button. On a wizard form, they go on the last page.
+- A retired block's name can be used again for a new block.
+- Importing a form doesn't add required blocks to it.
+- formsflow adds blocks below the form's **Submit** button, or on the last page of a wizard form. Designers can drag them to another position.
 - The library doesn't show which forms carry a block.
 
 ## Next step
 
-[Change a block's wording or type](./change-a-blocks-wording.md).
+[Change a block's wording or type](./change-a-blocks-wording.md)

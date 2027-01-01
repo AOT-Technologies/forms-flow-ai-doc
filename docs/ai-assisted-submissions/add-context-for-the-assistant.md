@@ -2,7 +2,7 @@
 title: Give the assistant information about your form
 sidebar_label: Give the assistant information about your form
 sidebar_position: 30
-description: Add context text and upload documents so the form's AI assistant can answer questions, and choose whether people can open the documents it lists.
+description: Add context text and documents for the form's AI assistant to answer from, and choose whether people can download the documents.
 actions: [ai-submissions.form-download-toggle, ai-submissions.edit-context-text, ai-submissions.upload-document]
 ---
 
@@ -14,88 +14,79 @@ actions: [ai-submissions.form-download-toggle, ai-submissions.edit-context-text,
 AI-assisted submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-The formsflow.ai AI assistant answers from the form's fields and from what you give it: written guidance and uploaded documents. When you're done, it can answer the questions people ask most, such as who's eligible, what to attach and what a term means, and it can point them to the document.
+The formsflow.ai AI assistant already knows your form's fields. Give it your guidance and documents too, and it can answer the questions people would otherwise bring to you, such as who's eligible or what to attach.
 
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- AI assistance turned on for the form. See [Turn on the AI assistant for a form](./turn-on-the-ai-assistant-for-a-form.md).
-- The form must have been saved at least once.
-- The form must be unpublished. On a published form, you can't change context text or upload documents. Unpublish the form first.
+- [The AI assistant turned on for the form](./turn-on-the-ai-assistant-for-a-form.md)
+- The form has been saved at least once, and it's unpublished. You can't change context text or upload documents while the form is published. Unpublish it first.
 
-## Let people download cited documents
+## Let people download the documents
 
-Under an answer, the assistant can list the uploaded documents that relate to the question, and people can open them. This is on by default.
+Under an answer, the assistant can list the uploaded documents it found for the question, for people to open. This is on by default. Decide before you upload anything people shouldn't have a copy of.
 
-1. Go to **Build › Forms ›** *your form* **› Form › Context**.
-2. Under **Context Documents**, select or clear **Allow Submitter to download documents**.
+1. Go to **Build › Forms ›** *your form* **› Form › Context › Context Documents**.
+2. Select **Allow Submitter to download documents**, or clear it to turn downloads off.
 3. Select the form's **Save** button.
 
-With this option cleared, people see no document list under the assistant's answers.
+With downloads off, the assistant still answers from the documents, but people don't see which ones.
 
 ## Add or edit context text
 
-Context text is written guidance for the assistant: eligibility rules, definitions, common mistakes and answers to questions people often ask.
+Use context text for short guidance, such as eligibility rules, definitions and answers to common questions.
 
 :::warning
-On a form that has never been saved, text you enter in **Context Text** is lost. Save the form once before you start.
+- When you save, the context text is sent to the AI model provider to be indexed.
+- If the form has never been saved, the text you enter is lost. Save the form first.
 :::
 
-1. Go to **Build › Forms ›** *your form* **› Form › Context**.
-2. In **Context Text**, enter or edit your guidance. You can use up to 20,000 characters. The box doesn't count characters, so keep track of the length yourself.
-
-:::warning
-When you save, the context text is sent to the AI model provider to be indexed.
-:::
-
+1. Go to **Build › Forms ›** *your form* **› Form › Context › Context Text**.
+2. Enter or edit the text, up to 20,000 characters. The box doesn't count them for you.
 3. Select the form's **Save** button.
 
-The assistant doesn't open web addresses, even though the box's placeholder mentions them. A link stays as plain text. Put the information itself in the context text, or upload the document the link points to.
+The assistant doesn't open links, although the box's placeholder text suggests adding them. Put the information itself in the text, or upload it as a document.
 
 ### If the context text is too long
 
-If the text is longer than 20,000 characters, the form saves but the context text doesn't. A toast says the text is too long and suggests uploading it as a file instead. Your text stays in the box, unsaved. Shorten it and save again, or move it into a TXT or PDF file and [upload it as a document](#upload-context-documents).
+The form saves, but the context text doesn't. A toast tells you the text is too long and to upload it as a file instead. Your text stays in the box, unsaved. Shorten it and save again, or [upload it as a document](#upload-context-documents).
 
 ## Upload context documents
 
-Upload the documents people would otherwise have to look up, such as a policy, a guide or a fee schedule.
+Use documents for longer material that already exists, such as a policy, a guide or a fee table.
 
 :::warning
-When you upload a document, its text is sent to the AI model provider to be indexed. The document is attached to the form as soon as it's uploaded, before you save.
+When you upload a document, its text is sent to the AI model provider to be indexed. The document is attached to the form as soon as it's uploaded, before you select **Save**.
 :::
 
-1. Go to **Build › Forms ›** *your form* **› Form › Context**.
-2. Under **Context Documents**, select **Upload file(s)**.
-3. Choose one or more files. Each must be PDF, DOCX, PPTX, XLSX, CSV or TXT, and up to 10 MB.
-4. Wait while each document is processed. Its status updates every 3 seconds.
-5. When processing has finished, select the form's **Save** button.
+1. Go to **Build › Forms ›** *your form* **› Form › Context › Context Documents**.
+2. Select **Upload file(s)**.
+3. Choose one or more files that meet these limits:
+   - PDF, DOCX, PPTX, XLSX, CSV or TXT
+   - up to 10 MB each
+   - up to about 35,000 words each
+   - text you can select, not scanned pages
+4. Wait until the progress bar disappears and the document's row shows its download, edit and delete icons.
+5. Select the form's **Save** button.
 
-### How uploaded file names change
+formsflow.ai changes spaces and brackets in file names. For example, `My Policy (2024).pdf` becomes `My_Policy_2024.pdf`. People see this name under the assistant's answers, so you may want to [give the document a clearer name](./manage-context-documents.md#give-a-context-document-an-alternative-name).
 
-formsflow changes characters such as spaces and brackets in file names. For example, `My Policy (2024).pdf` becomes `My_Policy_2024.pdf`. People filling in the form see this name when the assistant lists the document. To show a clearer name, [rename the document](./manage-context-documents.md#rename-a-context-document).
+### If a document doesn't upload
 
-### If a document upload fails
+The document's row shows **Upload error**, without the reason. Check the file against the limits in step 3, and check that it isn't empty.
 
-A failed upload shows **Upload error** on the document's row, without the reason. The usual reasons are:
-
-- The file is larger than 10 MB.
-- The file is empty.
-- The file type isn't PDF, DOCX, PPTX, XLSX, CSV or TXT.
-- The file is scanned pages. The assistant can't read text in images.
-- The document has more than about 35,000 words of text.
-
-Some failed rows show **Try again**. It helps only when the upload didn't reach formsflow, for example because of a connection problem. A file that's too large, empty or the wrong type fails the same way each time. A document rejected after processing, because it's scanned or too long, is deleted and has no **Try again**.
-
-To fix it, upload a file that meets the limits: a smaller file, a supported type, a version with selectable text, or a shorter document. If none of these reasons applies, the problem may be on the service's side. Select the close button (X) on the failed row, save the form, and upload the document again.
+- If the file breaks a limit: upload a version that meets it. **Try again** may appear, but it fails the same way for a file that's too large, empty or an unsupported type. A scanned or overlong document is rejected and deleted, so there's nothing to try again.
+- If the file meets every limit: the problem may not be the file. Select **Try again** if it's there. If it isn't, remove the row with its **Dismiss** (X) button, upload the document again, and save the form.
 
 ## Check that it worked
 
-After you save, the **Context Text** box still shows your text when you reopen the **Context** tab. Each uploaded document appears in the **Context Documents** list with no error.
+- Reopen the **Context** tab. Your text is in **Context Text**, and each document is listed under **Context Documents** without an error.
+- If chat is on for the form, publish the form, open it from **Submit**, and ask the assistant something that only your text or documents answer.
 
 ## Things to know
 
 - Context text and documents are shared by every version of the form.
-- The assistant lists only uploaded documents under its answers, never the context text.
+- Only documents are listed under answers. Context text never is.
 
 ## Next step
 

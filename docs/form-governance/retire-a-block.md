@@ -2,7 +2,7 @@
 title: Retire a block you no longer need
 sidebar_label: Retire a block
 sidebar_position: 40
-description: Retire a governed content block in formsflow.ai so it comes off forms as they're saved, and view a retired block's details afterwards.
+description: Retire a governed content block in formsflow.ai so new forms no longer get it and existing forms drop it when they're saved.
 actions: [governed-content.retire-block, governed-content.view-retired-block]
 ---
 
@@ -10,62 +10,48 @@ actions: [governed-content.retire-block, governed-content.view-retired-block]
 
 <span className="badge badge--secondary">Added in 8.4</span>
 
-When approved wording is withdrawn, retire its block in the formsflow.ai content library. Designers can no longer switch it on, and it comes off each form that carries it as designers save their changes.
+When approved wording is withdrawn, retire its block in the formsflow.ai content library. New forms no longer get it, designers can't switch it on, and it comes off each existing form the next time that form is saved. The block stays in the library so you can still look up its wording.
 
 ## Before you start
 
 - Permission: **Manage › Governed content**
-- You see the **Manage** menu in the sidebar only if your roles also grant **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**.
-- Governed content is turned on for your organization. While it's off, blocks can't be retired. See [Turn governed content on or off](./turn-governed-content-on-or-off.md).
+- The **Manage** menu shows only if your roles also grant **Manage › Users**, **Manage › Roles** or **Manage › Dashboards**.
+- To retire a block, you need governed content turned on. See [Turn governed content on or off](./turn-governed-content-on-or-off.md).
 
-## What retiring does
-
-- The block stays in the library with a **Retired** chip, sorted after the active blocks.
-- It can't be changed, and it can't be restored.
-- Its name becomes free for a new block.
-- It stays on each form that carries it, including published forms, until that form is next saved with a change. A published form can't be saved, so the block stays on it until someone unpublishes the form and saves it.
-
-## Retire a block from the library
+## Retire a block
 
 :::warning
-Retiring can't be undone. A retired block can't be restored. To use the same wording again, create a new block.
+You can't undo this or restore a retired block. To use the wording again, you create a new block.
+
+Retiring doesn't take the wording off live forms. A published form keeps showing the block until someone unpublishes the form and saves it with a change.
 :::
 
 1. Go to **Manage › Content**.
-2. On the block's row, open the menu on the **Edit** button (**▾**).
-3. Select **Retire**. A dialog, **Retire this block?**, asks you to confirm.
-4. Select **Retire** in the dialog.
+2. On the block's row, open the menu next to **Edit** (**▾**).
+3. Select **Retire**.
+4. A dialog asks "Retire this block?" Select **Retire**.
 
-## Retire a block while you're editing it
-
-:::warning
-Retiring can't be undone. A retired block can't be restored.
-:::
-
-1. Go to **Manage › Content**.
-2. Select **Edit** on the block's row.
-3. Select **Retire block**. A dialog, **Retire this block?**, asks you to confirm.
-4. Select **Retire** in the dialog.
+You can also retire a block from its own page: select **Edit** on its row, then **Retire block**, then **Retire** in the dialog.
 
 ## View a retired block
 
-1. Go to **Manage › Content**.
-2. Select **View** on the retired block's row.
+1. Go to **Manage › Content**. Retired blocks are at the end of the list.
+2. Select **View** on the block's row.
 
-The **View block** page shows the block's name, heading, body, owner, policy reference and type, with a **Retired** chip. A notice gives the date it was retired. The page is read-only and has no actions.
+The **View block** page shows the block's details, a **Retired** chip and the date it was retired. The page is read-only.
 
 ## Check that it worked
 
-A toast says "Block retired successfully". In the library, the block has a **Retired** chip and is listed after the active blocks. Its row has a **View** button instead of **Edit**.
+A toast says "Block retired successfully". In the library, the block has a **Retired** chip and a **View** button instead of **Edit**.
 
-If a toast says "The block could not be retired. Please try again.", the block is still active. Retire it again.
+If an error toast appears instead, the block wasn't retired. Try again.
 
 ## Things to know
 
-- Neither the library nor the **View block** page lists the forms that still carry the block.
-- Designers aren't shown that a block is retired. On a form, a retired block looks like any other governed block until the form is saved.
-- A form's **Save** button is available only when the form has an unsaved change, so the block comes off with the form's next real change.
+- Neither the library nor the **View block** page lists the forms that still carry the block. If the wording has to come off live forms, tell the designers of those forms.
+- Designers don't see that a block is retired. Until the form is saved, the block looks the same as any other governed block.
+- The retired block's name can be used again for a new block.
 
 ## Next step
 
-[Take retired content off a form](./take-retired-content-off-a-form.md).
+[Take retired content off a form](./take-retired-content-off-a-form.md)

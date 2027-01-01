@@ -14,25 +14,23 @@ actions: []
 Offline form submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-Some work happens where the connection is poor or missing: a site inspection, a home visit, a rural clinic. If a form needs a connection, the person filling it in has to stop, write their answers on paper and type them in later.
+Some work happens where the connection is poor or missing: a site inspection, a home visit, a rural clinic. If a form needs a connection, the person filling it in writes their answers on paper and types them in later.
 
-With offline form submissions in formsflow.ai, people save forms on their device before they go, fill them in without a connection, and send them when they're back online. Once a submission is sent, formsflow saves it and starts the form's workflow on the submitter's behalf, the same as for a form submitted online.
+With offline form submissions in formsflow.ai, people save forms on their device before they go, fill them in without a connection, and send them when they're back online. Once formsflow has received a submission, it saves it and starts the form's workflow on the submitter's behalf.
 
 ## How it works
 
-### Offline submission for the organization
+1. An administrator turns offline submission on for the organization. It's off by default.
+2. A form designer allows offline submissions on a form. This is also off by default, and it's set one form at a time.
+3. The person filling in the form saves a copy of it on their device.
+4. They fill in the form without a connection and save the submission on the device.
+5. The submission syncs when they're back online, and the form's workflow starts.
 
-An administrator turns offline submission on for the organization. It's off by default. While it's off, people don't see the offline options, and devices keep anything waiting on them instead of sending it.
+### Carrying
 
-### Forms that allow offline submissions
+The forms saved on your device are the forms you're carrying. You carry a form after you select **Make available offline**, and it stays on the device until you remove it or log out.
 
-A form designer chooses which forms people can fill in offline, one form at a time. Each form is off by default. The designer can preview the form as it looks offline before people rely on it.
-
-### Carrying a form
-
-When you select **Make available offline** on a form, formsflow saves a copy of the form on your device. The forms on your device are the forms you're carrying. A form you carry stays on the device until you remove it, and formsflow refreshes its copy when the form changes and you have a good connection.
-
-Everything offline is kept in the browser you use: the forms you carry, drafts on this device and submissions waiting to sync. Take a form offline in the browser you'll fill it in with.
+The forms you carry, drafts on this device and submissions waiting to sync are kept in the browser you use. They don't appear in another browser or on another device.
 
 ### Offline mode
 
@@ -42,7 +40,7 @@ You can also turn it on yourself before you go somewhere with a poor connection.
 
 ### Questions that need a connection
 
-Some questions can't work offline. While you're offline, these are hidden and made optional:
+Some questions can't work offline. These are hidden while you're offline, and you can save the form without them:
 
 - file uploads
 - address lookups
@@ -51,63 +49,70 @@ Some questions can't work offline. While you're offline, these are hidden and ma
 - lists loaded from a server or web address
 - questions whose scripts need the network
 
-If a hidden question is required, the submission comes back as an incomplete submission. You answer those questions online and submit it again.
-
-### Saving on the device
-
-Offline, the form's **Submit** button reads **Save to offline**. The submission waits on the device, under **Waiting to sync**, until it syncs.
-
-You can also save a draft on this device and finish it later. It stays only on this device and never becomes a draft on the server. Logging out or clearing your browser data deletes it.
+If a hidden question is required, you get an incomplete submission. You answer the hidden questions online and submit it again.
 
 ### Sync
 
 Sync is how your device sends what is waiting on it to formsflow. There are two sync modes:
 
 - **Automatically:** submissions sync on their own when the connection returns.
-- **Ask first:** submissions wait until you select **Sync now**.
+- **Ask first:** submissions you save in offline mode wait until you select **Sync now**.
 
-Everyone is on **Ask first** unless your installation has automatic sync set up and your organization or you choose automatic sync. A submission is sent once formsflow has received it.
+Everyone is on **Ask first** unless your installation has automatic sync set up, and your organization or you choose it.
 
-### Needs attention
+### Sent and needs attention
 
-A submission that can't get through on its own is listed under **Needs attention**: the server refused it, it came back incomplete, or the form changed after it was filled in. Each one needs you to open it.
+A submission is sent once formsflow has received it. Until then, it's waiting to sync.
 
-### Your sign-in
+Some submissions can't get through on their own: the server refused them, they came back incomplete, or the form changed after they were filled in. They're listed under **Needs attention**, and you need to open each one.
 
-With offline submission on, an expired sign-in doesn't log you out. Your unsent work stays on the device until you sign in again, and nothing is sent until you do. You can start formsflow with no connection for up to 24 hours after you were last online.
+### Drafts on this device
+
+While you're offline, you can save a draft on this device and finish it later, if your installation has drafts turned on and the form isn't a bundle. It stays only on this device and never becomes a draft on the server. Logging out or clearing your browser data deletes it.
+
+### Expired sign-ins
+
+With offline submission on, an expired sign-in doesn't log you out. Your unsent work stays on the device, and it can be sent after you sign in again. You can start formsflow with no connection for up to 24 hours after you were last online.
 
 ## Who does what
 
 | Who | What they do | Permission |
 | --- | --- | --- |
-| Organization administrator | Turns offline submission on for the organization and sets the default sync mode | **Manage › Organization (Billing)** |
-| Form designer | Allows offline submissions on a form and previews how it works offline | **Design › Manage forms & flows you create and that are shared with you** |
-| Person filling in forms | Carries forms, fills them in offline, saves drafts on the device, syncs, and deals with submissions that need attention | **Submit › Manage submissions (create, save drafts, resubmit)** |
+| Organization administrator | Turns offline submission on or off, and chooses the default sync mode | **Manage › Organization (Billing)** |
+| Form designer | Allows offline submissions on a form, and previews how the form works offline | **Design › Manage forms & flows you create and that are shared with you** |
+| Person filling in forms | Carries forms, fills them in offline, saves drafts, syncs, and deals with submissions that need attention | **Submit › Manage submissions (create, save drafts, resubmit)** |
 | Any signed-in user | Signs in again after a sign-in expires, and logs out with unsent work on the device | None beyond being signed in |
 
-A person can do an action if any of their roles grants the permission.
+You can do an action if any of your roles grants its permission.
 
 ## What you need
 
-- The offline services. Your installation needs them set up by whoever runs it. On SaaS, they're already set up.
+- Offline services for your installation, set up by whoever runs it. On SaaS, they're already set up.
 - Offline submission turned on for your organization.
 - A published form that allows offline submissions.
-- A signed-in user. Anonymous users can't submit offline.
-- The same browser. The forms you carry, your drafts and waiting submissions, offline mode and your sync choice are kept in the browser you use.
+- People who sign in. Anonymous users can't submit offline.
 
 ## Known limits
 
-- Questions that need a connection are hidden offline, as listed above.
-- Bundles don't use the form's offline setting. They can be carried only when your installation has offline bundles set up, and they can't be saved as drafts on the device.
-- Drafts on this device aren't backed up, and drafts on the server can't be opened offline.
+- Questions that need a connection are hidden offline.
+- Bundles don't use the form's offline setting. You can carry them only when your installation has offline bundles set up, and you can't save them as drafts on the device.
+- Drafts on this device aren't backed up. Drafts on the server can't be opened offline.
 - Logging out deletes your offline data from the device, including drafts and submissions that haven't been sent.
-- There's no manual retry once a submission's tries are used up.
-- The **Offline** tab shows only this device's submissions.
+- The **Offline** tab shows only the submissions on this device.
+- There's no **Retry** button. When the automatic tries are used up, the next step is to contact support.
 
 ## Next steps
 
+For administrators:
+
 - [Turn on offline submission for your organization](./turn-on-offline-submission.md)
+
+For form designers:
+
 - [Let people fill in a form offline](./let-people-fill-in-a-form-offline.md)
+
+For people filling in forms:
+
 - [Take a form with you to use offline](./take-a-form-with-you.md)
 - [Fill in a form without a connection](./fill-in-a-form-without-a-connection.md)
 - [Save and continue drafts on your device](./save-drafts-on-your-device.md)

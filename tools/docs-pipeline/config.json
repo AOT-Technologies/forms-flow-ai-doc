@@ -60,15 +60,29 @@
       "addedIn": "8.4",
       "$examplesComment": "examples: true publishes the inventory's example requests on a generated example-requests.md page and limits how-to pages to quoting them (Tim, 10 Dec 2026).",
       "examples": true
+    },
+    {
+      "key": "forms",
+      "capability": "forms",
+      "title": "Forms",
+      "position": 8,
+      "addedIn": "8.0"
+    },
+    {
+      "key": "workflows",
+      "capability": "workflows",
+      "title": "Workflows",
+      "position": 9,
+      "addedIn": "8.0"
     }
   ],
   "$codeReposComment": "Pin each repo to a full commit SHA from the AOT-Technologies repo, not a branch name: a branch ref resolves to whatever the local clone last fetched (a fork's origin can be months behind). Once a version is released, pin to its release tag or release merge, not develop. Update the pins before each run and record them in verify-report.md.",
   "codeRepos": [
     {
       "name": "forms-flow-ai-ee",
-      "ref": "7dfe4efe2be3c39c999dac87d0e46ad891814535",
+      "ref": "a3b2b637c2dff132539982b7f853274ee70a3fa4",
       "public": false,
-      "pinned": "AOT-Technologies tag v8.4.0 (8.4.0 release)"
+      "pinned": "AOT-Technologies tag v8.4.1 (8.4.1 release)"
     },
     {
       "name": "forms-flow-ai-micro-front-ends",

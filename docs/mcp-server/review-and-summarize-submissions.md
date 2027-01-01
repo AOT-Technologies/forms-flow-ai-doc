@@ -2,59 +2,69 @@
 title: Review and summarize submissions from an AI assistant
 sidebar_label: Review and summarize submissions
 sidebar_position: 70
-description: Ask your AI assistant to list a formsflow.ai form's submissions, read what someone submitted, and turn the submissions into counts and a report.
+description: Find formsflow.ai submissions from your AI assistant, read what someone entered, and turn a form's submissions into a report.
 actions: [mcp.list-submissions, mcp.view-submission, mcp.analyze-submissions]
 ---
 
 # Review and summarize submissions from an AI assistant
 
-Find submissions, read what people sent, and get a summary of a form's submissions without opening formsflow.ai. Use this to check on the requests a form's workflow is handling, or to report on them.
+<span className="badge badge--secondary">Added in 8.4</span>
+
+You can ask your AI assistant which formsflow.ai submissions are waiting, what someone entered, or how the answers to a form add up. You get the submission in the chat, or a report you can share.
 
 ## Before you start
 
-- Permission: **Submit › View their own past submissions**
-- An AI assistant connected to formsflow. See [Connect an AI assistant to formsflow](./connect-an-ai-assistant.md).
-- The form whose submissions you want. See [Find, read and preview forms from an AI assistant](./find-and-preview-forms.md).
+- Permission: **Submit › View their own past submissions**. You need it even if you have designer or reviewer permissions.
+- To list other people's submissions, you also need **Tasks › View tasks** or **Tasks › Work on tasks (assign to themselves + complete tasks)**.
+- A connected assistant. See [Connect an AI assistant](./connect-an-ai-assistant.md).
 
-Designer permissions alone aren't enough: without **Submit › View their own past submissions**, these requests are refused. Ask your administrator for a role that has it.
+:::warning
+The answers you ask for go to your AI assistant in full, including fields that are hidden on the form. Hidden fields can hold personal details, such as the submitter's name and email. Check that your organization allows this first.
+:::
 
-## List a form's submissions
+## Find submissions
 
-1. Ask the assistant for the submissions you want. You can filter by form, status or submitter, for example: "List the submissions to Employee Intake that are still waiting for approval."
+1. Ask for the submissions you want by form, status or submitter, for example: "List the submissions to Employee Intake that are still waiting for approval."
 2. If the list is long, ask for the next page.
 
-Which submissions you see depends on your role. Without **Tasks › View tasks** or **Tasks › Work on tasks (assign to themselves + complete tasks)**, you see only your own submissions. Reviewers see the submissions they're authorized for.
+Don't ask for a date range. Listing submissions by date fails in formsflow 8.4. Use the status or the submitter instead.
 
-Filtering by date doesn't work in 8.4: the request fails. Ask again and filter by status or submitter instead.
+## Read what someone submitted
 
-## Read a submission
+1. Find the submission in a list, or have its number ready.
+2. Ask for its answers, for example: "Show me submission 4102."
 
-1. Ask the assistant for a submission from the list, for example: "Show me submission 4102."
-2. To see the answers in the form itself, ask the assistant to show the filled-in form, for example: "Show me what this person entered on their application."
-
-The answers come back in full, including hidden fields.
-
-Showing the filled-in form also needs permission to view or edit the form itself. Most reviewers and submitters don't have it, so they can read the answers but not see the filled-in form. Ask for the answers as data instead.
+You can also ask to see the filled-in form. For that, you need permission to view or edit the form itself. Most reviewers and submitters don't have it, so they can read the answers but can't see the filled-in form.
 
 ## Summarize a form's submissions
 
 :::warning
-Unless the assistant asks for specific fields, the summary includes every field in the submissions, including hidden ones such as the submitter's name and email. Your AI assistant receives all of it to build the report. Check the report before you share it.
+A summary can include other people's submissions, even when your list shows only your own. It covers everyone's submissions if the form's **Who Can View Submissions** setting includes one of your roles or is open to all. Check what the report contains before you share it.
 :::
 
-1. Ask the assistant to summarize one form, for example: "Summarize the responses to my Customer Feedback form."
-2. Read the counts and the report.
-3. If the form has more submissions than one page, ask for the next page and summarize it too.
+1. Ask for a summary of one form, for example: "Summarize the responses to my Customer Feedback form."
+2. To compare statuses, ask for a breakdown, for example: "What's the breakdown of approved versus rejected applications?"
+3. Ask how many submissions the summary covers. Each request covers one page, newest first: 50 submissions unless you ask for more, and up to 200.
+4. If the form has more submissions than that, ask for the next page. Counts and charts cover only the page they were made from.
 
-The assistant builds the report and its charts from the submissions formsflow returns.
+The assistant builds the report and its charts from the submissions as they are when you ask.
 
 ## Check that it worked
 
-The assistant lists submissions with their status, shows a submission's answers, or gives you counts and a report for the form.
+- A list shows submissions that match the form, status or submitter you asked for.
+- A submission shows the answers the person entered.
+- A summary gives counts for the form you named.
 
-## Things to know
+## Whose submissions you can see
 
-- A summary covers one form at a time and uses live data.
-- Each summary request returns one page of submissions, newest first: 50 unless you ask for more, and up to 200. Counts and charts cover only that page.
-- Which submissions you can read one at a time depends on your role: reviewers can read any submission, and submitters only their own. The form's **Who Can View Submissions** setting doesn't change this.
-- Which submissions a summary covers comes from the form's **Who Can View Submissions** setting. A submitter on that setting, or on a form open to everyone, gets everyone's submissions in the summary. A submitter who isn't on it gets none.
+| What you ask for | What decides whose submissions you get |
+| --- | --- |
+| A list | Without one of the two **Tasks** permissions, you see only your own. Reviewers see the submissions they're authorized for. |
+| One submission's answers | Your role. Reviewers can read any submission, and submitters can read only their own. The form's **Who Can View Submissions** setting doesn't limit this. |
+| A summary | Not the same rule as a list. You get everyone's submissions if the form's **Who Can View Submissions** setting includes one of your roles or is open to all. |
+
+If a summary leaves out other people's submissions that you should see, ask the form's owner to check that setting.
+
+## Next step
+
+See the [example requests](./example-requests.md) for more things you can ask.

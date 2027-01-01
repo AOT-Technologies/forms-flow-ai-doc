@@ -40,6 +40,10 @@ const config = {
     [
       '@docusaurus/plugin-client-redirects',
       {
+        // Pages removed from the 8.x guide, sent to the section that covers them now.
+        redirects: [
+          { from: '/forms/work-with-forms-from-an-ai-assistant', to: '/mcp-server/' },
+        ],
         // v7 pages used to be the default version at the site root. Keep their
         // old links working by redirecting /<page> to /7.0.0/<page>.
         createRedirects(existingPath) {

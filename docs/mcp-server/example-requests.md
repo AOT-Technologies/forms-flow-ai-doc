@@ -8,6 +8,8 @@ generated: true
 
 # MCP server: example requests
 
+<span className="badge badge--secondary">Added in 8.4</span>
+
 These requests show what you can ask for in formsflow.ai 8.4, grouped by task. Use the names of your own forms, workflows and roles. Each section links to the page with the steps and the permission you need.
 
 ## Connect an AI assistant to formsflow.ai

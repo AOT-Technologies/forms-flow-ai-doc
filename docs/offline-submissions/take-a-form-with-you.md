@@ -14,64 +14,72 @@ actions: [offline.take-form-offline, offline.remove-form-offline]
 Offline form submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-Before you go somewhere with a poor connection, save the formsflow.ai forms you need on your device. When you're done, you're carrying those forms: you can open and fill them in with no connection, and what you submit starts the form's workflow once it syncs.
+Before you go somewhere with a poor connection, save the formsflow.ai forms you need on your device. When you're done, you're carrying those forms: you can open them and fill them in with no connection.
 
 ## Before you start
 
 - Permission: **Submit › Manage submissions (create, save drafts, resubmit)**
-- The form is published, and its designer has allowed offline submissions. See [Let people fill in a form offline](./let-people-fill-in-a-form-offline.md).
-- Do this with a connection and offline mode off. The offline items in the form's menu are hidden while offline mode is on.
-- Use the browser you'll fill the form in with. The forms you carry, drafts on this device and submissions waiting to sync are kept in that browser only.
+- The form is published, and its designer allows offline submissions. See [Let people fill in a form offline](./let-people-fill-in-a-form-offline.md).
+- You have a connection, and offline mode is off. The offline menu items are hidden while offline mode is on.
+- You're in the browser you'll use to fill in the form. The forms you carry are kept in that browser only.
 
 ## Make a form available offline
 
 1. Go to **Submit › Forms**.
-2. On the form's row, open the **Submit ▾** menu.
+2. On the form's row, select the arrow next to **Submit**.
 3. Select **Make available offline**.
+
+If you don't see **Make available offline**, check the form's badge. **Offline** or **Update available** means you already carry it. With no badge and offline mode off, either the form doesn't allow offline submissions or offline submission is off for your organization. Ask the form's designer or your administrator.
 
 ## Check that it worked
 
-A toast says "The form is available offline." The form's row shows the **Offline** badge, and the form is listed under **Carrying** in **Submit › Offline**.
+- A toast says "The form is available offline."
+- The form's row has an **Offline** badge.
+- The form is listed under **Carrying** in **Submit › Offline**.
 
-If some nested forms couldn't be downloaded, the toast starts "The form is available offline, but these questions could not be downloaded and are hidden offline:" and lists those questions. You can use the form offline without them.
+A different toast means one of these:
 
-If the toast says "This form cannot be made available offline.", it gives the reason. For a bundle, "Bundle forms are not available offline yet." means your installation doesn't have offline bundles set up. Ask whoever runs your installation.
+- It starts "The form is available offline, but these questions could not be downloaded and are hidden offline". You can use the form, but the questions it lists won't show offline. They come from nested forms that couldn't be downloaded.
+- It starts "This form cannot be made available offline." The form wasn't saved, and the toast gives the reason. For a bundle, "Bundle forms are not available offline yet." means your installation isn't set up for offline bundles. Ask whoever runs it.
 
-## Keep the copy up to date
+## Update your copy when the form changes
 
-While you have a good connection, formsflow refreshes the forms you carry by itself: 15 seconds after the app opens, every 30 minutes, and after you reconnect. It skips this while offline mode is on or while anything is waiting to sync.
+On a good connection, formsflow refreshes the forms you carry by itself: 15 seconds after the app opens, every 30 minutes, and after you reconnect. It skips this while offline mode is on or anything is waiting to sync.
 
-When a form has changed and your copy is out of date, its row shows **Update available** instead of **Offline**. To refresh it yourself:
+When a form has changed since you saved it, its badge reads **Update available**. To update it yourself:
 
 1. Go to **Submit › Forms**.
-2. On the form's row, open the **Submit ▾** menu.
+2. On the form's row, select the arrow next to **Submit**.
 3. Select **Update offline copy**.
 
 ## Remove a form from this device
 
-Removing a form from its row happens straight away, without asking. The **Carrying** list asks you first.
+Submissions waiting to sync still sync after you remove their form, and drafts stay on the device. While you're offline, you can't continue a draft of a form you've removed.
 
-To remove it from the row:
-
-1. Go to **Submit › Forms**.
-2. On the form's row, open the **Submit ▾** menu.
-3. Select **Remove from offline**.
-
-To remove it from the **Carrying** list:
+To choose from the forms you carry:
 
 1. Go to **Submit › Offline**.
 2. Under **Carrying**, select **Remove** on the form's row.
-3. In the **Remove this form?** dialog, select **Remove**. To keep it, select **Cancel**.
+3. In the **Remove this form?** dialog, select **Remove**.
 
-A toast says "The form was removed from this device."
+To remove it from the forms list:
 
-Anything from that form that's waiting to sync still syncs. Drafts of that form stay on the device.
+:::warning
+From the forms list, the form is removed straight away, with no confirmation.
+:::
+
+1. Go to **Submit › Forms**.
+2. On the form's row, select the arrow next to **Submit**.
+3. Select **Remove from offline**.
+
+Either way, a toast says "The form was removed from this device."
 
 ## Things to know
 
 - Dropdowns that load their options from a server or web address aren't saved with the form, so those questions are hidden offline.
-- If the form is unpublished, or its designer turns offline submissions off, your copy stays on the device until you remove it.
-- If the designer turns offline submissions off for the form, the server refuses submissions made from your copy with the reason "Offline submissions are turned off for this form." They're listed under **Needs attention**. See [Fix a submission that didn't go through](./fix-a-submission-that-didnt-go-through.md).
+- If a form is unpublished, or its designer turns offline submissions off, your copy stays on the device until you remove it.
+- If the designer turned offline submissions off, the server refuses submissions made from your copy, with the reason "Offline submissions are turned off for this form." See [Fix a submission that didn't go through](./fix-a-submission-that-didnt-go-through.md).
+- Logging out removes the forms you carry from the device.
 
 ## Next step
 

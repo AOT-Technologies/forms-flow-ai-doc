@@ -2,7 +2,7 @@
 title: Turn on the AI assistant for a form
 sidebar_label: Turn on the AI assistant for a form
 sidebar_position: 20
-description: Add the AI assistant to a form, choose whether people can chat with it, and set its name and welcome message.
+description: Add the AI assistant to a form, choose whether people can chat with it, and set its name and welcome text.
 actions: [ai-submissions.form-toggle, ai-submissions.form-chat-toggle, ai-submissions.set-assistant-settings]
 ---
 
@@ -14,56 +14,56 @@ actions: [ai-submissions.form-toggle, ai-submissions.form-chat-toggle, ai-submis
 AI-assisted submissions is in beta in formsflow.ai 8.4. Behaviour may change in a later release.
 :::
 
-Turn on the AI assistant for a form so the people filling it in can get help without leaving the page. When you're done, the form has an assistant with the name and welcome message you choose, and you've decided whether people can type questions to it.
+Add the formsflow.ai AI assistant to a form so people can get help without leaving it. When you're done, the assistant has a name and a welcome text, and you've chosen whether people can ask it questions.
 
 ## Before you start
 
 - Permission: **Design › Manage forms & flows you create and that are shared with you**
-- A form, made with "Create a new form", "Create a new form using AI" or "Import an existing form".
-- The form must have been saved at least once. On a form that has never been saved, the AI settings aren't saved with the first save.
-- The form must be unpublished. On a published form, the **Context** tab looks the same but can't be changed, and **Save** is disabled. Unpublish the form first.
-- AI assistance turned on for your organization. See [Turn on AI assistance for your organization](./turn-on-ai-assistance-for-your-organization.md).
+- A form that has been saved at least once: one you created, created using AI, or imported. On a form that has never been saved, the first save doesn't keep the assistant's settings.
+- The form is unpublished. On a published form, you can't change anything on the **Context** tab, and **Save** is disabled. Unpublish the form first.
+- [AI assistance turned on for your organization](./turn-on-ai-assistance-for-your-organization.md)
 
 ## Turn on AI assistance for the form
 
-AI assistance is off for every form until you turn it on.
+AI assistance is off for each form until you turn it on.
 
 1. Go to **Build › Forms ›** *your form* **› Form › Context**.
-2. Turn on the switch at the top of the tab. Its label changes to **AI form submissions assistance is ON for this form**.
+2. Turn on the switch. Its label changes to **AI form submissions assistance is ON for this form**.
 3. Select the form's **Save** button.
 
-If the tab shows "AI forms submission assistance is not available for your organization. Please contact your Admin to request access.", AI assistance is off for your organization. Ask an administrator with **Manage › Organization (Billing)** to turn it on.
+If there's no switch and the tab says AI assistance isn't available for your organization, ask an administrator with the **Manage › Organization (Billing)** permission to turn it on.
 
-## Turn submitter chat on or off
+To turn the assistant off, turn off the same switch and save the form. This also turns off chat for the form.
 
-Chat lets people type questions and get answers. It's off by default.
+## Turn submitter chat on or off for the form
 
-1. Go to **Build › Forms ›** *your form* **› Form › Context**.
-2. Under **AI Settings**, select **Allow Submitter AI chat on this form**. To turn chat off, clear it.
+With chat on, people can type questions to the assistant. It's off by default.
+
+1. Go to **Build › Forms ›** *your form* **› Form › Context › AI Settings**.
+2. Select **Allow Submitter AI chat on this form**, or clear it to turn chat off.
 3. Select the form's **Save** button.
 
-With chat off, people see the welcome message, the disclaimer, the **Privacy Policy** toggle and an **I understand** button, which closes the assistant. There's no question box.
+With chat off, people see the welcome text, the disclaimer, the **Privacy Policy** toggle and **I understand**, which closes the assistant. There's no question box.
 
-## Set the assistant's name and welcome message
+## Set the assistant's name and welcome text
 
-1. Go to **Build › Forms ›** *your form* **› Form › Context**.
-2. Under **AI Settings**, in **Assistant Name**, enter a name of up to 100 characters. If you leave it as it is, the name is **Form Assistant**.
-3. In **Assistant Welcome Text**, enter the first thing people read when the assistant opens. If you leave it as it is, the text is "Hi! I can help you understand how to fill this form."
+1. Go to **Build › Forms ›** *your form* **› Form › Context › AI Settings**.
+2. In **Assistant Name**, enter a name of up to 100 characters. The default is **Form Assistant**.
+3. In **Assistant Welcome Text**, enter what people read first when the assistant opens. The default is "Hi! I can help you understand how to fill this form."
 4. Select the form's **Save** button.
 
 ## Check that it worked
 
-On the **Context** tab, the switch reads **AI form submissions assistance is ON for this form**. If you allowed chat, **Allow Submitter AI chat on this form** is selected.
+On the **Context** tab, the switch reads **AI form submissions assistance is ON for this form**.
 
-After you publish the form, open it from **Submit** as a signed-in user. The assistant opens with your name and welcome message. It doesn't appear in the form preview.
+To see the assistant as people will, publish the form, then open it from **Submit** while signed in. The assistant opens with the name and welcome text you set. It doesn't appear in the form preview.
 
 ## Things to know
 
-- These settings are shared by every version of the form. A change applies to all of them.
-- Turning off AI assistance for the form also turns off chat.
-- There's no privacy text or policy link for a single form. People see the organization's privacy notice.
-- The assistant isn't available on bundled forms.
+- The settings are shared by every version of the form.
+- The assistant isn't available on bundled forms, or to people who open a public form link without signing in.
+- A form can't have its own privacy notice. The assistant shows the [organization's Privacy Notice](./turn-on-ai-assistance-for-your-organization.md#set-the-organizations-privacy-notice).
 
 ## Next step
 
-[Give the assistant information about your form](./add-context-for-the-assistant.md).
+[Give the assistant information about your form](./add-context-for-the-assistant.md) before you publish it.

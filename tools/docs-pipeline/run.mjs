@@ -243,7 +243,7 @@ function brief(f, actions, problems, outOfScope = []) {
       '',
       'These how-to pages are live. The file name is the page\'s web address, so keep it: write each page below to the same file name, with the same title unless the title is now wrong. The list fixes the names and how actions are grouped, not the content: write the content from this brief.',
       '',
-      ...published.map((p) => `- \`${p.name}\`: ${p.title}. Actions: ${p.actions.map((id) => (ids.has(id) ? id : `${id} (no longer in this brief)`)).join(', ')}`),
+      ...published.map((p) => `- \`${p.name}\`: ${p.title}. Actions: ${p.actions.map((id) => (ids.has(id) ? id : `${id} (no longer in this brief)`)).join(', ')}${p.actions.some((id) => ids.has(id)) ? '' : '. **None of its actions are in this brief any more: don\'t write this page, and say so in the review notes.**'}`),
       '',
     );
   }

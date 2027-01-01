@@ -8,13 +8,14 @@ actions: [forms.edit-settings, forms.copy-link, forms.set-permissions]
 
 # Name a form, share its link and set who can use it
 
-In formsflow.ai, a form's settings decide how people find it and who can do what with it. When you're done here, your form has a clear name and link, and only the right people can change it, fill it in and see what was submitted.
+In formsflow.ai, a form's settings decide how people reach it and who can do what with it. When you're done here, your form has a clear name and link, and only the right people can change it, fill it in and see what was submitted.
 
 ## Before you start
 
 - To change settings and permissions: **Design › Manage forms & flows you create and that are shared with you**
 - To copy the link: **Design › View forms & flows** or **Design › Manage forms & flows you create and that are shared with you**
 - A form, from [Create a form](./create-a-form.md), that you created or that is shared with you.
+- To change anything, the form unpublished. See [Unpublish a form](./publish-or-unpublish-a-form.md#unpublish-a-form).
 
 ## Change the name and description
 
@@ -23,12 +24,14 @@ In formsflow.ai, a form's settings decide how people find it and who can do what
 3. Under **Form Basics**, change **Form Name** and **Form Description**.
 4. Select **Save**.
 
+A form name can have letters, numbers, spaces, hyphens, underscores and parentheses. Other characters are removed as you type.
+
 ## Change the form's link
 
 The **Custom URL** field sets the last part of the form's link.
 
 :::warning
-Changing the custom URL makes the previous link stop working. Anyone who has the old link can't open the form from it. Share the new link after you save.
+Changing the custom URL makes the previous link stop working. Anyone who has the old link can't open the form from it, so share the new link after you save.
 :::
 
 1. In **Form › Settings**, go to **Custom URL**.
@@ -38,9 +41,10 @@ Changing the custom URL makes the previous link stop working. Anyone who has the
 ## Copy the form's link to share
 
 1. In **Form › Settings**, go to **Custom URL**.
-2. Select the copy button next to the link (**Copy URL to clipboard**).
+2. If you changed the link, select **Save** first.
+3. Select the copy button next to the link (**Copy URL to clipboard**).
 
-"URL copied" shows next to the field. Paste the link wherever you share the form with the people who fill it in. They can open it once the form is published.
+"URL copied" shows below the link. This is the form's public link, for people who fill it in without signing in. It works only when the form is published and **Also allow anonymous users to create submissions** is selected (see [Set who can edit, fill in and see submissions](#set-who-can-edit-fill-in-and-see-submissions)). Otherwise, people who aren't signed in see "Form not available".
 
 ## Set who can edit, fill in and see submissions
 
@@ -55,9 +59,7 @@ Changing the custom URL makes the previous link stop working. Anyone who has the
 5. Under **Who Can View Submissions**, choose:
    - **Submitter**, or
    - **Submitter and specified roles**, then select the roles.
-6. Select **Save**.
-
-The new permissions apply when you save.
+6. Select **Save**. The new permissions apply when you save.
 
 ## Check that it worked
 
@@ -66,8 +68,9 @@ The new permissions apply when you save.
 
 ## Things to know
 
-- You can set permissions only on forms you created or that are shared with you. No separate administrator permission is needed.
+- You can set permissions only on forms you created or that are shared with you. You don't need a separate administrator permission.
 - If you have only **Design › View forms & flows**, you can open **Settings** and change fields on screen, but there's no **Save**, so the changes are lost. You can still copy the link.
+- From 8.4, **Who Can Create Submissions** also has an **Allow offline submissions** checkbox (beta) when offline submission is on. It works independently of the anonymous users checkbox.
 
 ## Next step
 
